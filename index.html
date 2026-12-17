@@ -676,6 +676,36 @@ function bindLoan(price, id = "ln") {
   $("#" + id + "m").onclick = (e) => { const c = e.target.closest("[data-m]"); if (!c) return; months = +c.dataset.m; H.sel(); $$(".chip", $("#" + id + "m")).forEach((x) => x.classList.toggle("on", x === c)); calc(); };
   calc();
 }
+function myTgId() { return tg && tg.initDataUnsafe && tg.initDataUnsafe.user ? tg.initDataUnsafe.user.id : null; }
+function shareInvite(kind) {
+  const id = myTgId();
+  const link = `https://t.me/${botName()}?start=${id ? "inv_r" + id : "src_app_share"}`;
+  const text = kind === "val" ? "قیمت واقعی ماشینت رو از روی صدها آگهی ببین (رایگان) 👇" : "همهٔ آگهی‌های خودرو (دیوار، شیپور، باما و کانال‌ها) یک‌جا + قیمت واقعی بازار 👇";
+  try { tg.openTelegramLink(`https://t.me/share/url?url=${encodeURIComponent(link)}&text=${encodeURIComponent(text)}`); }
+  catch (e) { navigator.clipboard && navigator.clipboard.writeText(link); toast("لینک کپی شد"); }
+}
+const SAFETY = ["پیش از دیدن خودرو و مدارک، هیچ بیعانه یا «هزینهٔ رزرو» واریز نکنید.", "فقط حضوری و در مکان عمومی یا مرکز کارشناسی معامله کنید.", "استعلام خلافی، توقیف و اصالت سند را از سامانه‌های رسمی بگیرید.", "قیمت خیلی پایین‌تر از بازار + عجله = نشانهٔ کلاه‌برداری.", "کد تأیید پیامکی یا رمز کارت را به هیچ‌کس ندهید.", "قولنامه را با کد ملی طرفین و شرط فسخ بنویسید؛ پرداخت مرحله‌ای."];
+const BANDS = [["b1", "زیر ۵۰۰ میلیون", null, 5e8], ["b2", "۵۰۰ م تا ۱ میلیارد", 5e8, 1e9], ["b3", "۱ تا ۲ میلیارد", 1e9, 2e9], ["b4", "۲ تا ۴ میلیارد", 2e9, 4e9], ["b5", "۴ تا ۸ میلیارد", 4e9, 8e9], ["b6", "بالای ۸ میلیارد", 8e9, null]];
+function viewSafety() {
+  setTab("tools"); showBack(true); mainButton(null); secondaryButton(null);
+  view.innerHTML = `<div class="hero" style="padding:16px"><h1>${ic("shield", "l")} نکات امنیتی معامله</h1><p>قبل از هر پرداختی این‌ها را چک کنید</p></div>
+    <div class="box">${SAFETY.map((t) => `<div class="kv" style="justify-content:flex-start;gap:8px">${ic("check", "s")}<span>${esc(t)}</span></div>`).join("")}</div>
+    <div class="actions"><a class="btn sm soft" href="#/guide">${ic("check", "s")} چک‌لیست بازدید</a><a class="btn sm ghost" href="#/go/services">کارشناسی قبل از خرید</a></div>`;
+}
+function viewBudget() {
+  setTab("tools"); showBack(true); mainButton(null); secondaryButton(null);
+  view.innerHTML = `<div class="hero" style="padding:16px"><h1>${ic("wallet", "l")} خرید با بودجه</h1><p>بازهٔ قیمت را انتخاب کنید؛ بهترین‌ها نسبت به قیمت بازار اول می‌آیند</p></div>
+    <div style="display:grid;gap:8px">${BANDS.map(([k, t]) => `<a class="mrow" href="#/budget/${k}"><div style="flex:1"><div class="t">${t}</div></div>${ic("chev", "s")}</a>`).join("")}</div>`;
+}
+async function viewVideos() {
+  setTab("tools"); showBack(true); mainButton(null); secondaryButton(null);
+  view.innerHTML = `<div class="box"><div class="sk" style="height:160px"></div></div>`;
+  let d; try { d = await api("videos"); } catch (e) { view.innerHTML = emptyHtml("info", errText(e)); return; }
+  const items = (d.items || []).filter((a) => a.video);
+  view.innerHTML = `<div class="hero" style="padding:16px"><h1>${ic("image", "l")} آگهی‌های ویدیودار</h1><p>خودرو را قبل از بازدید در حرکت ببینید</p></div>` + (items.length
+    ? items.map((a) => `<div class="box"><video src="${esc(a.video)}" controls playsinline preload="metadata" style="width:100%;border-radius:12px;background:#000"></video><a class="mrow" href="#/ad/${a.id}" style="margin-top:8px"><div style="flex:1;min-width:0"><div class="t">${esc(a.title)}</div><div class="s">${esc(a.price_text || "")}${a.city_fa ? " · " + esc(a.city_fa) : ""}</div></div>${ic("chev", "s")}</a></div>`).join("")
+    : emptyHtml("info", "هنوز آگهی ویدیودار نداریم", `<div>آگهی خودتان را ثبت کنید و در ربات با <b>/addvideo</b> ویدیو بگذارید.</div><div class="actions" style="justify-content:center"><a class="btn sm soft" href="#/sell">ثبت آگهی</a></div>`));
+}
 function shareAd(a) {
   const bot = META ? META.bot : "Erfanmotorsbot";
   const link = `https://t.me/${bot}?start=ad_${a.id}`;
@@ -705,6 +735,8 @@ async function viewAd(id) {
       <div class="s" style="margin-top:2px">${a.city_fa ? ic("pin", "s") + esc(a.city_fa) + " · " : ""}${ic("clock", "s")} ${ago(a.posted_at || a.first_seen_at)}</div>
       ${a.status !== "active" ? `<div class="badge r" style="margin-top:6px">این آگهی دیگر فعال نیست</div>` : ""}
     </div>
+    ${a.video ? `<div class="box"><div class="h">${ic("image")} ویدیوی خودرو</div><video src="${esc(a.video)}" controls playsinline preload="metadata" style="width:100%;border-radius:12px;background:#000;margin-top:6px"></video></div>` : ""}
+    ${a.is_erfan ? "" : `<a class="box" href="#/safety" style="display:flex;gap:8px;align-items:center;text-decoration:none;color:inherit;border:1px solid var(--orange)">${ic("shield", "s")}<span style="flex:1">پیش از بازدید و کارشناسی <b>بیعانه ندهید</b> · نکات امنیتی</span>${ic("chev", "s")}</a>`}
     <div class="box qa">
       <button data-fav="${a.id}" class="${d.is_fav ? "on" : ""}">${ic("star")}نشان</button>
       <button id="cmp">${ic("scale")}مقایسه</button>
@@ -783,6 +815,10 @@ function viewTools() {
       ${t("#/guide", "c6", "check", "چک‌لیست خرید و بازدید", "مدارک، بدنه، موتور و نکات رایج هر مدل")}
       ${t("#/cost", "c7", "wallet", "هزینهٔ نگهداری سالانه", "سوخت، بیمه، سرویس و افت ارزش")}
       ${t("#/cities", "c4", "map", "آگهی‌ها به تفکیک شهر", "کدام شهر آگهی و فرصت بیشتری دارد")}
+      ${t("#/budget", "c2", "wallet", "خرید با بودجه", "بهترین آگهی‌های هر بازهٔ قیمت نسبت به بازار")}
+      ${t("#/videos", "c8", "image", "آگهی‌های ویدیودار", "خودرو را قبل از بازدید در حرکت ببینید")}
+      ${t("#/safety", "c6", "shield", "نکات امنیتی معامله", "بیعانه، سند، قولنامه و کلاه‌برداری‌های رایج")}
+      ${t("#/share", "c5", "share", "معرفی به دوستان", "هر ۳ دعوت = ۳ روز اشتراک حرفه‌ای رایگان")}
       ${t("#/report", "c3", "image", "کارت گزارش هفتگی بازار", "تصویر آماده برای اشتراک‌گذاری")}
       ${t("#/brands", "c1", "heart", "برندهای موردعلاقه", "شخصی‌سازی «برای شما»")}
       ${t("#/go/offer", "c3", "wallet", "پیشنهاد خرید فوری", "ماشینت را سریع به نمایشگاه‌ها بفروش")}
@@ -827,9 +863,10 @@ async function viewValuate() {
           ${v.km_adj_pct ? `<div class="kv"><span>اثر کارکرد شما</span><b style="color:${v.km_adj_pct > 0 ? "var(--green)" : "var(--red)"}">${v.km_adj_pct > 0 ? "+" : "−"}${fa(Math.abs(v.km_adj_pct))}٪</b></div>` : ""}
           ${r.reference_prices.slice(0, 2).map((x) => `<div class="kv"><span>${ic("factory", "s")} صفر: ${esc(x.name)}</span><b>${x.market ? priceShort(x.market) : x.factory ? priceShort(x.factory) : "—"}</b></div>`).join("")}</div>
           <div class="muted" style="margin-top:8px">${esc(r.disclaimer)}</div>
-          <div class="actions" style="justify-content:center"><a class="btn sm soft" href="#/model/${r.brand}/${r.model}">${ic("chart", "s")} صفحهٔ مدل</a><button class="btn sm ghost" id="vads">آگهی‌های مشابه</button></div></div>`
+          <div class="actions" style="justify-content:center"><a class="btn sm soft" href="#/model/${r.brand}/${r.model}">${ic("chart", "s")} صفحهٔ مدل</a><button class="btn sm ghost" id="vads">آگهی‌های مشابه</button><button class="btn sm ghost" id="vshr">${ic("share", "s")} بفرست برای دوست</button></div></div>`
         : emptyHtml("info", "دادهٔ کافی نیست", "<div>کمتر از ۵ آگهی مشابه در ۴۵ روز اخیر پیدا شد. سال نزدیک‌تر یا پلاک دیگر را امتحان کنید.</div>");
       H.ok();
+      if ($("#vshr")) $("#vshr").onclick = () => { H.tap(); shareInvite("val"); };
       if ($("#vads")) $("#vads").onclick = () => { F = { brand: b, model: m, year_min: r.year - 1, year_max: r.year + 1 }; saveFilters(); renderChips(); go("#/results"); };
     } catch (e) { $("#vout").innerHTML = emptyHtml("info", e.data && e.data.message ? esc(e.data.message) : errText(e)); }
   };
@@ -1433,6 +1470,11 @@ async function route() {
     if (p[0] === "cost") return viewCost();
     if (p[0] === "tools" && p[1] === "cost") return viewCost(p[2], p[3], p[4]);
     if (p[0] === "cities") return await viewCities();
+    if (p[0] === "safety") return viewSafety();
+    if (p[0] === "videos") return await viewVideos();
+    if (p[0] === "budget" && p[1]) { const b = BANDS.find((x) => x[0] === p[1]); if (b) { F = { price_min: b[2], price_max: b[3] }; SORT = "value"; saveFilters(); renderChips(); return await viewResults(); } }
+    if (p[0] === "budget") return viewBudget();
+    if (p[0] === "share") { shareInvite("bot"); history.length > 1 ? history.back() : go("#/"); return; }
     if (p[0] === "report") return await viewReport();
     if (p[0] === "brands") return await viewBrands();
     if (p[0] === "go" && /^(offer|tradein|services|invite|shop|trial|terms)$/.test(p[1] || "")) { openTg(`https://t.me/${botName()}?start=${p[1]}`); history.length > 1 ? history.back() : go("#/"); return; }
@@ -1461,7 +1503,8 @@ if (tg) tg.BackButton.onClick(() => {
     else if (/^s_/.test(sp)) location.hash = "#/s/" + sp.slice(2);
     else if (/^md_/.test(sp)) { const [, b, m] = sp.split("_"); location.hash = `#/model/${b}/${m}`; }
     else if (/^m_/.test(sp)) { const [, b, m, y, pl] = sp.split("_"); location.hash = `#/market/${b}/${m}/${y}/${pl || "national"}`; }
-    else if (["erfan", "tools", "prices", "valuate", "loan", "deals", "today", "ask", "guide", "cost", "cities", "report", "brands"].includes(sp)) location.hash = "#/" + sp;
+    else if (/^budget_b\d$/.test(sp)) location.hash = "#/budget/" + sp.slice(7);
+    else if (["erfan", "tools", "prices", "valuate", "loan", "deals", "today", "ask", "guide", "cost", "cities", "report", "brands", "safety", "videos", "budget"].includes(sp)) location.hash = "#/" + sp;
   }
   route();
 })();

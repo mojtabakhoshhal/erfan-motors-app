@@ -1,0 +1,45 @@
+name: Daily SEO pages
+
+# Rebuilds the static SEO/GEO site (/cars, /cities, /budget, /compare, /guides, /dealers, about.html, llms.txt, sitemap.xml)
+# from the public read-only feed GET /v1/seo and commits it. Free: GitHub-hosted runner, no secrets needed.
+on:
+  schedule:
+    - cron: "30 2 * * *"   # 06:00 Tehran
+  workflow_dispatch: {}
+
+permissions:
+  contents: write
+
+concurrency:
+  group: seo-daily
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: denoland/setup-deno@v2
+        with:
+          deno-version: v2.x
+      - name: Fetch feed + generate into a temp dir
+        run: |
+          mkdir -p /tmp/site && cp seo.config.json /tmp/site/ 2>/dev/null || true
+          deno run --allow-net --allow-read --allow-write --allow-env seo/gen_seo.js \
+            --url "https://iywzsnpjjjpmhvvcmjjx.supabase.co/functions/v1/erfan-bot/v1/seo" /tmp/site
+      - name: Validate (JSON-LD parses, tags present, sitemap well-formed)
+        run: python3 seo/validate_seo.py /tmp/site
+      - name: Swap in the new pages
+        run: |
+          rm -rf cars cities budget compare guides dealers
+          rm -f /tmp/site/seo.config.json
+          cp -r /tmp/site/. .
+      - name: Commit if changed
+        run: |
+          git config user.name "seo-bot"
+          git config user.email "seo-bot@users.noreply.github.com"
+          git add -A cars cities budget compare guides dealers about.html llms.txt sitemap.xml robots.txt google*.html 2>/dev/null || git add -A cars cities budget compare guides dealers about.html llms.txt sitemap.xml robots.txt
+          if git diff --cached --quiet; then echo "no changes"; exit 0; fi
+          git commit -m "SEO pages: daily rebuild $(date -u +%F)"
+          git push
