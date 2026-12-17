@@ -681,12 +681,27 @@ function myTgId() { return tg && tg.initDataUnsafe && tg.initDataUnsafe.user ? t
 function shareInvite(kind) {
   const id = myTgId();
   const link = `https://t.me/${botName()}?start=${id ? "inv_r" + id : "src_app_share"}`;
-  const text = kind === "val" ? "قیمت واقعی ماشینت رو از روی صدها آگهی ببین (رایگان) 👇" : "همهٔ آگهی‌های خودرو (دیوار، شیپور، باما و کانال‌ها) یک‌جا + قیمت واقعی بازار 👇";
+  const text = kind === "val" ? "قیمت واقعی ماشینت رو از روی صدها آگهی ببین (رایگان) 👇" : "دنبال ماشینی یا می‌خوای بفروشی؟ همهٔ آگهی‌های خودرو گیلان یک‌جا + قیمت روز بازار 👇 (با این لینک ۳ روز حرفه‌ای هدیه داری)";
   try { tg.openTelegramLink(`https://t.me/share/url?url=${encodeURIComponent(link)}&text=${encodeURIComponent(text)}`); }
   catch (e) { navigator.clipboard && navigator.clipboard.writeText(link); toast("لینک کپی شد"); }
 }
 const SAFETY = ["پیش از دیدن خودرو و مدارک، هیچ بیعانه یا «هزینهٔ رزرو» واریز نکنید.", "فقط حضوری و در مکان عمومی یا مرکز کارشناسی معامله کنید.", "استعلام خلافی، توقیف و اصالت سند را از سامانه‌های رسمی بگیرید.", "قیمت خیلی پایین‌تر از بازار + عجله = نشانهٔ کلاه‌برداری.", "کد تأیید پیامکی یا رمز کارت را به هیچ‌کس ندهید.", "قولنامه را با کد ملی طرفین و شرط فسخ بنویسید؛ پرداخت مرحله‌ای."];
 const BANDS = [["b1", "زیر ۵۰۰ میلیون", null, 5e8], ["b2", "۵۰۰ م تا ۱ میلیارد", 5e8, 1e9], ["b3", "۱ تا ۲ میلیارد", 1e9, 2e9], ["b4", "۲ تا ۴ میلیارد", 2e9, 4e9], ["b5", "۴ تا ۸ میلیارد", 4e9, 8e9], ["b6", "بالای ۸ میلیارد", 8e9, null]];
+const REF_TIERS = [[3, "۳۰ روز اشتراک حرفه‌ای"], [5, "۱ آگهی ویژهٔ ۷ روزه (۱۵۰ ⭐)"], [10, "۹۰ روز حرفه‌ای + نشان «عضو بنیان‌گذار»"]];
+function viewInvite() {
+  setTab("tools"); showBack(true); mainButton(null); secondaryButton(null);
+  view.innerHTML = `<div class="hero" style="padding:16px"><h1>${ic("heart", "l")} دعوت دوستان</h1><p>هر دو طرف هدیه می‌گیرند</p></div>
+    <div class="box">
+      <div class="kv" style="justify-content:flex-start;gap:8px">${ic("check", "s")}<span>دوست شما: ۳ روز اشتراک حرفه‌ای رایگان، همان اول کار</span></div>
+      <div class="kv" style="justify-content:flex-start;gap:8px">${ic("check", "s")}<span>شما: هر دعوت موفق = ۱ گزارش کامل قیمت رایگان (۵۰ ⭐)</span></div>
+    </div>
+    <h2>${ic("layers", "s")} پله‌های جایزه</h2>
+    <div class="box">${REF_TIERS.map(([n, t]) => `<div class="kv"><span><b>${n.toLocaleString("fa-IR")} دعوت</b></span><span>${esc(t)}</span></div>`).join("")}
+      <div class="kv"><span><b>نمایشگاه‌دار</b></span><span>هر نمایشگاه‌داری که بیاورید = ۱ ماه پلن نمایشگاه‌دار</span></div></div>
+    <p class="muted" style="font-size:12px;margin:8px 4px">دعوت موفق یعنی دوستتان دست‌کم یک جستجو، قیمت‌گیری یا هشدار واقعی انجام دهد. رتبهٔ ماهانه و پیشرفت شما در ربات: /invite</p>
+    <div class="actions"><button class="btn" id="invShare">${ic("share", "s")} بفرست برای دوستی که ماشین می‌خره/می‌فروشه</button><a class="btn sm soft" href="#/go/invite">${ic("layers", "s")} پیشرفت و رتبهٔ من</a></div>`;
+  $("#invShare").onclick = () => { H.tap(); shareInvite("bot"); };
+}
 function viewSafety() {
   setTab("tools"); showBack(true); mainButton(null); secondaryButton(null);
   view.innerHTML = `<div class="hero" style="padding:16px"><h1>${ic("shield", "l")} نکات امنیتی معامله</h1><p>قبل از هر پرداختی این‌ها را چک کنید</p></div>
@@ -819,13 +834,13 @@ function viewTools() {
       ${t("#/budget", "c2", "wallet", "خرید با بودجه", "بهترین آگهی‌های هر بازهٔ قیمت نسبت به بازار")}
       ${t("#/videos", "c8", "image", "آگهی‌های ویدیودار", "خودرو را قبل از بازدید در حرکت ببینید")}
       ${t("#/safety", "c6", "shield", "نکات امنیتی معامله", "بیعانه، سند، قولنامه و کلاه‌برداری‌های رایج")}
-      ${t("#/share", "c5", "share", "معرفی به دوستان", "هر ۳ دعوت = ۳ روز اشتراک حرفه‌ای رایگان")}
+      ${t("#/share", "c5", "share", "معرفی به دوستان", "دوستت حرفه‌ای هدیه می‌گیرد، تو گزارش رایگان و پله‌های جایزه")}
       ${t("#/report", "c3", "image", "کارت گزارش هفتگی بازار", "تصویر آماده برای اشتراک‌گذاری")}
       ${t("#/brands", "c1", "heart", "برندهای موردعلاقه", "شخصی‌سازی «برای شما»")}
       ${t("#/go/offer", "c3", "wallet", "پیشنهاد خرید فوری", "ماشینت را سریع به نمایشگاه‌ها بفروش")}
       ${t("#/go/tradein", "c5", "scale", "ماشین‌حساب معاوضه", "ارزش ماشین تو + مابه‌التفاوت با ماشین موردنظر")}
       ${t("#/go/services", "c6", "check", "کارشناسی، بیمه، وام", "درخواست رایگان؛ همکار ما تماس می‌گیرد")}
-      ${t("#/go/invite", "c8", "heart", "دعوت دوستان = حرفه‌ای رایگان", "هر ۳ دعوت، ۳ روز اشتراک حرفه‌ای هدیه")}
+      ${t("#/invite", "c8", "heart", "دعوت دوستان = هدیه برای هر دو", "۳ دعوت = ۳۰ روز حرفه‌ای · ۵ = آگهی ویژه · ۱۰ = ۹۰ روز + نشان بنیان‌گذار")}
     </div>
     <h2>${ic("info", "s")} بیشتر</h2>
     <div style="display:grid;gap:8px">${t("#/sell", "c7", "plus", "ثبت آگهی خودروی من", "رایگان؛ پس از بررسی منتشر می‌شود")}${t("#/more", "c4", "layers", "منابع، ابزار جاسازی و تماس", "فهرست منابع، ویجت سایت، افزودن به گروه")}</div>`;
@@ -1472,6 +1487,7 @@ async function route() {
     if (p[0] === "tools" && p[1] === "cost") return viewCost(p[2], p[3], p[4]);
     if (p[0] === "cities") return await viewCities();
     if (p[0] === "safety") return viewSafety();
+    if (p[0] === "invite") return viewInvite();
     if (p[0] === "videos") return await viewVideos();
     if (p[0] === "budget" && p[1]) { const b = BANDS.find((x) => x[0] === p[1]); if (b) { F = { price_min: b[2], price_max: b[3] }; SORT = "value"; saveFilters(); renderChips(); return await viewResults(); } }
     if (p[0] === "budget") return viewBudget();
