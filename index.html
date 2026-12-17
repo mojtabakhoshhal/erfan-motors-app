@@ -26,6 +26,11 @@
   --top:calc(var(--tg-safe-area-inset-top,0px) + var(--tg-content-safe-area-inset-top,0px));
   --bot:calc(var(--tg-safe-area-inset-bottom,0px) + var(--tg-content-safe-area-inset-bottom,0px) + env(safe-area-inset-bottom,0px));
 }
+/* dark fallback outside Telegram (browser / widget); inside Telegram the theme variables win */
+@media (prefers-color-scheme:dark){:root{
+  --bg:var(--tg-theme-bg-color,#11151f);--bg2:var(--tg-theme-secondary-bg-color,#0a0d14);--tx:var(--tg-theme-text-color,#eef1f7);
+  --hint:var(--tg-theme-hint-color,#8b93a7);--card:var(--tg-theme-section-bg-color,#161b27);--sep:var(--tg-theme-section-separator-color,rgba(255,255,255,.08));
+  --btn:var(--tg-theme-button-color,#3b82f6);--link:var(--tg-theme-link-color,#60a5fa)}}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{margin:0;overflow-x:hidden;max-width:100%;background:var(--bg2);color:var(--tx);font-family:Vazirmatn,Tahoma,system-ui,sans-serif;font-size:15px;line-height:1.6;-webkit-font-smoothing:antialiased;font-feature-settings:"ss01"}
 button{font:inherit;color:inherit}
@@ -105,12 +110,39 @@ input[type=range]{width:100%;accent-color:var(--btn)}
 .hero .stats{display:flex;gap:8px;position:relative}
 .hero .st{flex:1;background:rgba(255,255,255,.16);border-radius:14px;padding:8px 10px;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
 .hero .st b{display:block;font-size:15px;font-weight:900;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.hero .st span{font-size:11.5px;opacity:.9}
+.hero.v3{min-height:208px;background:#0b1424;display:flex;flex-direction:column;justify-content:flex-end}
+.hero.v3 video,.hero.v3 .poster{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:0}
+.hero.v3 .poster{background:center/cover no-repeat}
+.hero.v3 .veil{position:absolute;inset:0;z-index:0;background:linear-gradient(180deg,rgba(6,12,24,.15) 0%,rgba(6,12,24,.55) 45%,rgba(6,12,24,.92) 100%)}
+.hero.v3:before,.hero.v3:after{display:none}
+.hero.v3 h1,.hero.v3 p,.hero.v3 .stats{z-index:1}
+.ask{display:flex;gap:8px;align-items:center;margin-top:12px;background:var(--card);border-radius:var(--r);padding:6px 6px 6px 10px;box-shadow:var(--sh2);border:1px solid var(--sep)}
+.ask input{flex:1;border:0;background:transparent;color:var(--tx);font:inherit;font-size:14px;outline:none;padding:8px 4px;min-width:0}
+.ask .go{border:0;background:var(--grad);color:#fff;border-radius:12px;padding:8px 12px;display:flex;gap:4px;align-items:center;font-weight:700;font-size:13px;cursor:pointer;white-space:nowrap}
+.ask .av{width:34px;height:34px;border-radius:11px;display:grid;place-items:center;background:var(--soft);color:var(--accent);flex:none}
+.spons{display:flex;gap:10px;align-items:center;background:var(--card);border-radius:var(--r);padding:10px;margin-top:12px;box-shadow:var(--sh1);border:1px dashed var(--sep);color:var(--tx)}
+.spons img{width:64px;height:64px;border-radius:12px;object-fit:cover;flex:none}
+.spons small{display:inline-block;font-size:10.5px;color:var(--hint);border:1px solid var(--sep);border-radius:6px;padding:0 5px;margin-bottom:2px}
+.pill.feat{background:linear-gradient(135deg,#f59e0b,#f97316);color:#fff}
+.brandpick{display:flex;flex-wrap:wrap;gap:6px}
+.brandpick .chip{cursor:pointer}
+.ck{display:flex;gap:10px;align-items:flex-start;padding:8px 2px;border-bottom:1px solid var(--sep);cursor:pointer}
+.ck:last-child{border-bottom:0}.ck i{width:22px;height:22px;border-radius:7px;border:2px solid var(--sep);flex:none;display:grid;place-items:center;font-style:normal;font-size:13px;color:#fff}
+.ck.on i{background:var(--green);border-color:var(--green)}.ck.on span{color:var(--hint);text-decoration:line-through}
+.prog{height:8px;border-radius:8px;background:var(--bg2);overflow:hidden;margin:6px 0 2px}.prog b{display:block;height:100%;background:var(--grad);border-radius:8px;transition:width .3s var(--ease)}
+.cityrow{display:flex;align-items:center;gap:10px;padding:8px 2px;border-bottom:1px solid var(--sep);color:var(--tx)}
+.cityrow .bar2{flex:1;height:8px;background:var(--bg2);border-radius:6px;overflow:hidden}.cityrow .bar2 b{display:block;height:100%;background:var(--grad)}
+.repcard{width:100%;border-radius:var(--r-lg);box-shadow:var(--sh3);display:block}
+.empty .art.img{width:150px;height:110px;background:center/contain no-repeat url(assets/empty.webp);border-radius:0}
+.empty .art.img svg{display:none}
+table.cmp tr.same td{opacity:.55}
+table.cmp tr.diff td:first-child{font-weight:800;color:var(--tx)}
 .tiles{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:12px}
 .tile{background:var(--card);border-radius:var(--r);padding:10px 4px;text-align:center;font-size:12px;color:var(--tx);box-shadow:var(--sh1);display:flex;flex-direction:column;align-items:center;gap:6px;transition:transform .15s var(--ease)}
 .tile:active{transform:scale(.95)}
 .tile .ic{width:40px;height:40px;border-radius:13px;display:grid;place-items:center;color:#fff}
 .ic.c1{background:linear-gradient(135deg,#22c55e,#16a34a)}.ic.c2{background:linear-gradient(135deg,#f59e0b,#ea580c)}.ic.c3{background:linear-gradient(135deg,#6366f1,#7c3aed)}.ic.c4{background:linear-gradient(135deg,#06b6d4,#2563eb)}
-.ic.c5{background:linear-gradient(135deg,#ec4899,#e11d48)}
+.ic.c5{background:linear-gradient(135deg,#ec4899,#e11d48)}.ic.c6{background:linear-gradient(135deg,#0ea5e9,#14b8a6)}.ic.c7{background:linear-gradient(135deg,#f97316,#eab308)}.ic.c8{background:linear-gradient(135deg,#8b5cf6,#d946ef)}
 
 /* ------------------------------------------------------------ stories */
 .stories{display:flex;gap:12px;overflow-x:auto;scrollbar-width:none;padding:4px 2px 6px}
@@ -334,6 +366,13 @@ function errText(e) {
 // ---------------------------------------------------------------- icons (inline SVG, Lucide-style, MIT)
 const ICONS = {
   search: '<circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/>',
+  msg: '<path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/><path d="M8 9h8M8 13h5"/>',
+  check: '<path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/>',
+  wallet: '<path d="M19 7V4a1 1 0 0 0-1-1H5a2 2 0 0 0 0 4h15a1 1 0 0 1 1 1v4h-3a2 2 0 0 0 0 4h3a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1"/><path d="M3 5v14a2 2 0 0 0 2 2h15a1 1 0 0 0 1-1v-4"/>',
+  map: '<path d="M14.1 6.3 9.9 4.2a2 2 0 0 0-1.8 0L3.6 6.4A1 1 0 0 0 3 7.3v12.1a1 1 0 0 0 1.4.9l3.7-1.9a2 2 0 0 1 1.8 0l4.2 2.1a2 2 0 0 0 1.8 0l4.5-2.2a1 1 0 0 0 .6-.9V5.3a1 1 0 0 0-1.4-.9l-3.7 1.9a2 2 0 0 1-1.8 0z"/><path d="M15 6v15M9 3v15"/>',
+  plus: '<path d="M12 5v14M5 12h14"/>',
+  image: '<rect width="18" height="18" x="3" y="3" rx="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.1-3.1a2 2 0 0 0-2.8 0L6 21"/>',
+  heart: '<path d="M19 14c1.5-1.5 3-3.2 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.8 0-3 .5-4.5 2-1.5-1.5-2.7-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4 3 5.5l7 7z"/>',
   x: '<path d="M18 6 6 18M6 6l12 12"/>',
   sliders: '<path d="M21 4h-7M10 4H3M21 12h-9M8 12H3M21 20h-5M12 20H3M14 2v4M8 10v4M16 18v4"/>',
   home: '<path d="m3 10 9-7 9 7v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="M9 22V12h6v10"/>',
@@ -374,7 +413,7 @@ const ICONS = {
 };
 const ic = (n, cls = "") => `<svg class="i ${cls}" viewBox="0 0 24 24" aria-hidden="true">${ICONS[n] || ""}</svg>`;
 function hydrateIcons(root = document) { $$("[data-ic]", root).forEach((el) => { if (!el.firstChild) el.innerHTML = ic(el.dataset.ic, el.classList.contains("pi") ? "" : el.closest(".logo") ? "" : ""); }); }
-const emptyHtml = (icon, title, text = "", extra = "") => `<div class="empty"><div class="art">${ic(icon)}</div><b>${title}</b>${text}${extra}</div>`;
+const emptyHtml = (icon, title, text = "", extra = "") => `<div class="empty"><div class="art ${icon === "search" || icon === "car" || icon === "scale" || icon === "star" ? "img" : ""}">${ic(icon)}</div><b>${title}</b>${text}${extra}</div>`;
 const DEAL_KEYS = ["great", "good", "fair", "high", "over"];
 const DEAL_FA = { great: "معامله عالی", good: "معامله خوب", fair: "قیمت منصفانه", high: "کمی گران", over: "گران" };
 function imgLoaded(el) { el.classList.add("ok"); }
@@ -474,7 +513,7 @@ function cardHtml(a) {
   const spec = [yearOf(a), a.km != null ? kmShort(a.km) : "", a.gearbox_fa].filter(Boolean).join(" · ");
   const drop = a.price_drop ? `<span class="pill drop">${ic("down", "s")}${fa(a.price_drop)}٪</span>` : "";
   return `<div class="card ${a.is_erfan ? "erfan" : ""}" data-id="${a.id}">
-    <div class="img">${img}<div class="tl">${a.is_erfan ? '<span class="pill gold">نمایشگاه</span>' : dealPill(a)}${drop}</div>
+    <div class="img">${img}<div class="tl">${a.is_erfan ? '<span class="pill gold">نمایشگاه</span>' : (a.featured ? '<span class="pill feat">⭐ ویژه</span>' : "") + dealPill(a)}${drop}</div>
       ${a.is_erfan ? "" : `<div class="bl"><span class="pill glass">${esc(a.source_fa || "")}</span></div>`}
       <button class="fav ${FAVS.has(a.id) ? "on" : ""}" data-fav="${a.id}" aria-label="علاقه‌مندی">${ic("star", "s")}</button></div>
     <div class="b"><div class="t">${esc(a.title)}</div>
@@ -525,23 +564,34 @@ const SEEN = new Set(loadJSON("erfan_seen", []));
 async function viewHome() {
   setTab("home"); showBack(false); mainButton(null); secondaryButton(null);
   const hello = tg && tg.initDataUnsafe && tg.initDataUnsafe.user ? esc(tg.initDataUnsafe.user.first_name || "") : "";
+  const reduce = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
   view.innerHTML = `
-    <div class="hero"><h1>${hello ? `سلام ${hello} 👋` : "ماشین بعدی‌ات را پیدا کن"}</h1>
+    <div class="hero v3"><div class="poster" style="background-image:url(assets/hero-poster.webp)"></div>${reduce ? "" : `<video autoplay muted loop playsinline preload="metadata" poster="assets/hero-poster.webp" aria-hidden="true"><source src="assets/hero-loop.mp4" type="video/mp4"></video>`}<div class="veil"></div><h1>${hello ? `سلام ${hello} 👋` : "ماشین بعدی‌ات را پیدا کن"}</h1>
       <p>آگهی‌های دیوار، شیپور، باما، کانال‌ها و منطقه آزاد — یک‌جا، با تحلیل قیمت</p>
       <div class="stats"><div class="st"><b id="hsAds">…</b><span>آگهی فعال</span></div><div class="st"><b id="hsNew">…</b><span>تازه امروز</span></div><div class="st"><b id="hsSrc">…</b><span>منبع</span></div></div></div>
+    <form class="ask" id="askf"><span class="av">${ic("msg")}</span><input id="askq" enterkeyhint="send" placeholder="بهم بگو چی می‌خوای… مثلاً «خانوادگی اتومات حدود ۳ میلیارد»" aria-label="دستیار"><button class="go" type="submit">${ic("sparkles", "s")}پیدا کن</button></form>
     <div class="tiles">
       <a class="tile" href="#/valuate"><span class="ic c1">${ic("tag")}</span>ارزش ماشینم</a>
       <a class="tile" href="#/prices"><span class="ic c2">${ic("factory")}</span>قیمت کارخانه</a>
       <a class="tile" href="#/loan"><span class="ic c3">${ic("calc")}</span>محاسبه قسط</a>
       <a class="tile" href="#/market"><span class="ic c4">${ic("chart")}</span>روند بازار</a>
+      <a class="tile" href="#/sell"><span class="ic c7">${ic("plus")}</span>ثبت آگهی</a>
+      <a class="tile" href="#/guide"><span class="ic c6">${ic("check")}</span>چک‌لیست خرید</a>
+      <a class="tile" href="#/cost"><span class="ic c8">${ic("wallet")}</span>هزینه نگهداری</a>
+      <a class="tile" href="#/cities"><span class="ic c5">${ic("map")}</span>شهرها</a>
     </div>
+    <div id="spons"></div>
+    <div id="fy"></div>
     <div id="rates" class="rates"></div>
     <h2>${ic("zap", "s")} تازه‌های امروز <a href="#/today">همه ${ic("chev", "s")}</a></h2><div class="stories" id="stories">${Array.from({ length: 6 }, () => `<div class="story"><div class="ring sk"></div><span class="sk" style="height:10px"></span></div>`).join("")}</div>
     ${RECENT.length ? `<h2>${ic("clock", "s")} جستجوهای اخیر</h2><div class="chips" id="recent">${RECENT.map((r, i) => `<span class="chip" data-r="${i}">${esc(r)}</span>`).join("")}</div>` : ""}
     <h2>${ic("flame", "s")} معامله‌های داغ <a href="#/deals">همه ${ic("chev", "s")}</a></h2><div class="hscroll" id="deals">${skeleton(3)}</div>
+    <div id="rv"></div>
     <h2>${ic("chart", "s")} مدل‌های پرآگهی</h2><div class="mgrid" id="tops"><div class="mrow sk" style="height:62px"></div><div class="mrow sk" style="height:62px"></div></div>
     <h2>${ic("flag", "s")} موجودی نمایشگاه <a href="#/erfan">همه ${ic("chev", "s")}</a></h2><div class="hscroll" id="erf">${skeleton(2)}</div>
     <h2>${ic("sparkles", "s")} تازه‌ترین آگهی‌ها <a href="#/results">همه ${ic("chev", "s")}</a></h2><div class="grid" id="fresh">${skeleton(6)}</div>`;
+  $("#askf").onsubmit = (ev) => { ev.preventDefault(); const q = $("#askq").value.trim(); if (q) go("#/ask/" + encodeURIComponent(q)); };
+  loadHome3();
   if ($("#recent")) $("#recent").onclick = (e) => { const c = e.target.closest("[data-r]"); if (!c) return; F = { q: RECENT[+c.dataset.r] }; $("#q").value = F.q; saveFilters(); renderChips(); go("#/results"); };
   if (META && META.rates && (META.rates.aed || META.rates.usd)) {
     const old = META.rates.updated_at && Date.now() - Date.parse(META.rates.updated_at) > 86400000;
@@ -672,6 +722,11 @@ async function viewAd(id) {
       ${a.is_erfan ? "" : `<div class="muted" style="margin-top:8px">${esc(a.trust || "")}</div>`}</div>` : ""}
     ${a.risk && a.risk.filter((r) => r !== "no_photo").length ? `<div class="box" style="color:var(--red)">⚠️ ${a.risk.includes("deposit_first") ? "پیش از بازدید بیعانه پرداخت نکنید." : a.risk.includes("too_cheap") ? "قیمت به‌طور غیرعادی پایین است؛ با احتیاط." : "شرایط آگهی را دقیق بررسی کنید."}</div>` : ""}
     ${a.description ? `<details class="box" ${a.description.length < 280 ? "open" : ""}><summary>متن آگهی ${ic("chev", "s")}</summary><div class="desc">${esc(a.description)}</div></details>` : ""}
+    <div class="box"><div class="h">${ic("sparkles")} ابزارهای خرید</div><div class="actions">
+      ${a.brand ? `<a class="btn sm soft" href="#/guide/${a.brand}/${a.model || ""}">${ic("check", "s")} چک‌لیست بازدید</a>` : ""}
+      ${a.price ? `<a class="btn sm soft" href="#/tools/cost/${a.price}/${a.brand || ""}/${a.model || ""}">${ic("wallet", "s")} هزینه نگهداری</a>` : ""}
+      ${a.brand ? `<button class="btn sm ghost" id="simA">${ic("bell", "s")} مشابه آمد خبرم کن</button>` : ""}
+      <button class="btn sm ghost" id="card">${ic("image", "s")} کارت اشتراک</button></div></div>
     ${a.price ? loanBox(a.price) : ""}
     <div class="box"><div class="actions" style="margin-top:0;align-items:center"><span class="muted">این آگهی مفید بود؟</span>
         <button class="btn sm ghost" data-rk="up">${ic("thumb", "s")}</button><button class="btn sm ghost" data-rk="down"><span style="display:inline-flex;transform:scaleY(-1)">${ic("thumb", "s")}</span></button>
@@ -683,6 +738,12 @@ async function viewAd(id) {
   if (a.price) bindLoan(a.price);
   $("#cmp").onclick = async () => { try { await api("compare", { method: "POST", body: { ad_id: a.id } }); H.ok(); toast("به مقایسه اضافه شد"); } catch (e) { H.err(); toast(e.status === 409 ? "حداکثر ۳ آگهی در مقایسه" : errText(e)); } };
   $("#shr").onclick = () => { H.tap(); shareAd(a); };
+  if ($("#simA")) $("#simA").onclick = async () => {
+    const f = { brand: a.brand, model: a.model, year_min: a.year_g ? a.year_g - 1 : null, year_max: a.year_g ? a.year_g + 1 : null, price_max: a.price ? Math.round(a.price * 1.1) : null };
+    try { await api("searches", { method: "POST", body: { filters: f, name: `مشابه ${a.title}`.slice(0, 60) } }); H.ok(); toast("🔔 هشدار ساخته شد؛ مشابه این آمد در ربات خبرتان می‌کنیم"); }
+    catch (e) { H.err(); toast(e.status === 409 ? `حداکثر ${fa(e.data.max)} هشدار؛ یکی را حذف کنید` : errText(e)); }
+  };
+  $("#card").onclick = () => shareCard(a, photos[0]);
   if ($("#orig")) $("#orig").onclick = () => openLink(a.url);
   if ($("#call")) $("#call").onclick = () => openLink("tel:" + ((META && META.erfan.phone) || "09116378837"));
   $$("[data-rk]").forEach((b) => (b.onclick = () => report(a.id, b.dataset.rk)));
@@ -717,10 +778,16 @@ function viewTools() {
       ${t("#/prices", "c2", "factory", "قیمت کارخانه و بازار", "فاصلهٔ قیمت مصوب کارخانه با بازار خودروی صفر")}
       ${t("#/loan", "c3", "calc", "ماشین‌حساب اقساط", "قسط ماهانه با پیش‌پرداخت، مدت و سود دلخواه")}
       ${t("#/market", "c4", "chart", "روند قیمت بازار", "نمودار میانهٔ قیمت هر مدل در ۷ تا ۹۰ روز")}
-      ${t("#/compare", "c5", "scale", "مقایسهٔ خودروها", "تا ۳ آگهی کنار هم، بهترین مقدار سبز")}
+      ${t("#/compare", "c5", "scale", "مقایسهٔ خودروها", "تا ۳ آگهی کنار هم، تفاوت‌ها برجسته")}
+      ${t("#/ask", "c8", "msg", "دستیار «بگو چی می‌خوای»", "به زبان خودت بنویس؛ مدل‌های مناسب بودجه را پیشنهاد می‌دهد")}
+      ${t("#/guide", "c6", "check", "چک‌لیست خرید و بازدید", "مدارک، بدنه، موتور و نکات رایج هر مدل")}
+      ${t("#/cost", "c7", "wallet", "هزینهٔ نگهداری سالانه", "سوخت، بیمه، سرویس و افت ارزش")}
+      ${t("#/cities", "c4", "map", "آگهی‌ها به تفکیک شهر", "کدام شهر آگهی و فرصت بیشتری دارد")}
+      ${t("#/report", "c3", "image", "کارت گزارش هفتگی بازار", "تصویر آماده برای اشتراک‌گذاری")}
+      ${t("#/brands", "c1", "heart", "برندهای موردعلاقه", "شخصی‌سازی «برای شما»")}
     </div>
     <h2>${ic("info", "s")} بیشتر</h2>
-    <div style="display:grid;gap:8px">${t("#/more", "c4", "layers", "منابع، راهنمای خرید امن و تماس", "فهرست منابع آگهی و نکات ایمنی معامله")}</div>`;
+    <div style="display:grid;gap:8px">${t("#/sell", "c7", "plus", "ثبت آگهی خودروی من", "رایگان؛ پس از بررسی منتشر می‌شود")}${t("#/more", "c4", "layers", "منابع، ابزار جاسازی و تماس", "فهرست منابع، ویجت سایت، افزودن به گروه")}</div>`;
 }
 
 // ---------------------------------------------------------------- valuation
@@ -864,7 +931,7 @@ async function loadMore() {
 }
 function renderEmpty(d) {
   const sug = d.suggest || [];
-  $("#res").outerHTML = `<div class="empty" id="res"><div class="art">${ic("search")}</div><b>آگهی‌ای با این شرایط پیدا نشد</b>
+  $("#res").outerHTML = `<div class="empty" id="res"><div class="art img">${ic("search")}</div><b>آگهی‌ای با این شرایط پیدا نشد</b>
     ${sug.length ? `<p>با کمی تغییر پیدا می‌شود:</p><div class="seg" style="justify-content:center">${sug.map((s, i) => `<span class="chip on" data-sg="${i}">${esc(s.label)} (${fa(s.total)})</span>`).join("")}</div>` : "<p>فیلترها را کمتر کنید یا برای همین جستجو هشدار بسازید.</p>"}
     <div class="actions" style="justify-content:center"><button class="btn" id="eAlert">${ic("bell", "s")} وقتی آمد خبرم کن</button>${activeCount() ? `<button class="btn ghost" id="eClear">پاک کردن فیلترها</button>` : ""}</div></div>`;
   $$("[data-sg]").forEach((c) => (c.onclick = () => { F = apiToF(sug[+c.dataset.sg].filters, F.q); saveFilters(); renderChips(); H.sel(); viewResults(); }));
@@ -994,9 +1061,11 @@ async function viewCompare() {
     ["شهر", A.map((a) => a.city_fa || "—"), -1], ["منبع", A.map((a) => a.source_fa), -1], ["انتشار", A.map((a) => ago(a.posted_at || a.first_seen_at)), -1],
   ];
   box.innerHTML = `<table class="cmp"><tr><th></th>${A.map((a) => `<th><a href="#/ad/${a.id}">${a.photo ? `<img src="${esc(a.photo)}" alt="">` : ""}${esc(a.title)}</a></th>`).join("")}</tr>
-    ${rows.map(([l, v, b]) => `<tr><td class="muted">${l}</td>${v.map((x, i) => `<td class="${i === b ? "best" : ""}">${esc(x)}</td>`).join("")}</tr>`).join("")}
+    ${rows.map(([l, v, b]) => { const same = v.every((x) => x === v[0]); return `<tr class="${same ? "same" : "diff"}"><td class="muted">${l}</td>${v.map((x, i) => `<td class="${i === b ? "best" : ""}">${esc(x)}</td>`).join("")}</tr>`; }).join("")}
     <tr><td></td>${A.map((a) => `<td><button class="btn sm red" data-rm="${a.id}">حذف</button></td>`).join("")}</tr></table>
-    <div class="muted" style="margin:8px 4px">سبز = بهترین مقدار در هر ردیف</div>`;
+    <div class="muted" style="margin:8px 4px">سبز = بهترین مقدار · ردیف‌های پررنگ = تفاوت‌ها · کم‌رنگ = یکسان</div>
+    <div class="actions"><button class="btn sm soft" id="onlyDiff">${ic("layers", "s")} فقط تفاوت‌ها</button></div>`;
+  $("#onlyDiff").onclick = (e) => { const on = e.currentTarget.classList.toggle("on"); $$("table.cmp tr.same", box).forEach((r) => (r.style.display = on ? "none" : "")); e.currentTarget.innerHTML = ic("layers", "s") + (on ? " نمایش همه" : " فقط تفاوت‌ها"); };
   $$("[data-rm]", box).forEach((b) => (b.onclick = async () => { await api("compare/" + b.dataset.rm, { method: "DELETE" }); H.tap(); viewFavs("cmp"); }));
 }
 
@@ -1008,11 +1077,214 @@ function viewMore() {
     <div class="box"><b>🛡 راهنمای خرید امن</b><ul style="line-height:2;margin:6px 0;padding-inline-start:18px">
       <li>پیش از بازدید هیچ بیعانه‌ای پرداخت نکنید.</li><li>استعلام پلاک، خلافی و سند را بگیرید.</li>
       <li>کارشناسی فنی و بدنه را انجام دهید.</li><li>شرایط پلاک منطقه آزاد و گذر موقت را پیش از خرید استعلام کنید.</li></ul></div>
+    <div class="box"><b>🧩 این ربات را جای دیگر داشته باشید</b>
+      <div class="muted" style="margin:4px 0 8px">در گروه: <code>/search سوناتا</code> · در سایت: ویجت زیر را کپی کنید</div>
+      <code style="display:block;direction:ltr;text-align:left;font-size:11.5px;background:var(--bg2);padding:8px;border-radius:10px;word-break:break-all" id="emb"></code>
+      <div class="actions"><button class="btn sm" id="embc">${ic("copy", "s")} کپی کد ویجت</button><button class="btn sm ghost" id="grp">${ic("plus", "s")} افزودن به گروه</button></div></div>
+    <div class="box" id="mine"></div>
     <div class="box"><b>📡 منابع آگهی</b><div id="srcs" class="muted">…</div></div>
     <div class="box muted">${esc((META && META.trust) || "")}<br>${esc((META && META.disclaimer) || "")}</div>
     <button class="btn ghost w" onclick="Telegram.WebApp.close()">بازگشت به ربات</button>`;
   if ($("#adv")) $("#adv").onclick = () => tg.openTelegramLink("https://t.me/" + e.adviser.replace(/^@/, ""));
+  const wurl = location.href.replace(/[?#].*$/, "").replace(/[^/]*\.html$/, "").replace(/\/?$/, "/") + "widget.html?q=" + encodeURIComponent("سوناتا");
+  const code = `<iframe src="${wurl}" width="100%" height="520" style="border:0;border-radius:16px" loading="lazy"></iframe>`;
+  $("#emb").textContent = code;
+  $("#embc").onclick = () => { navigator.clipboard && navigator.clipboard.writeText(code); H.ok(); toast("کد ویجت کپی شد"); };
+  $("#grp").onclick = () => openTg(`https://t.me/${botName()}?startgroup=embed`);
+  api("me3").then((m) => {
+    const st = { pending: "⏳ در انتظار بررسی", approved: "✅ منتشر شده", rejected: "❌ رد شده", withdrawn: "🗑 حذف شده" };
+    $("#mine").innerHTML = `<b>📋 آگهی‌های من</b>${m.listings.length ? m.listings.map((l) => `<div class="kv"><span>${esc(l.title)}</span><b>${l.ad_id && l.status === "approved" ? `<a href="#/ad/${l.ad_id}">${st[l.status]}</a>` : st[l.status] || l.status}</b></div>`).join("") : `<div class="muted">هنوز آگهی ثبت نکرده‌اید.</div>`}
+      <div class="actions"><a class="btn sm" href="#/sell">${ic("plus", "s")} ثبت آگهی</a>${m.monetization ? `<button class="btn sm ghost" id="pro">💎 اشتراک حرفه‌ای</button>` : ""}</div>`;
+    if ($("#pro")) $("#pro").onclick = () => openTg(`https://t.me/${botName()}?start=pro`);
+  }).catch(() => ($("#mine").style.display = "none"));
   api("sources").then((d) => { $("#srcs").innerHTML = d.items.filter((s) => s.enabled).map((s) => `${esc(s.name)} · ${fa(s.active_ads)}`).join("<br>"); }).catch(() => ($("#srcs").textContent = ""));
+}
+
+
+// ---------------------------------------------------------------- upgrade 3: home extras, assistant, guide, cost, cities, report card, brands
+const botName = () => (META && META.bot) || "Erfanmotorsbot";
+function openTg(u) { try { tg.openTelegramLink(u); } catch (e) { window.open(u, "_blank"); } }
+let HOME3 = null;
+async function loadHome3() {
+  const d = await api("home3").catch(() => null);
+  HOME3 = d;
+  if (!d || !$("#fy")) return;
+  if (d.sponsored && d.sponsored.length) {
+    const s = d.sponsored[0];
+    $("#spons").innerHTML = `<a class="spons" href="#" id="sp1">${s.image ? `<img src="${esc(s.image)}" alt="" loading="lazy">` : ""}<div style="min-width:0"><small>آگهی ویژه</small><div class="t">${esc(s.title)}</div>${s.body ? `<div class="s" style="white-space:normal">${esc(s.body)}</div>` : ""}</div></a>`;
+    $("#sp1").onclick = (e) => { e.preventDefault(); api("sponsored", { method: "POST", body: { id: s.id } }).catch(() => {}); if (s.link) openLink(s.link); };
+  }
+  if (d.prefs && d.prefs.brands && d.prefs.brands.length) {
+    $("#fy").innerHTML = d.foryou.length ? `<h2>${ic("heart", "s")} برای شما <a href="#/brands">تغییر ${ic("chev", "s")}</a></h2><div class="hscroll">${d.foryou.map(cardHtml).join("")}</div>` : "";
+  } else if (d.prefs && !d.prefs.onboarded && META) {
+    const top = META.brands.filter((b) => b.n).slice(0, 12);
+    $("#fy").innerHTML = `<div class="box" style="margin-top:12px"><div class="h">${ic("heart")} چه برندهایی را دوست دارید؟</div><div class="muted" style="margin-bottom:8px">انتخاب کنید تا «برای شما» شخصی شود.</div>
+      <div class="brandpick" id="bp">${top.map((b) => `<span class="chip" data-b="${b.slug}">${esc(b.fa)}</span>`).join("")}</div>
+      <div class="actions"><button class="btn sm" id="bpok">ذخیره</button><button class="btn sm ghost" id="bpno">بعداً</button></div></div>`;
+    const pick = new Set();
+    $("#bp").onclick = (e) => { const c = e.target.closest("[data-b]"); if (!c) return; H.sel(); pick.has(c.dataset.b) ? pick.delete(c.dataset.b) : pick.add(c.dataset.b); c.classList.toggle("on"); };
+    $("#bpok").onclick = async () => { await api("prefs", { method: "POST", body: { brands: [...pick], onboarded: true } }).catch(() => {}); H.ok(); loadHome3(); };
+    $("#bpno").onclick = async () => { await api("prefs", { method: "POST", body: { onboarded: true } }).catch(() => {}); $("#fy").innerHTML = ""; };
+  }
+  const rv = (d.recent || []).filter((a) => !RECENT_IDS_HIDDEN);
+  if (rv.length && $("#rv")) $("#rv").innerHTML = `<h2>${ic("clock", "s")} بازدیدهای اخیر</h2><div class="hscroll">${rv.map(cardHtml).join("")}</div>`;
+}
+const RECENT_IDS_HIDDEN = false;
+
+async function viewAsk(q) {
+  setTab("tools"); showBack(true); mainButton(null); secondaryButton(null);
+  view.innerHTML = `<h2 style="margin-top:8px">${ic("msg", "s")} بهم بگو چی می‌خوای</h2>
+    <form class="ask" id="askf2" style="margin-top:4px"><span class="av">${ic("msg")}</span><input id="askq2" value="${esc(q)}" enterkeyhint="send" placeholder="مثلاً: شاسی‌بلند کم‌مصرف تا ۵ میلیارد در رشت"><button class="go" type="submit">${ic("sparkles", "s")}پیدا کن</button></form>
+    <div class="seg" style="margin-top:8px" id="exs">${["خانوادگی اتومات حدود ۳ میلیارد", "ماشین اول بی‌دردسر زیر ۱ میلیارد", "شاسی بلند تا ۵ میلیارد", "لوکس زیر قیمت بازار"].map((x) => `<span class="chip" data-x="${esc(x)}">${esc(x)}</span>`).join("")}</div>
+    <div id="askout" style="margin-top:10px"></div>`;
+  $("#askf2").onsubmit = (e) => { e.preventDefault(); const v = $("#askq2").value.trim(); if (v) go("#/ask/" + encodeURIComponent(v)); };
+  $("#exs").onclick = (e) => { const c = e.target.closest("[data-x]"); if (c) go("#/ask/" + encodeURIComponent(c.dataset.x)); };
+  if (!q) return;
+  $("#askout").innerHTML = `<div class="grid">${skeleton(4)}</div>`;
+  let d;
+  try { d = await api("assist?q=" + encodeURIComponent(q)); } catch (e) { $("#askout").innerHTML = emptyHtml("info", errText(e)); return; }
+  const chips = d.understood.length ? `<div class="note">🤖 فهمیدم: ${d.understood.map((x) => `<b>«${esc(x)}»</b>`).join(" · ")}</div>` : "";
+  let html = chips;
+  if (d.models && d.models.length) {
+    html += `<h2>مدل‌های پیشنهادی</h2><div style="display:grid;gap:8px">${d.models.map((m) => `<a class="mrow" href="#/model/${m.brand}/${m.model}"><span class="av">${esc((m.model_fa || "").slice(0, 4))}</span><div style="flex:1;min-width:0"><div class="t">${esc(m.brand_fa + " " + m.model_fa)} ${m.fits ? '<span class="pill good">در بودجه</span>' : '<span class="pill line">خارج از بودجه</span>'}</div><div class="s">میانهٔ بازار ${priceShort(m.median)} · ${fa(m.n)} آگهی</div></div>${ic("chev", "s")}</a>`).join("")}</div>`;
+  }
+  if (d.items && d.items.length) html += `<h2>آگهی‌های مطابق <a href="#/s/${d.hash}">همه (${fa(d.total)}) ${ic("chev", "s")}</a></h2><div class="grid">${d.items.map(cardHtml).join("")}</div>`;
+  if (!(d.models && d.models.length) && !(d.items && d.items.length)) html += emptyHtml("search", "چیزی پیدا نکردم", "<p>بودجه یا شرط‌ها را کمی تغییر دهید.</p>");
+  $("#askout").innerHTML = html;
+}
+
+async function viewGuide(b, m) {
+  setTab("tools"); showBack(true); mainButton(null); secondaryButton(null);
+  const brands = (META && META.brands) || [];
+  const g = await api(`guide/${b || "_"}/${m || "_"}`).catch(() => null);
+  if (!g) { view.innerHTML = emptyHtml("info", "خطا در دریافت چک‌لیست"); return; }
+  const key = "erfan_ck_" + (b || "") + "_" + (m || "");
+  const done = new Set(loadJSON(key, []));
+  const total = g.checklist.reduce((s, x) => s + x.items.length, 0);
+  view.innerHTML = `<h2 style="margin-top:8px">${ic("check", "s")} چک‌لیست خرید · ${esc(g.title)}</h2>
+    <div class="box"><div class="two"><select id="gb" aria-label="برند"><option value="">عمومی (همهٔ خودروها)</option>${brands.map((x) => `<option value="${x.slug}" ${x.slug === b ? "selected" : ""}>${esc(x.fa)}</option>`).join("")}</select><select id="gm" aria-label="مدل"><option value="">مدل</option></select></div>
+      <div class="prog"><b id="pg" style="width:0"></b></div><div class="muted" id="pgt"></div></div>
+    ${g.notes.length ? `<div class="box" style="border-inline-start:4px solid var(--orange)"><div class="h">⚠️ نکات رایج این مدل</div>${g.notes.map((n) => `<div style="margin:4px 0">• ${esc(n)}</div>`).join("")}</div>` : ""}
+    ${g.checklist.map((sec, si) => `<div class="box"><div class="h">${esc(sec.h)}</div>${sec.items.map((it, ii) => `<div class="ck ${done.has(si + "." + ii) ? "on" : ""}" data-k="${si}.${ii}"><i>✓</i><span>${esc(it)}</span></div>`).join("")}</div>`).join("")}
+    <div class="muted" style="margin:6px 4px 12px">نکات عمومی است و جای کارشناسی حضوری را نمی‌گیرد.</div>`;
+  const upd = () => { $("#pg").style.width = (done.size / total * 100) + "%"; $("#pgt").textContent = `${fa(done.size)} از ${fa(total)} مورد بررسی شد`; };
+  upd();
+  view.onclick = (e) => { const c = e.target.closest(".ck"); if (!c) return; H.sel(); const k = c.dataset.k; done.has(k) ? done.delete(k) : done.add(k); c.classList.toggle("on"); localStorage.setItem(key, JSON.stringify([...done])); upd(); };
+  const fillM = () => { const bb = brands.find((x) => x.slug === $("#gb").value); $("#gm").innerHTML = `<option value="">مدل</option>` + (bb ? bb.models.map((x) => `<option value="${x.slug}" ${x.slug === m ? "selected" : ""}>${esc(x.fa)}</option>`).join("") : ""); };
+  fillM();
+  $("#gb").onchange = () => { view.onclick = null; go("#/guide/" + ($("#gb").value || "")); };
+  $("#gm").onchange = () => { view.onclick = null; go(`#/guide/${$("#gb").value}/${$("#gm").value}`); };
+}
+
+function viewCost(price, b, m) {
+  setTab("tools"); showBack(true); mainButton(null); secondaryButton(null);
+  const p0 = Number(price) || 2e9;
+  view.innerHTML = `<h2 style="margin-top:8px">${ic("wallet", "s")} هزینهٔ نگهداری سالانه</h2>
+    <div class="box"><label class="muted">قیمت خودرو (میلیون تومان)</label><input type="number" inputmode="numeric" id="cp" value="${Math.round(p0 / 1e6)}" style="margin-top:6px">
+      <div class="row"><label>کارکرد سالانه: <b id="ckv"></b></label><input type="range" min="3000" max="50000" step="1000" value="15000" id="ck"></div>
+      <div class="row"><label>مصرف (لیتر در ۱۰۰ کیلومتر): <b id="clv"></b></label><input type="range" min="4" max="16" step="0.5" value="8.5" id="cl"></div>
+      <div class="row"><label>قیمت بنزین (تومان/لیتر): <b id="cfv"></b></label><input type="range" min="1500" max="10000" step="500" value="3000" id="cf"></div></div>
+    <div class="box" id="cout"><div class="sk" style="height:120px"></div></div>`;
+  let first = true, t = null;
+  const run = async () => {
+    $("#ckv").textContent = num(+$("#ck").value) + " کیلومتر"; $("#clv").textContent = fa($("#cl").value); $("#cfv").textContent = num(+$("#cf").value);
+    const price2 = (+toEn($("#cp").value) || 0) * 1e6;
+    if (!price2) return;
+    const q = `tco?price=${price2}&km_year=${$("#ck").value}&liter_price=${$("#cf").value}${first && b ? `&brand=${b}&model=${m || ""}` : `&l100=${$("#cl").value}`}`;
+    const r = await api(q).catch(() => null);
+    if (!r || !$("#cout")) return;
+    if (first) { first = false; $("#cl").value = r.l100; $("#clv").textContent = fa(r.l100); }
+    const row = (l, v, c) => `<div class="kv"><span>${l}</span><b style="${c ? "color:" + c : ""}">${priceShort(v)}</b></div>`;
+    $("#cout").innerHTML = `${row("⛽ سوخت", r.fuel_year)}${row("🛡 بیمه (ثالث + بدنه)", r.insurance_year)}${row("🔧 سرویس و تعمیرات", r.service_year)}${row("📉 افت ارزش", r.depreciation_year)}
+      <div class="kv" style="border-top:1px solid var(--sep);padding-top:8px;margin-top:4px"><span><b>جمع سالانه</b></span><b style="font-size:18px;color:var(--accent)">${priceShort(r.total_year)}</b></div>
+      <div class="kv"><span>ماهانه</span><b>${priceShort(r.total_year / 12)}</b></div><div class="kv"><span>هر کیلومتر</span><b>${num(r.per_km)} تومان</b></div>
+      <div class="muted" style="margin-top:6px">تخمینی است: بیمهٔ بدنه ≈ ۱٫۵٪، سرویس ≈ ۲٪ و افت ارزش ۵–۷٪ قیمت در سال.</div>`;
+  };
+  ["ck", "cl", "cf", "cp"].forEach((id) => ($("#" + id).oninput = () => { clearTimeout(t); t = setTimeout(run, 250); }));
+  run();
+}
+
+async function viewCities() {
+  setTab("tools"); showBack(true); mainButton(null); secondaryButton(null);
+  view.innerHTML = `<h2 style="margin-top:8px">${ic("map", "s")} آگهی‌ها به تفکیک شهر</h2><div class="box" id="cl"><div class="sk" style="height:240px"></div></div>`;
+  const d = await api("cities").catch(() => ({ items: [] }));
+  const items = (d.items || []).filter((c) => c.city !== "unknown");
+  const max = Math.max(1, ...items.map((c) => c.n));
+  $("#cl").innerHTML = items.length ? items.map((c) => `<a class="cityrow" href="#" data-c="${esc(c.city)}"><span style="width:92px;flex:none">${esc(c.city_fa || c.city)}</span><span class="bar2"><b style="width:${c.n / max * 100}%"></b></span><b style="width:46px;text-align:left">${fa(c.n)}</b>${c.deals ? `<span class="pill good">${fa(c.deals)} فرصت</span>` : ""}</a>`).join("") : `<div class="muted">داده‌ای نیست</div>`;
+  $("#cl").onclick = (e) => { const c = e.target.closest("[data-c]"); if (!c) return; e.preventDefault(); F = { cities: [c.dataset.c] }; saveFilters(); renderChips(); go("#/results"); };
+}
+
+async function viewReport() {
+  setTab("tools"); showBack(true); mainButton(null); secondaryButton(null);
+  view.innerHTML = `<h2 style="margin-top:8px">${ic("image", "s")} کارت گزارش هفتگی بازار</h2><div class="box"><div class="sk" style="aspect-ratio:1200/630"></div></div>`;
+  const w = await api("weekly").catch(() => null);
+  if (!w) { view.innerHTML = emptyHtml("info", "گزارش در دسترس نیست"); return; }
+  const lines = (w.movers || []).slice(0, 5).map((m) => [`${brandOf(m.brand)?.fa || m.brand} ${modelOf(m.brand, m.model)?.fa || m.model}`, `${Number(m.pct) < 0 ? "▼" : "▲"} ${fa(Math.abs(Number(m.pct)))}٪ · ${priceShort(Number(m.median))}`, Number(m.pct) < 0]);
+  if (!lines.length) (w.top || []).slice(0, 5).forEach((t) => lines.push([`${brandOf(t.brand)?.fa || t.brand} ${modelOf(t.brand, t.model)?.fa || t.model}`, `${fa(t.n)} آگهی تازه`, null]));
+  const url = await drawCard({ title: "گزارش هفتگی بازار خودرو", sub: `${fa(num(w.new_7d || 0))} آگهی تازه · ${fa(num(w.active || 0))} آگهی فعال`, lines });
+  view.innerHTML = `<h2 style="margin-top:8px">${ic("image", "s")} کارت گزارش هفتگی بازار</h2><div class="box"><img class="repcard" src="${url}" alt="کارت گزارش"></div>
+    <div class="actions"><a class="btn" href="${url}" download="erfan-weekly.png">${ic("down", "s")} ذخیرهٔ تصویر</a><button class="btn ghost" id="shareR">${ic("share", "s")} اشتراک</button></div>
+    <div class="muted" style="margin:8px 4px">میانهٔ قیمت آگهی‌های جدید این هفته در برابر هفتهٔ قبل؛ تخمینی است.</div>`;
+  $("#shareR").onclick = () => sharePng(url, "erfan-weekly.png");
+}
+
+async function viewBrands() {
+  setTab("tools"); showBack(true); mainButton(null); secondaryButton(null);
+  const pr = await api("prefs").catch(() => ({ brands: [] }));
+  const pick = new Set(pr.brands || []);
+  const top = ((META && META.brands) || []).slice(0, 30);
+  view.innerHTML = `<h2 style="margin-top:8px">${ic("heart", "s")} برندهای موردعلاقه</h2><div class="box"><div class="muted" style="margin-bottom:8px">تا ۶ برند؛ «برای شما» در خانه و ربات از این‌ها پر می‌شود.</div>
+    <div class="brandpick" id="bp">${top.map((b) => `<span class="chip ${pick.has(b.slug) ? "on" : ""}" data-b="${b.slug}">${esc(b.fa)}${b.n ? " · " + fa(b.n) : ""}</span>`).join("")}</div></div>`;
+  $("#bp").onclick = (e) => { const c = e.target.closest("[data-b]"); if (!c) return; if (!pick.has(c.dataset.b) && pick.size >= 6) { toast("حداکثر ۶ برند"); return; } H.sel(); pick.has(c.dataset.b) ? pick.delete(c.dataset.b) : pick.add(c.dataset.b); c.classList.toggle("on"); };
+  mainButton("ذخیره", async () => { try { await api("prefs", { method: "POST", body: { brands: [...pick], onboarded: true } }); H.ok(); toast("ذخیره شد"); go("#/"); } catch (e) { toast(errText(e)); } });
+}
+
+// ---- share card (canvas): branded background + ad photo + price
+function loadImg(src) { return new Promise((res) => { const i = new Image(); i.crossOrigin = "anonymous"; i.onload = () => res(i); i.onerror = () => res(null); i.src = src; }); }
+async function drawCard(o) {
+  const c = document.createElement("canvas"); c.width = 1200; c.height = 630;
+  const x = c.getContext("2d");
+  try { await document.fonts.load("900 40px Vazirmatn"); } catch (e) {}
+  const bg = await loadImg("assets/sharecard.webp");
+  if (bg) x.drawImage(bg, 0, 0, 1200, 630); else { const g = x.createLinearGradient(0, 0, 1200, 630); g.addColorStop(0, "#0b1a33"); g.addColorStop(1, "#0f766e"); x.fillStyle = g; x.fillRect(0, 0, 1200, 630); }
+  x.direction = "rtl"; x.textAlign = "right";
+  let tx = 1140;
+  if (o.photo) {
+    const im = await loadImg(o.photo);
+    if (im) {
+      x.save(); const r = 28, px = 60, py = 95, pw = 480, ph = 440;
+      x.beginPath(); x.moveTo(px + r, py); x.arcTo(px + pw, py, px + pw, py + ph, r); x.arcTo(px + pw, py + ph, px, py + ph, r); x.arcTo(px, py + ph, px, py, r); x.arcTo(px, py, px + pw, py, r); x.closePath(); x.clip();
+      const s = Math.max(pw / im.width, ph / im.height); x.drawImage(im, px + (pw - im.width * s) / 2, py + (ph - im.height * s) / 2, im.width * s, im.height * s); x.restore();
+    }
+  }
+  x.fillStyle = "#fff"; x.font = "900 46px Vazirmatn, Tahoma"; x.fillText(o.title, tx, 150, 560);
+  x.fillStyle = "#9fe7dc"; x.font = "500 28px Vazirmatn, Tahoma"; x.fillText(o.sub || "", tx, 200, 560);
+  let y = 270;
+  for (const [a, b, down] of (o.lines || [])) {
+    x.fillStyle = "#fff"; x.font = "700 30px Vazirmatn, Tahoma"; x.fillText(a, tx, y, 560);
+    x.fillStyle = down === true ? "#4ade80" : down === false ? "#fb923c" : "#fcd34d"; x.font = "800 30px Vazirmatn, Tahoma";
+    x.textAlign = "left"; x.direction = "rtl"; x.fillText(b, o.photo ? 600 : 80, y); x.textAlign = "right";
+    y += 56;
+  }
+  if (o.price) { x.fillStyle = "#f5a623"; x.font = "900 54px Vazirmatn, Tahoma"; x.fillText(o.price, tx, 420, 560); }
+  x.fillStyle = "rgba(255,255,255,.85)"; x.font = "600 26px Vazirmatn, Tahoma"; x.direction = "ltr"; x.textAlign = "right"; x.fillText("@" + botName() + " · Erfan Motors", 1140, 585);
+  return c.toDataURL("image/png");
+}
+async function sharePng(url, name) {
+  try {
+    const blob = await (await fetch(url)).blob();
+    const file = new File([blob], name, { type: "image/png" });
+    if (navigator.canShare && navigator.canShare({ files: [file] })) { await navigator.share({ files: [file] }); return; }
+  } catch (e) {}
+  const a = document.createElement("a"); a.href = url; a.download = name; a.click(); toast("تصویر ذخیره شد");
+}
+async function shareCard(a, photo) {
+  H.tap(); toast("در حال ساخت کارت…");
+  const url = await drawCard({ title: a.title, sub: [a.year_g ? fa(a.year_g) : "", a.km != null ? kmShort(a.km) : "", a.city_fa || ""].filter(Boolean).join(" · "), price: a.price ? priceShort(a.price) + " تومان" : "", photo, lines: a.deal ? [[a.deal.fa, a.market_pct != null ? `${fa(Math.abs(Math.round(a.market_pct)))}٪ ${a.market_pct < 0 ? "زیر" : "بالای"} بازار` : "", a.market_pct < 0]] : [] });
+  const box = document.createElement("div");
+  box.className = "box"; box.innerHTML = `<img class="repcard" src="${url}" alt="کارت"><div class="actions"><a class="btn sm" href="${url}" download="car-${a.id}.png">${ic("down", "s")} ذخیره</a><button class="btn sm ghost" id="shc">${ic("share", "s")} اشتراک تصویر</button></div>`;
+  const anchor = $("#card").closest(".box"); anchor.after(box); box.scrollIntoView({ behavior: "smooth", block: "center" });
+  $("#shc").onclick = () => sharePng(url, `car-${a.id}.png`);
 }
 
 // ---------------------------------------------------------------- filters bottom sheet (live count on MainButton)
@@ -1151,6 +1423,14 @@ async function route() {
     if (p[0] === "today") { F = { today: true }; SORT = "new"; saveFilters(); renderChips(); return await viewResults(); }
     if (p[0] === "erfan") { F = { erfan: true }; saveFilters(); renderChips(); return await viewResults(); }
     if (p[0] === "more") return viewMore();
+    if (p[0] === "ask") return await viewAsk(p[1] || "");
+    if (p[0] === "guide") return await viewGuide(p[1], p[2]);
+    if (p[0] === "cost") return viewCost();
+    if (p[0] === "tools" && p[1] === "cost") return viewCost(p[2], p[3], p[4]);
+    if (p[0] === "cities") return await viewCities();
+    if (p[0] === "report") return await viewReport();
+    if (p[0] === "brands") return await viewBrands();
+    if (p[0] === "sell") { openTg(`https://t.me/${botName()}?start=sell`); history.length > 1 ? history.back() : go("#/"); return; }
     return await viewHome();
   } catch (e) { view.innerHTML = emptyHtml("info", errText(e)); }
 }
@@ -1175,7 +1455,7 @@ if (tg) tg.BackButton.onClick(() => {
     else if (/^s_/.test(sp)) location.hash = "#/s/" + sp.slice(2);
     else if (/^md_/.test(sp)) { const [, b, m] = sp.split("_"); location.hash = `#/model/${b}/${m}`; }
     else if (/^m_/.test(sp)) { const [, b, m, y, pl] = sp.split("_"); location.hash = `#/market/${b}/${m}/${y}/${pl || "national"}`; }
-    else if (["erfan", "tools", "prices", "valuate", "loan", "deals", "today"].includes(sp)) location.hash = "#/" + sp;
+    else if (["erfan", "tools", "prices", "valuate", "loan", "deals", "today", "ask", "guide", "cost", "cities", "report", "brands"].includes(sp)) location.hash = "#/" + sp;
   }
   route();
 })();

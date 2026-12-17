@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>Erfan Motors · ویجت آگهی خودرو</title>
+<link href="https://cdn.jsdelivr.net/gh/rastikerdar/vazirmatn@v33.003/Vazirmatn-font-face.css" rel="stylesheet">
+<style>
+/* Embeddable widget: <iframe src=".../widget.html?q=سوناتا&limit=8&theme=dark" width="100%" height="520" style="border:0"></iframe>
+   params: q (Persian free text), brand, model, below=1 (below-market only), limit (≤20), theme=light|dark, bot (username), key (partner API key) */
+:root{--bg:#fff;--bg2:#f3f5f9;--tx:#0f1222;--hint:#7b8294;--acc:#0f766e;--gold:#f59e0b;--card:#fff;--sep:rgba(127,127,127,.16)}
+@media (prefers-color-scheme:dark){:root{--bg:#0d111a;--bg2:#0a0d14;--tx:#eef1f7;--hint:#8b93a7;--acc:#2dd4bf;--card:#151a26;--sep:rgba(255,255,255,.08)}}
+:root.dark{--bg:#0d111a;--bg2:#0a0d14;--tx:#eef1f7;--hint:#8b93a7;--acc:#2dd4bf;--card:#151a26;--sep:rgba(255,255,255,.08)}
+:root.light{--bg:#fff;--bg2:#f3f5f9;--tx:#0f1222;--hint:#7b8294;--acc:#0f766e;--card:#fff;--sep:rgba(127,127,127,.16)}
+*{box-sizing:border-box}html,body{margin:0;background:var(--bg);color:var(--tx);font-family:Vazirmatn,Tahoma,sans-serif;font-size:14px}
+header{display:flex;align-items:center;justify-content:space-between;padding:10px 12px;border-bottom:1px solid var(--sep)}
+header b{font-size:15px}header a{color:var(--acc);text-decoration:none;font-weight:700;font-size:13px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:10px;padding:12px}
+.c{background:var(--card);border:1px solid var(--sep);border-radius:14px;overflow:hidden;text-decoration:none;color:inherit;display:block;transition:transform .15s}
+.c:hover{transform:translateY(-2px)}
+.im{aspect-ratio:4/3;background:var(--bg2) center/cover no-repeat;position:relative}
+.pl{position:absolute;top:6px;right:6px;background:#16a34a;color:#fff;font-size:11px;border-radius:8px;padding:1px 7px;font-weight:700}
+.b{padding:8px 10px}.t{font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.p{color:var(--acc);font-weight:900;font-size:15px;margin:2px 0}
+.s{color:var(--hint);font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.msg{padding:30px;text-align:center;color:var(--hint)}
+footer{text-align:center;padding:6px 0 12px;font-size:11.5px;color:var(--hint)}footer a{color:var(--hint)}
+</style>
+</head>
+<body>
+<header><b id="ttl">آگهی‌های خودرو</b><a id="more" target="_blank" rel="noopener">همه در تلگرام ←</a></header>
+<div class="grid" id="g"><div class="msg">در حال بارگذاری…</div></div>
+<footer>قدرت‌گرفته از <a id="pw" target="_blank" rel="noopener">Erfan Motors</a> · اطلاعات از آگهی‌های عمومی</footer>
+<script>
+const API = "https://iywzsnpjjjpmhvvcmjjx.supabase.co/functions/v1/erfan-bot/v1";
+const qs = new URLSearchParams(location.search);
+const BOT = (qs.get("bot") || "Erfanmotorsbot").replace(/^@/, "");
+if (qs.get("theme")) document.documentElement.classList.add(qs.get("theme") === "dark" ? "dark" : "light");
+const FA = "۰۱۲۳۴۵۶۷۸۹", fa = (s) => String(s ?? "").replace(/\d/g, (d) => FA[d]);
+const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const price = (t) => !t ? "توافقی" : t >= 1e9 ? fa(+(t / 1e9).toFixed(2)) + " میلیارد" : fa(Math.round(t / 1e6)) + " میلیون";
+const link = (p) => `https://t.me/${BOT}?start=${p}`;
+document.getElementById("pw").href = link("widget");
+document.getElementById("more").href = link("widget");
+if (qs.get("q")) document.getElementById("ttl").textContent = "آگهی‌های " + qs.get("q");
+(async () => {
+  const p = new URLSearchParams();
+  for (const k of ["q", "brand", "model", "below", "year_min", "year_max", "price_max", "cities"]) if (qs.get(k)) p.set(k, qs.get(k));
+  p.set("limit", String(Math.min(20, Number(qs.get("limit")) || 8)));
+  try {
+    const r = await fetch(`${API}/${qs.get("below") === "1" ? "deals" : "search"}?${p}`, { headers: qs.get("key") ? { "x-api-key": qs.get("key") } : {} });
+    const d = await r.json();
+    const items = d.items || [];
+    document.getElementById("g").innerHTML = items.length ? items.map((a) => `<a class="c" href="${link("ad_" + a.id)}" target="_blank" rel="noopener">
+      <div class="im" style="${a.photo ? `background-image:url('${esc(a.photo)}')` : ""}">${a.market_pct != null && a.market_pct < -3 ? `<span class="pl">${fa(Math.round(-a.market_pct))}٪ زیر بازار</span>` : ""}</div>
+      <div class="b"><div class="t">${esc(a.title)}</div><div class="p">${a.approx ? "≈" : ""}${price(a.price)}</div>
+      <div class="s">${[a.km != null ? fa(Math.round(a.km / 1000)) + " هزار کیلومتر" : "", a.city_fa || "", a.source_fa || ""].filter(Boolean).map(esc).join(" · ")}</div></div></a>`).join("")
+      : `<div class="msg">آگهی‌ای پیدا نشد.</div>`;
+  } catch (e) { document.getElementById("g").innerHTML = `<div class="msg">خطا در دریافت آگهی‌ها</div>`; }
+})();
+</script>
+</body>
+</html>
