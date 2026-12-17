@@ -3,132 +3,271 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,maximum-scale=1">
+<meta name="color-scheme" content="light dark">
 <title>عرفان موتورز · جستجوی خودرو</title>
 <script src="https://telegram.org/js/telegram-web-app.js"></script>
 <link rel="preconnect" href="https://cdn.jsdelivr.net">
 <link href="https://cdn.jsdelivr.net/gh/rastikerdar/vazirmatn@v33.003/Vazirmatn-font-face.css" rel="stylesheet">
 <style>
+/* ------------------------------------------------------------ design tokens (Telegram theme aware) */
 :root{
-  --bg:var(--tg-theme-bg-color,#fff);--bg2:var(--tg-theme-secondary-bg-color,#f1f2f5);--tx:var(--tg-theme-text-color,#111);
-  --hint:var(--tg-theme-hint-color,#8a8f98);--link:var(--tg-theme-link-color,#2481cc);--btn:var(--tg-theme-button-color,#2481cc);
-  --btx:var(--tg-theme-button-text-color,#fff);--card:var(--tg-theme-section-bg-color,var(--bg));--sep:var(--tg-theme-section-separator-color,rgba(127,127,127,.15));
-  --red:var(--tg-theme-destructive-text-color,#e5484d);--green:#1f9d55;--gold:#c9a227;
+  --bg:var(--tg-theme-bg-color,#ffffff);--bg2:var(--tg-theme-secondary-bg-color,#f2f3f7);--tx:var(--tg-theme-text-color,#0f1222);
+  --hint:var(--tg-theme-hint-color,#8a8f9c);--link:var(--tg-theme-link-color,#2f6fed);--btn:var(--tg-theme-button-color,#2f6fed);
+  --btx:var(--tg-theme-button-text-color,#fff);--card:var(--tg-theme-section-bg-color,var(--bg));--sep:var(--tg-theme-section-separator-color,rgba(127,127,127,.14));
+  --accent:var(--tg-theme-accent-text-color,var(--btn));
+  --red:var(--tg-theme-destructive-text-color,#e5484d);--green:#16a34a;--lime:#65a30d;--blue:#2563eb;--orange:#ea580c;--gold:#d4a72c;
+  --soft:color-mix(in srgb,var(--btn) 10%,transparent);--soft2:color-mix(in srgb,var(--btn) 18%,transparent);
+  --r:16px;--r-sm:12px;--r-lg:22px;
+  --sh1:0 1px 2px rgba(16,24,40,.06),0 1px 3px rgba(16,24,40,.08);
+  --sh2:0 6px 18px -6px rgba(16,24,40,.16),0 2px 6px rgba(16,24,40,.06);
+  --sh3:0 18px 40px -12px rgba(16,24,40,.28);
+  --grad:linear-gradient(135deg,color-mix(in srgb,var(--btn) 92%,#7c3aed) 0%,color-mix(in srgb,var(--btn) 70%,#06b6d4) 100%);
+  --ease:cubic-bezier(.2,.8,.2,1);
   --top:calc(var(--tg-safe-area-inset-top,0px) + var(--tg-content-safe-area-inset-top,0px));
   --bot:calc(var(--tg-safe-area-inset-bottom,0px) + var(--tg-content-safe-area-inset-bottom,0px) + env(safe-area-inset-bottom,0px));
 }
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-html,body{margin:0;background:var(--bg2);color:var(--tx);font-family:Vazirmatn,Tahoma,system-ui,sans-serif;font-size:15px;line-height:1.55}
+html,body{margin:0;overflow-x:hidden;max-width:100%;background:var(--bg2);color:var(--tx);font-family:Vazirmatn,Tahoma,system-ui,sans-serif;font-size:15px;line-height:1.6;-webkit-font-smoothing:antialiased;font-feature-settings:"ss01"}
 button{font:inherit;color:inherit}
 a{color:var(--link);text-decoration:none}
-header{position:sticky;top:0;z-index:5;background:var(--bg);padding:calc(8px + var(--top)) 12px 6px;border-bottom:1px solid var(--sep)}
+svg.i{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round;flex:none;vertical-align:middle}
+svg.i.s{width:16px;height:16px}svg.i.l{width:24px;height:24px}
+.fill svg.i,svg.i.f{fill:currentColor}
+
+/* ------------------------------------------------------------ glass header */
+header{position:sticky;top:0;z-index:10;padding:calc(8px + var(--top)) 12px 6px;background:color-mix(in srgb,var(--bg) 78%,transparent);
+  backdrop-filter:saturate(180%) blur(18px);-webkit-backdrop-filter:saturate(180%) blur(18px);border-bottom:1px solid var(--sep)}
+.brandrow{display:flex;align-items:center;justify-content:space-between;margin:0 2px 8px}
+.logo{display:flex;align-items:center;gap:8px;font-weight:800;font-size:16px;letter-spacing:-.2px}
+.logo .mk{width:30px;height:30px;border-radius:10px;background:var(--grad);color:#fff;display:grid;place-items:center;box-shadow:var(--sh2)}
+.logo small{display:block;font-weight:500;font-size:11px;color:var(--hint);margin-top:-3px}
 .search{display:flex;gap:8px;align-items:center}
-.sbox{flex:1;display:flex;align-items:center;background:var(--bg2);border-radius:12px;padding:0 10px}
-.sbox input{flex:1;border:0;background:transparent;color:var(--tx);padding:10px 6px;font:inherit;outline:0;min-width:0}
-.sbox .x{border:0;background:none;color:var(--hint);font-size:18px;padding:0 2px;display:none}
-.ibtn{border:0;border-radius:12px;background:var(--bg2);padding:9px 12px;cursor:pointer;white-space:nowrap;position:relative}
-.ibtn .dot{position:absolute;top:-4px;left:-4px;background:var(--btn);color:var(--btx);border-radius:9px;font-size:11px;min-width:18px;height:18px;line-height:18px;text-align:center;padding:0 4px}
-.btn{border:0;border-radius:12px;background:var(--btn);color:var(--btx);padding:10px 14px;cursor:pointer}
-.btn.ghost{background:var(--bg2);color:var(--tx)}.btn.sm{padding:6px 11px;font-size:13px;border-radius:10px}.btn.w{width:100%}
-.btn.red{background:transparent;color:var(--red)}
+.sbox{flex:1;display:flex;align-items:center;gap:4px;background:var(--bg2);border-radius:14px;padding:0 10px;border:1px solid transparent;transition:border-color .2s,box-shadow .2s}
+.sbox:focus-within{border-color:color-mix(in srgb,var(--btn) 45%,transparent);box-shadow:0 0 0 4px var(--soft)}
+.sbox svg{color:var(--hint)}
+.sbox input{flex:1;border:0;background:transparent;color:var(--tx);padding:11px 4px;font:inherit;outline:0;min-width:0}
+.sbox input::-webkit-search-cancel-button{display:none}
+.sbox .x{border:0;background:none;color:var(--hint);padding:2px;display:none;cursor:pointer}
+.ibtn{border:0;border-radius:14px;background:var(--bg2);padding:10px 12px;cursor:pointer;white-space:nowrap;position:relative;display:flex;align-items:center;gap:6px;transition:transform .15s var(--ease)}
+.ibtn:active{transform:scale(.95)}
+.ibtn .dot{position:absolute;top:-5px;left:-5px;background:var(--btn);color:var(--btx);border-radius:9px;font-size:11px;min-width:18px;height:18px;line-height:18px;text-align:center;padding:0 4px;box-shadow:0 0 0 2px var(--bg)}
+
+/* ------------------------------------------------------------ buttons, chips, pills */
+.btn{border:0;border-radius:14px;background:var(--btn);color:var(--btx);padding:11px 16px;cursor:pointer;font-weight:600;display:inline-flex;align-items:center;justify-content:center;gap:6px;transition:transform .15s var(--ease),filter .2s}
+.btn:active{transform:scale(.97);filter:brightness(.95)}
+.btn.ghost{background:var(--bg2);color:var(--tx);font-weight:500}.btn.soft{background:var(--soft);color:var(--accent)}
+.btn.sm{padding:7px 12px;font-size:13px;border-radius:11px}.btn.w{width:100%}
+.btn.red{background:transparent;color:var(--red)}.btn.grad{background:var(--grad);color:#fff;box-shadow:var(--sh2)}
 .chips{display:flex;gap:6px;overflow-x:auto;padding:8px 0 2px;scrollbar-width:none}
 .chips::-webkit-scrollbar{display:none}
-.chip{white-space:nowrap;border-radius:999px;padding:5px 12px;background:var(--bg2);font-size:13px;cursor:pointer;border:1px solid transparent;user-select:none}
+.chip{white-space:nowrap;border-radius:999px;padding:6px 13px;background:var(--bg2);font-size:13px;cursor:pointer;border:1px solid transparent;user-select:none;transition:background .2s,color .2s,transform .15s var(--ease);display:inline-flex;align-items:center;gap:4px}
+.chip:active{transform:scale(.95)}
 .chip.on{background:var(--btn);color:var(--btx)}
-.chip.act{background:color-mix(in srgb,var(--btn) 14%,transparent);color:var(--btn);border-color:color-mix(in srgb,var(--btn) 35%,transparent)}
-.chip.act b{font-weight:400;margin-inline-start:6px;opacity:.8}
-main{padding:10px 10px calc(76px + var(--bot))}
-h2{font-size:16px;margin:18px 4px 8px;display:flex;justify-content:space-between;align-items:center}
-h2 a{font-size:13px;font-weight:400}
-.muted{color:var(--hint);font-size:13px}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:10px}
-.hscroll{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(160px,46%);gap:10px;overflow-x:auto;scrollbar-width:none;padding-bottom:4px}
-.hscroll::-webkit-scrollbar{display:none}
-.card{background:var(--card);border-radius:14px;overflow:hidden;cursor:pointer;position:relative;display:flex;flex-direction:column;transition:transform .12s}
-.card:active{transform:scale(.98)}
-.card.erfan{outline:2px solid var(--gold)}
-.card .img{aspect-ratio:4/3;background:var(--bg2);position:relative;overflow:hidden}
-.card .img img{width:100%;height:100%;object-fit:cover;display:block}
-.card .img .ph{width:100%;height:100%;display:flex;align-items:center;justify-content:center;font-size:34px;opacity:.5}
-.card .src{position:absolute;bottom:6px;right:6px;background:rgba(0,0,0,.55);color:#fff;font-size:11px;border-radius:7px;padding:1px 7px;backdrop-filter:blur(4px)}
-.card .deal{position:absolute;top:6px;right:6px;background:var(--green);color:#fff;font-size:11px;border-radius:7px;padding:1px 7px}
-.card .fav{position:absolute;top:4px;left:4px;border:0;background:rgba(0,0,0,.35);color:#fff;border-radius:50%;width:30px;height:30px;font-size:15px;cursor:pointer}
-.card .fav.on{color:#ffd54a}
-.card .b{padding:8px 10px 10px;display:flex;flex-direction:column;gap:2px;flex:1}
-.t{font-weight:700;font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.p{font-weight:800;font-size:15px}
-.s{color:var(--hint);font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.chip.act{background:var(--soft);color:var(--accent);border-color:color-mix(in srgb,var(--btn) 30%,transparent)}
+.chip.act b{font-weight:400;margin-inline-start:4px;opacity:.75}
+.pill{display:inline-flex;align-items:center;gap:4px;font-size:11.5px;font-weight:700;border-radius:999px;padding:2px 9px;line-height:1.6;color:#fff;white-space:nowrap}
+.pill.great{background:var(--green)}.pill.good{background:var(--lime)}.pill.fair{background:var(--blue)}.pill.high{background:var(--orange)}.pill.over{background:var(--red)}
+.pill.drop{background:#0ea5e9}.pill.gold{background:var(--gold);color:#1b1400}.pill.glass{background:rgba(15,18,34,.55);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);font-weight:500}
+.pill.line{background:var(--soft);color:var(--accent)}
 .badge{display:inline-block;font-size:11px;border-radius:7px;padding:0 6px;background:var(--bg2);font-weight:500}
-.badge.g{background:rgba(31,157,85,.14);color:var(--green)}.badge.r{background:rgba(229,72,77,.12);color:var(--red)}
-.erf{position:absolute;top:6px;right:6px;background:var(--gold);color:#000;font-size:11px;border-radius:7px;padding:1px 7px}
-.sk{background:linear-gradient(90deg,var(--bg2) 25%,color-mix(in srgb,var(--bg2) 60%,var(--bg)) 50%,var(--bg2) 75%);background-size:200% 100%;animation:sh 1.2s infinite linear;border-radius:8px}
-@keyframes sh{to{background-position:-200% 0}}
-.skc .img{aspect-ratio:4/3}.skc .l{height:12px;margin:8px 10px 0}.skc .l.s2{width:60%;margin-bottom:10px}
-nav.tabs{position:fixed;bottom:0;left:0;right:0;background:var(--bg);display:flex;justify-content:space-around;padding:6px 0 calc(6px + var(--bot));border-top:1px solid var(--sep);z-index:6}
-nav.tabs a{color:var(--hint);font-size:11px;text-align:center;flex:1;position:relative}
-nav.tabs a.on{color:var(--btn)}
-nav.tabs b{display:block;font-size:20px;font-weight:400;line-height:1.3}
-nav.tabs i{position:absolute;top:-2px;left:calc(50% - 22px);background:var(--red);color:#fff;font-style:normal;border-radius:8px;font-size:10px;padding:0 5px}
-.sheet{position:fixed;inset:0;background:rgba(0,0,0,0);z-index:20;pointer-events:none;transition:background .2s}
-.sheet.open{background:rgba(0,0,0,.4);pointer-events:auto}
-.sheet .in{position:absolute;bottom:0;left:0;right:0;max-height:90vh;overflow:auto;background:var(--bg);border-radius:18px 18px 0 0;padding:6px 14px calc(90px + var(--bot));transform:translateY(100%);transition:transform .25s ease}
-.sheet.open .in{transform:none}
-.grab{width:38px;height:5px;border-radius:3px;background:var(--sep);margin:4px auto 10px}
+.badge.g{background:rgba(22,163,74,.13);color:var(--green)}.badge.r{background:rgba(229,72,77,.12);color:var(--red)}
+
+/* ------------------------------------------------------------ layout */
+main{padding:10px 12px calc(84px + var(--bot));animation:fade .25s var(--ease)}
+@keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+h2{font-size:16px;font-weight:800;margin:20px 2px 10px;display:flex;justify-content:space-between;align-items:center;letter-spacing:-.2px}
+h2 a{font-size:13px;font-weight:500;display:inline-flex;align-items:center;gap:2px}
+h2 .muted{font-weight:400}
+.muted{color:var(--hint);font-size:13px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(158px,45%),1fr));gap:10px}
+.hscroll{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(160px,46%);gap:10px;overflow-x:auto;scrollbar-width:none;padding:2px 2px 6px;margin:0 -2px;scroll-snap-type:x proximity}
+.hscroll>*{scroll-snap-align:start}
+.hscroll::-webkit-scrollbar{display:none}
+.box{background:var(--card);border-radius:var(--r);padding:14px;margin:10px 0;box-shadow:var(--sh1)}
+.box>b:first-child,.box .h{display:flex;align-items:center;gap:6px;font-size:15px;font-weight:800}
 .row{margin:14px 0}.row>label{display:block;font-size:13px;color:var(--hint);margin-bottom:6px}
-select,.in input[type=number],.in input[type=text],.box input[type=number]{width:100%;border:0;border-radius:10px;background:var(--bg2);color:var(--tx);padding:10px;font:inherit}
+select,input[type=number],input[type=text],input[type=range]{font:inherit}
+select,.in input[type=number],.in input[type=text],.box input[type=number],.box input[type=text]{width:100%;border:1px solid transparent;border-radius:12px;background:var(--bg2);color:var(--tx);padding:11px;outline:0;transition:border-color .2s}
+select:focus,input:focus{border-color:color-mix(in srgb,var(--btn) 45%,transparent)}
+input[type=range]{width:100%;accent-color:var(--btn)}
 .two{display:flex;gap:8px}.two>*{flex:1;min-width:0}
 .seg{display:flex;gap:6px;flex-wrap:wrap}
-.segc{display:flex;background:var(--bg2);border-radius:11px;padding:3px;margin:4px 0 10px}
-.segc a{flex:1;text-align:center;padding:6px;border-radius:9px;color:var(--tx);font-size:14px}
-.segc a.on{background:var(--bg);box-shadow:0 1px 3px rgba(0,0,0,.12)}
-.gal{position:relative;margin:-10px -10px 0}
+.segc{display:flex;background:var(--bg2);border-radius:13px;padding:3px;margin:4px 0 10px}
+.segc a{flex:1;text-align:center;padding:7px;border-radius:10px;color:var(--tx);font-size:13.5px;display:flex;align-items:center;justify-content:center;gap:5px;transition:background .2s}
+.segc a.on{background:var(--card);box-shadow:var(--sh1);font-weight:700}
+
+/* ------------------------------------------------------------ hero + tiles */
+.hero{position:relative;border-radius:var(--r-lg);padding:18px 16px 16px;color:#fff;background:var(--grad);overflow:hidden;box-shadow:var(--sh3);margin-top:4px}
+.hero:before{content:"";position:absolute;inset:auto -40px -70px auto;width:220px;height:220px;border-radius:50%;background:rgba(255,255,255,.12)}
+.hero:after{content:"";position:absolute;inset:-60px auto auto -50px;width:180px;height:180px;border-radius:50%;background:rgba(255,255,255,.08)}
+.hero h1{margin:0;font-size:20px;font-weight:900;letter-spacing:-.3px;position:relative}
+.hero p{margin:4px 0 12px;opacity:.9;font-size:13px;position:relative}
+.hero .stats{display:flex;gap:8px;position:relative}
+.hero .st{flex:1;background:rgba(255,255,255,.16);border-radius:14px;padding:8px 10px;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+.hero .st b{display:block;font-size:15px;font-weight:900;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.hero .st span{font-size:11.5px;opacity:.9}
+.tiles{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:12px}
+.tile{background:var(--card);border-radius:var(--r);padding:10px 4px;text-align:center;font-size:12px;color:var(--tx);box-shadow:var(--sh1);display:flex;flex-direction:column;align-items:center;gap:6px;transition:transform .15s var(--ease)}
+.tile:active{transform:scale(.95)}
+.tile .ic{width:40px;height:40px;border-radius:13px;display:grid;place-items:center;color:#fff}
+.ic.c1{background:linear-gradient(135deg,#22c55e,#16a34a)}.ic.c2{background:linear-gradient(135deg,#f59e0b,#ea580c)}.ic.c3{background:linear-gradient(135deg,#6366f1,#7c3aed)}.ic.c4{background:linear-gradient(135deg,#06b6d4,#2563eb)}
+.ic.c5{background:linear-gradient(135deg,#ec4899,#e11d48)}
+
+/* ------------------------------------------------------------ stories */
+.stories{display:flex;gap:12px;overflow-x:auto;scrollbar-width:none;padding:4px 2px 6px}
+.stories::-webkit-scrollbar{display:none}
+.story{flex:none;width:70px;text-align:center;font-size:11.5px;cursor:pointer;color:var(--tx)}
+.story .ring{width:66px;height:66px;border-radius:50%;padding:2.5px;background:conic-gradient(from 210deg,#f59e0b,#ec4899,#8b5cf6,#06b6d4,#f59e0b);margin:0 auto 4px;transition:transform .15s var(--ease)}
+.story.seen .ring{background:var(--sep)}
+.story:active .ring{transform:scale(.93)}
+.story .ring>div{width:100%;height:100%;border-radius:50%;border:2.5px solid var(--bg2);background:var(--bg2) center/cover no-repeat;display:grid;place-items:center;font-size:22px}
+.story span{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sv{position:fixed;inset:0;z-index:40;background:#000;color:#fff;display:none;flex-direction:column}
+.sv.open{display:flex;animation:fade .2s}
+.sv .bars{display:flex;gap:4px;padding:calc(10px + var(--top)) 10px 6px}
+.sv .bars i{flex:1;height:3px;border-radius:2px;background:rgba(255,255,255,.3);overflow:hidden}
+.sv .bars i b{display:block;height:100%;width:0;background:#fff}
+.sv .bars i.done b{width:100%}
+.sv .bars i.run b{animation:prog 4.5s linear forwards}
+@keyframes prog{to{width:100%}}
+.sv .ph{flex:1;background:#111 center/contain no-repeat;position:relative}
+.sv .ph .tap{position:absolute;top:0;bottom:0;width:40%}.sv .ph .tap.l{left:0}.sv .ph .tap.r{right:0}
+.sv .cap{padding:14px 16px calc(16px + var(--bot));background:linear-gradient(transparent,rgba(0,0,0,.85) 30%)}
+.sv .cap .t{font-size:18px;font-weight:800}.sv .cap .p{font-size:20px;font-weight:900;margin:2px 0 8px}
+.sv .close{position:absolute;top:calc(22px + var(--top));left:12px;border:0;background:rgba(255,255,255,.15);color:#fff;border-radius:50%;width:34px;height:34px;display:grid;place-items:center;z-index:2}
+
+/* ------------------------------------------------------------ cards */
+.card{background:var(--card);border-radius:var(--r);overflow:hidden;cursor:pointer;position:relative;display:flex;flex-direction:column;box-shadow:var(--sh1);transition:transform .18s var(--ease),box-shadow .2s}
+.card:active{transform:scale(.975);box-shadow:var(--sh2)}
+.card.erfan{box-shadow:0 0 0 2px var(--gold),var(--sh2)}
+.card .img{aspect-ratio:4/3;background:var(--bg2);position:relative;overflow:hidden}
+.card .img img{width:100%;height:100%;object-fit:cover;display:block;transition:opacity .3s;opacity:0}
+.card .img img.ok{opacity:1}
+.card .img:after{content:"";position:absolute;inset:auto 0 0 0;height:42%;background:linear-gradient(transparent,rgba(0,0,0,.45));pointer-events:none}
+.ph{width:100%;height:100%;display:grid;place-items:center;color:var(--hint);opacity:.6}
+.ph svg{width:42px;height:42px}
+.card .tl{position:absolute;top:7px;right:7px;display:flex;flex-direction:column;gap:4px;align-items:flex-start;z-index:1}
+.card .bl{position:absolute;bottom:7px;right:7px;z-index:1}
+.card .fav{position:absolute;top:6px;left:6px;border:0;background:rgba(15,18,34,.38);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);color:#fff;border-radius:50%;width:32px;height:32px;display:grid;place-items:center;cursor:pointer;z-index:1;transition:transform .2s var(--ease)}
+.card .fav:active{transform:scale(.85)}
+.card .fav.on{color:#ffd54a}.card .fav.on svg{fill:currentColor}
+.card .b{padding:9px 11px 11px;display:flex;flex-direction:column;gap:1px;flex:1}
+.t{font-weight:700;font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.p{font-weight:900;font-size:16px;letter-spacing:-.2px}
+.p small{font-weight:500;color:var(--hint);font-size:11px;text-decoration:line-through;margin-inline-start:4px}
+.s{color:var(--hint);font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:flex;align-items:center;gap:4px}
+.erf{background:var(--gold);color:#1b1400}
+
+/* ------------------------------------------------------------ skeletons, empty, toast */
+.sk{background:linear-gradient(90deg,var(--bg2) 25%,color-mix(in srgb,var(--bg2) 55%,var(--bg)) 50%,var(--bg2) 75%);background-size:200% 100%;animation:sh 1.2s infinite linear;border-radius:8px}
+@keyframes sh{to{background-position:-200% 0}}
+.skc{box-shadow:none}.skc .img{aspect-ratio:4/3;border-radius:0}.skc .l{height:12px;margin:9px 11px 0}.skc .l.s2{width:60%;margin-bottom:11px}
+.empty{text-align:center;padding:38px 16px;color:var(--hint)}
+.empty .art{width:84px;height:84px;margin:0 auto 10px;border-radius:28px;background:var(--soft);color:var(--accent);display:grid;place-items:center}
+.empty .art svg{width:40px;height:40px}
+.empty b{color:var(--tx);display:block;margin-bottom:4px;font-size:15px}
+.toast{position:fixed;bottom:calc(88px + var(--bot));left:50%;transform:translateX(-50%) translateY(20px);opacity:0;background:rgba(15,18,34,.92);color:#fff;padding:9px 16px;border-radius:14px;font-size:13px;z-index:50;transition:.25s var(--ease);pointer-events:none;max-width:90vw;text-align:center;box-shadow:var(--sh3)}
+.toast.on{opacity:1;transform:translateX(-50%)}
+.note{background:var(--soft);border-radius:12px;padding:9px 12px;font-size:13px;margin-bottom:8px}
+.bar{display:flex;justify-content:space-between;align-items:center;margin:2px 2px 8px;gap:8px}
+.loader{text-align:center;padding:16px;color:var(--hint)}
+.rates{font-size:12px;color:var(--hint);margin:8px 4px 0;display:flex;gap:6px;align-items:center}
+
+/* ------------------------------------------------------------ bottom nav */
+nav.tabs{position:fixed;bottom:0;left:0;right:0;display:flex;justify-content:space-around;padding:6px 6px calc(6px + var(--bot));z-index:12;
+  background:color-mix(in srgb,var(--bg) 82%,transparent);backdrop-filter:saturate(180%) blur(18px);-webkit-backdrop-filter:saturate(180%) blur(18px);border-top:1px solid var(--sep)}
+nav.tabs a{color:var(--hint);font-size:11px;text-align:center;flex:1;position:relative;display:flex;flex-direction:column;align-items:center;gap:2px;padding:4px 0;border-radius:12px;transition:color .2s}
+nav.tabs a .pi{width:46px;height:28px;border-radius:14px;display:grid;place-items:center;transition:background .25s var(--ease)}
+nav.tabs a.on{color:var(--accent);font-weight:700}
+nav.tabs a.on .pi{background:var(--soft2)}
+nav.tabs i{position:absolute;top:0;left:calc(50% - 22px);background:var(--red);color:#fff;font-style:normal;border-radius:8px;font-size:10px;padding:0 5px}
+
+/* ------------------------------------------------------------ sheet */
+.sheet{position:fixed;inset:0;background:rgba(0,0,0,0);z-index:30;pointer-events:none;transition:background .25s}
+.sheet.open{background:rgba(8,10,20,.45);pointer-events:auto}
+.sheet .in{position:absolute;bottom:0;left:0;right:0;max-height:90vh;overflow:auto;background:var(--bg);border-radius:24px 24px 0 0;padding:6px 16px calc(90px + var(--bot));transform:translateY(100%);transition:transform .32s var(--ease);box-shadow:var(--sh3)}
+.sheet.open .in{transform:none}
+.grab{width:40px;height:5px;border-radius:3px;background:var(--sep);margin:6px auto 12px}
+
+/* ------------------------------------------------------------ ad page */
+.gal{position:relative;margin:-10px -12px 0;border-radius:0 0 var(--r-lg) var(--r-lg);overflow:hidden;box-shadow:var(--sh2)}
 .gallery{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;background:#000}
 .gallery::-webkit-scrollbar{display:none}
 .gallery img{width:100%;flex:none;scroll-snap-align:center;aspect-ratio:4/3;object-fit:cover}
-.gcount{position:absolute;bottom:10px;left:10px;background:rgba(0,0,0,.55);color:#fff;border-radius:8px;font-size:12px;padding:1px 8px}
-.box{background:var(--card);border-radius:14px;padding:12px;margin:10px 0}
-.specs{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px 8px;font-size:14px;text-align:center}.specs div span{color:var(--hint);display:block;font-size:11.5px}
+.gcount{position:absolute;bottom:12px;left:12px}
+.dots{position:absolute;bottom:14px;right:0;left:0;display:flex;justify-content:center;gap:5px;pointer-events:none}
+.dots i{width:6px;height:6px;border-radius:3px;background:rgba(255,255,255,.5);transition:width .25s var(--ease),background .25s}
+.dots i.on{width:16px;background:#fff}
+.titlebox{margin-top:-26px;position:relative;z-index:2}
+.bigp{font-size:24px;font-weight:900;letter-spacing:-.4px;margin-top:4px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.specs{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.specs div{background:var(--bg2);border-radius:12px;padding:8px 6px;text-align:center;font-size:13.5px;font-weight:600}
+.specs div span{color:var(--hint);display:flex;align-items:center;justify-content:center;gap:3px;font-size:11px;font-weight:400;margin-bottom:2px}
 .actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
-.empty{text-align:center;padding:36px 14px;color:var(--hint)}
-.empty .big{font-size:42px}
-.desc{white-space:pre-wrap;font-size:14px;line-height:1.9}
+.qa{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.qa button{border:0;background:var(--bg2);border-radius:14px;padding:10px 4px;display:flex;flex-direction:column;align-items:center;gap:4px;font-size:12px;cursor:pointer;transition:transform .15s var(--ease)}
+.qa button:active{transform:scale(.94)}
+.qa button.on{color:var(--accent);background:var(--soft)}
+.desc{white-space:pre-wrap;font-size:14px;line-height:1.95}
+details summary{cursor:pointer;font-weight:700;list-style:none;display:flex;justify-content:space-between}
+details summary::-webkit-details-marker{display:none}
+.meter{display:flex;gap:3px;margin:10px 0 4px;direction:ltr}
+.meter i{flex:1;height:8px;border-radius:4px;opacity:.25}
+.meter i.on{opacity:1;transform:scaleY(1.35)}
+.meter i:nth-child(1){background:var(--green)}.meter i:nth-child(2){background:var(--lime)}.meter i:nth-child(3){background:var(--blue)}.meter i:nth-child(4){background:var(--orange)}.meter i:nth-child(5){background:var(--red)}
+.mlab{display:flex;justify-content:space-between;font-size:10.5px;color:var(--hint);direction:ltr}
+.mbar{height:10px;border-radius:5px;background:var(--bg2);position:relative;margin:14px 0 6px}
+.mbar .r{position:absolute;top:0;bottom:0;background:linear-gradient(90deg,color-mix(in srgb,var(--green) 45%,transparent),color-mix(in srgb,var(--blue) 45%,transparent),color-mix(in srgb,var(--orange) 45%,transparent));border-radius:5px}
+.mbar .pin{position:absolute;top:-5px;width:20px;height:20px;border-radius:50%;background:var(--card);border:3px solid var(--tx);box-shadow:var(--sh2);margin-left:-10px}
+.ringw{display:flex;align-items:center;gap:12px}
+.ring2{--v:50;width:62px;height:62px;border-radius:50%;flex:none;display:grid;place-items:center;font-weight:900;font-size:16px;
+  background:radial-gradient(closest-side,var(--card) 76%,transparent 78% 100%),conic-gradient(var(--rc,var(--green)) calc(var(--v)*1%),var(--bg2) 0)}
+.kv{display:flex;justify-content:space-between;padding:7px 0;border-bottom:1px dashed var(--sep);font-size:14px}
+.kv:last-child{border-bottom:0}.kv b{font-weight:800}
 svg text{font-family:inherit}
-table.cmp{width:100%;border-collapse:collapse;font-size:13px;background:var(--card);border-radius:12px;overflow:hidden}
-table.cmp td,table.cmp th{padding:8px 6px;border-bottom:1px solid var(--sep);text-align:center;vertical-align:top}
-table.cmp th img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:8px}
-table.cmp td.best{color:var(--green);font-weight:700}
-.toast{position:fixed;bottom:calc(84px + var(--bot));left:50%;transform:translateX(-50%) translateY(20px);opacity:0;background:rgba(20,20,20,.9);color:#fff;padding:8px 14px;border-radius:12px;font-size:13px;z-index:30;transition:.2s;pointer-events:none;max-width:90vw;text-align:center}
-.toast.on{opacity:1;transform:translateX(-50%)}
-.note{background:color-mix(in srgb,var(--btn) 10%,var(--card));border-radius:12px;padding:8px 12px;font-size:13px;margin-bottom:8px}
-.bar{display:flex;justify-content:space-between;align-items:center;margin:2px 2px 8px;gap:8px}
-.mbar{height:8px;border-radius:4px;background:var(--bg2);position:relative;margin:10px 0 4px}
-.mbar .r{position:absolute;top:0;bottom:0;background:color-mix(in srgb,var(--btn) 30%,transparent);border-radius:4px}
-.mbar .pin{position:absolute;top:-4px;width:4px;height:16px;border-radius:2px;background:var(--tx)}
-.loader{text-align:center;padding:16px;color:var(--hint)}
-.rates{font-size:12px;color:var(--hint);margin:2px 4px}
+table.cmp{width:100%;border-collapse:collapse;font-size:13px;background:var(--card);border-radius:var(--r);overflow:hidden;box-shadow:var(--sh1)}
+table.cmp td,table.cmp th{padding:9px 6px;border-bottom:1px solid var(--sep);text-align:center;vertical-align:top}
+table.cmp th img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:10px}
+table.cmp td.best{color:var(--green);font-weight:800}
+.yrow{display:grid;grid-template-columns:52px 1fr auto;gap:8px;align-items:center;padding:7px 0;border-bottom:1px solid var(--sep);font-size:13px;cursor:pointer}
+.yrow:last-child{border-bottom:0}
+.yrow .yb{height:8px;border-radius:4px;background:var(--bg2);position:relative;direction:ltr}
+.yrow .yb i{position:absolute;top:0;bottom:0;border-radius:4px;background:var(--grad)}
+.plist .it{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:10px 0;border-bottom:1px solid var(--sep)}
+.plist .it:last-child{border-bottom:0}
+.plist .nm{font-weight:700;font-size:13.5px}.plist .pr{text-align:left;font-size:13px;white-space:nowrap}
+.plist .pr b{font-size:14.5px;font-weight:900}
+.mrow{display:flex;align-items:center;gap:10px;padding:10px;min-width:0;overflow:hidden;background:var(--card);border-radius:14px;box-shadow:var(--sh1);cursor:pointer;color:var(--tx)}
+.mrow .av{width:42px;height:42px;border-radius:13px;background:var(--soft);color:var(--accent);display:grid;place-items:center;font-weight:900;font-size:14px;flex:none}
+.mgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.bigval{font-size:30px;font-weight:900;letter-spacing:-.6px;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
 <header>
+  <div class="brandrow">
+    <div class="logo"><span class="mk" data-ic="car"></span><div>Erfan Motors<small>جستجوی هوشمند خودرو</small></div></div>
+    <a class="ibtn" href="#/tools" aria-label="ابزارها" style="padding:8px 10px"><span data-ic="sparkles"></span></a>
+  </div>
   <div class="search">
-    <div class="sbox"><span>🔎</span><input id="q" type="search" enterkeyhint="search" placeholder="سوناتا ۲۰۱۴ زیر ۸ میلیارد…" autocomplete="off" list="ac" aria-label="جستجو"><button class="x" id="qx" aria-label="پاک کردن">×</button></div>
+    <div class="sbox"><span data-ic="search"></span><input id="q" type="search" enterkeyhint="search" placeholder="سوناتا ۲۰۱۴ زیر ۸ میلیارد…" autocomplete="off" list="ac" aria-label="جستجو"><button class="x" id="qx" aria-label="پاک کردن"><span data-ic="x"></span></button></div>
     <datalist id="ac"></datalist>
-    <button class="ibtn" id="fbtn" aria-label="فیلترها">⚙️ فیلتر</button>
+    <button class="ibtn" id="fbtn" aria-label="فیلترها"><span data-ic="sliders"></span>فیلتر</button>
   </div>
   <div class="chips" id="chips"></div>
 </header>
 <main id="view"></main>
 <nav class="tabs">
-  <a href="#/" data-t="home"><b>🏠</b>خانه</a>
-  <a href="#/results" data-t="results"><b>🔎</b>جستجو</a>
-  <a href="#/favs" data-t="favs"><b>⭐</b>علاقه‌مندی</a>
-  <a href="#/alerts" data-t="alerts"><b>🔔</b>هشدارها</a>
-  <a href="#/market" data-t="market"><b>📊</b>بازار</a>
-  <a href="#/more" data-t="more"><b>☰</b>بیشتر</a>
+  <a href="#/" data-t="home"><span class="pi" data-ic="home"></span>خانه</a>
+  <a href="#/results" data-t="results"><span class="pi" data-ic="search"></span>جستجو</a>
+  <a href="#/tools" data-t="tools"><span class="pi" data-ic="gauge"></span>ابزارها</a>
+  <a href="#/favs" data-t="favs"><span class="pi" data-ic="star"></span>نشان‌ها</a>
+  <a href="#/alerts" data-t="alerts"><span class="pi" data-ic="bell"></span>هشدارها</a>
 </nav>
 <div class="sheet" id="sheet"><div class="in" id="sheetIn"></div></div>
+<div class="sv" id="sv"></div>
 <div class="toast" id="toast"></div>
 <script>
-// API base: ?api=… (the bot adds it to every web_app button), else localStorage, else this constant.
 const DEFAULT_API = "https://iywzsnpjjjpmhvvcmjjx.supabase.co/functions/v1/erfan-bot";
 const qs = new URLSearchParams(location.search);
 const API = (qs.get("api") || localStorage.getItem("erfan_api") || DEFAULT_API).replace(/\/$/, "");
@@ -190,6 +329,56 @@ function errText(e) {
   return "خطا در ارتباط با سرور؛ دوباره تلاش کنید.";
 }
 
+
+// ---------------------------------------------------------------- icons (inline SVG, Lucide-style, MIT)
+const ICONS = {
+  search: '<circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/>',
+  x: '<path d="M18 6 6 18M6 6l12 12"/>',
+  sliders: '<path d="M21 4h-7M10 4H3M21 12h-9M8 12H3M21 20h-5M12 20H3M14 2v4M8 10v4M16 18v4"/>',
+  home: '<path d="m3 10 9-7 9 7v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="M9 22V12h6v10"/>',
+  gauge: '<path d="m12 14 4-4"/><path d="M3.34 19a10 10 0 1 1 17.32 0"/>',
+  star: '<path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01z"/>',
+  bell: '<path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/>',
+  car: '<path d="m21 8-2 2-1.5-3.7A2 2 0 0 0 15.646 5H8.4a2 2 0 0 0-1.903 1.257L5 10 3 8"/><path d="M7 14h.01M17 14h.01"/><rect width="18" height="8" x="3" y="10" rx="2"/><path d="M5 18v2M19 18v2"/>',
+  sparkles: '<path d="M12 3l1.9 5.8L20 10l-6.1 1.2L12 17l-1.9-5.8L4 10l6.1-1.2z"/><path d="M19 15l.7 2.3L22 18l-2.3.7L19 21l-.7-2.3L16 18l2.3-.7z"/>',
+  up: '<path d="M22 7 13.5 15.5 8.5 10.5 2 17"/><path d="M16 7h6v6"/>',
+  down: '<path d="M22 17 13.5 8.5 8.5 13.5 2 7"/><path d="M16 17h6v-6"/>',
+  share: '<path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8"/><path d="m16 6-4-4-4 4M12 2v13"/>',
+  ext: '<path d="M15 3h6v6M10 14 21 3M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/>',
+  scale: '<path d="m16 16 3-8 3 8c-.87.65-1.92 1-3 1s-2.13-.35-3-1ZM2 16l3-8 3 8c-.87.65-1.92 1-3 1s-2.13-.35-3-1Z"/><path d="M7 21h10M12 3v18M3 7h2c2 0 5-1 7-2 2 1 5 2 7 2h2"/>',
+  calc: '<rect width="16" height="20" x="4" y="2" rx="2"/><path d="M8 6h8M16 14v4M16 10h.01M12 10h.01M8 10h.01M12 14h.01M8 14h.01M12 18h.01M8 18h.01"/>',
+  factory: '<path d="M2 20a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V8l-7 5V8l-7 5V4a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2Z"/><path d="M17 18h1M12 18h1M7 18h1"/>',
+  tag: '<path d="M12.586 2.586A2 2 0 0 0 11.172 2H4a2 2 0 0 0-2 2v7.172a2 2 0 0 0 .586 1.414l8.704 8.704a2.426 2.426 0 0 0 3.42 0l6.58-6.58a2.426 2.426 0 0 0 0-3.42z"/><circle cx="7.5" cy="7.5" r="1"/>',
+  shield: '<path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/>',
+  pin: '<path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/>',
+  clock: '<circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/>',
+  cal: '<rect width="18" height="18" x="3" y="4" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/>',
+  cog: '<circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M4.2 4.2l2.1 2.1M17.7 17.7l2.1 2.1M2 12h3M19 12h3M4.2 19.8l2.1-2.1M17.7 6.3l2.1-2.1"/>',
+  fuel: '<path d="M3 22h12M4 9h10M14 22V4a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v18M14 13h2a2 2 0 0 1 2 2v2a2 2 0 0 0 4 0V9.83a2 2 0 0 0-.59-1.42L18 5"/>',
+  drop: '<path d="M12 22a7 7 0 0 0 7-7c0-2-1-3.9-3-5.5s-3.5-4-4-6.5c-.5 2.5-2 4.9-4 6.5C6 11.1 5 13 5 15a7 7 0 0 0 7 7z"/>',
+  plate: '<rect width="20" height="14" x="2" y="5" rx="2"/><path d="M6 12h.01M10 12h8"/>',
+  flag: '<path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z"/><path d="M4 22v-7"/>',
+  thumb: '<path d="M7 10v12M15 5.88 14 10h5.83a2 2 0 0 1 1.92 2.56l-2.33 8A2 2 0 0 1 17.5 22H4a2 2 0 0 1-2-2v-8a2 2 0 0 1 2-2h2.76a2 2 0 0 0 1.79-1.11L12 2a3.13 3.13 0 0 1 3 3.88Z"/>',
+  chev: '<path d="m15 18-6-6 6-6"/>',
+  phone: '<path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/>',
+  info: '<circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/>',
+  layers: '<path d="m12 2 10 5-10 5L2 7z"/><path d="m2 17 10 5 10-5M2 12l10 5 10-5"/>',
+  flame: '<path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.07-2.14-.22-4.05 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.15.43-2.29 1-3a2.5 2.5 0 0 0 2.5 2.5z"/>',
+  zap: '<path d="M13 2 3 14h9l-1 8 10-12h-9l1-8z"/>',
+  chart: '<path d="M3 3v18h18"/><path d="m19 9-5 5-4-4-3 3"/>',
+  road: '<path d="M4 19 8 5M16 5l4 14M12 6v2M12 11v2M12 16v2"/>',
+  link: '<path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/>',
+  copy: '<rect width="14" height="14" x="8" y="8" rx="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/>',
+  gift: '<rect x="3" y="8" width="18" height="4" rx="1"/><path d="M12 8v13M19 12v7a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2v-7M7.5 8a2.5 2.5 0 0 1 0-5C11 3 12 8 12 8s1-5 4.5-5a2.5 2.5 0 0 1 0 5"/>',
+};
+const ic = (n, cls = "") => `<svg class="i ${cls}" viewBox="0 0 24 24" aria-hidden="true">${ICONS[n] || ""}</svg>`;
+function hydrateIcons(root = document) { $$("[data-ic]", root).forEach((el) => { if (!el.firstChild) el.innerHTML = ic(el.dataset.ic, el.classList.contains("pi") ? "" : el.closest(".logo") ? "" : ""); }); }
+const emptyHtml = (icon, title, text = "", extra = "") => `<div class="empty"><div class="art">${ic(icon)}</div><b>${title}</b>${text}${extra}</div>`;
+const DEAL_KEYS = ["great", "good", "fair", "high", "over"];
+const DEAL_FA = { great: "معامله عالی", good: "معامله خوب", fair: "قیمت منصفانه", high: "کمی گران", over: "گران" };
+function imgLoaded(el) { el.classList.add("ok"); }
+function imgFailed(el) { el.outerHTML = `<div class="ph">${ic("car")}</div>`; }
+
 // ---------------------------------------------------------------- state
 let META = null;
 let F = loadJSON("erfan_f", {});
@@ -218,7 +407,7 @@ const yr = (v) => { v = +toEn(v) || null; return v && v < 1500 ? v + 621 : v; };
 
 // quick chips + active-filter chips (dismissible)
 const QUICK = [
-  ["below", true, "🟢 زیر قیمت بازار"], ["today", true, "🆕 امروز"], ["gearbox", "auto", "اتومات"],
+  ["below", true, "🔥 زیر قیمت بازار"], ["today", true, "⚡ امروز"], ["gearbox", "auto", "اتومات"],
   ["price_max", 3000000000, "زیر ۳ میلیارد"], ["plate", "free_zone", "منطقه آزاد"], ["plate", "temp_import", "گذر موقت"],
   ["fuel", "hybrid", "هیبرید"], ["photo", true, "📷 با عکس"], ["cities", "rasht", "رشت"],
 ];
@@ -252,7 +441,7 @@ function renderChips() {
   $("#chips").innerHTML = sorted + qOn + quick;
   $("#chips").act = act;
   const n = activeCount();
-  $("#fbtn").innerHTML = "⚙️ فیلتر" + (n ? `<span class="dot">${fa(n)}</span>` : "");
+  $("#fbtn").innerHTML = ic("sliders") + "فیلتر" + (n ? `<span class="dot">${fa(n)}</span>` : "");
 }
 $("#chips").addEventListener("click", (e) => {
   const c = e.target.closest(".chip"); if (!c) return;
@@ -265,24 +454,32 @@ $("#chips").addEventListener("click", (e) => {
   H.sel(); saveFilters(); renderChips(); go("#/results");
 });
 
+
 // ---------------------------------------------------------------- cards
+function dealPill(a) {
+  if (a.deal && a.deal.key) return `<span class="pill ${a.deal.key}">${esc(a.deal.fa)}</span>`;
+  if (!a.is_erfan && a.market_pct != null && a.market_pct < -3) return `<span class="pill good">${fa(Math.round(-a.market_pct))}٪ زیر بازار</span>`;
+  return "";
+}
 function badgeHtml(a) {
+  if (a.deal) return dealPill(a);
   if (!a.badge) return "";
   const cls = a.market_pct < -3 ? "g" : a.market_pct > 3 ? "r" : "";
   return `<span class="badge ${cls}">${esc(a.badge)}</span>`;
 }
+const yearOf = (a) => a.year_g ? fa(a.year_sh && a.year_sh > 1300 && a.brand && ["peugeot", "ikco", "saipa", "mvm", "jac", "haima"].includes(a.brand) ? a.year_sh : a.year_g) : "";
 function cardHtml(a) {
-  const img = a.photo ? `<img loading="lazy" decoding="async" alt="${esc(a.title)}" src="${esc(a.photo)}" onerror="this.outerHTML='<div class=ph>🚗</div>'">` : `<div class="ph">🚗</div>`;
-  const yearTxt = a.year_g ? fa(a.year_sh && a.year_sh > 1300 && a.brand && ["peugeot", "ikco", "saipa", "mvm", "jac", "haima"].includes(a.brand) ? a.year_sh : a.year_g) : "";
-  const spec = [yearTxt, a.km != null ? kmShort(a.km) : "", a.gearbox_fa].filter(Boolean).join(" · ");
-  const deal = !a.is_erfan && a.market_pct != null && a.market_pct < -3 ? `<span class="deal">${fa(Math.round(-a.market_pct))}٪ زیر بازار</span>` : "";
+  const img = a.photo ? `<img loading="lazy" decoding="async" alt="${esc(a.title)}" src="${esc(a.photo)}" onload="imgLoaded(this)" onerror="imgFailed(this)">` : `<div class="ph">${ic("car")}</div>`;
+  const spec = [yearOf(a), a.km != null ? kmShort(a.km) : "", a.gearbox_fa].filter(Boolean).join(" · ");
+  const drop = a.price_drop ? `<span class="pill drop">${ic("down", "s")}${fa(a.price_drop)}٪</span>` : "";
   return `<div class="card ${a.is_erfan ? "erfan" : ""}" data-id="${a.id}">
-    <div class="img">${img}${deal}${a.is_erfan ? '<span class="erf">🏁 نمایشگاه</span>' : `<span class="src">${esc(a.source_fa || "")}</span>`}
-      <button class="fav ${FAVS.has(a.id) ? "on" : ""}" data-fav="${a.id}" aria-label="علاقه‌مندی">${FAVS.has(a.id) ? "★" : "☆"}</button></div>
+    <div class="img">${img}<div class="tl">${a.is_erfan ? '<span class="pill gold">نمایشگاه</span>' : dealPill(a)}${drop}</div>
+      ${a.is_erfan ? "" : `<div class="bl"><span class="pill glass">${esc(a.source_fa || "")}</span></div>`}
+      <button class="fav ${FAVS.has(a.id) ? "on" : ""}" data-fav="${a.id}" aria-label="علاقه‌مندی">${ic("star", "s")}</button></div>
     <div class="b"><div class="t">${esc(a.title)}</div>
-      <div class="p">${a.approx ? "≈" : ""}${a.price ? priceShort(a.price) : esc(a.price_text || "توافقی")}</div>
+      <div class="p">${a.approx ? "≈" : ""}${a.price ? priceShort(a.price) : esc(a.price_text || "توافقی")}${a.price_drop && a.price_prev ? `<small>${priceShort(a.price_prev)}</small>` : ""}</div>
       <div class="s">${esc(spec) || "&nbsp;"}</div>
-      <div class="s">${esc(a.city_fa || "")}${a.city_fa ? " · " : ""}${ago(a.posted_at || a.first_seen_at)}${a.risk && a.risk.some((r) => r !== "no_photo") ? " · ⚠️" : ""}</div></div></div>`;
+      <div class="s">${a.city_fa ? ic("pin", "s") + esc(a.city_fa) + " · " : ""}${ago(a.posted_at || a.first_seen_at)}${a.risk && a.risk.some((r) => r !== "no_photo") ? " · ⚠️" : ""}</div></div></div>`;
 }
 const skeleton = (n = 6) => Array.from({ length: n }, () => `<div class="card skc"><div class="img sk"></div><div class="l sk"></div><div class="l sk"></div><div class="l s2 sk"></div></div>`).join("");
 async function toggleFav(id, btn) {
@@ -291,8 +488,7 @@ async function toggleFav(id, btn) {
   try {
     await api(on ? "favs/" + id : "favs", on ? { method: "DELETE" } : { method: "POST", body: { ad_id: id } });
     on ? FAVS.delete(id) : FAVS.add(id); saveFavs();
-    $$(`[data-fav="${id}"]`).forEach((b) => { b.classList.toggle("on", !on); b.textContent = !on ? "★" : "☆"; });
-    if (btn && btn.id === "favBig") btn.textContent = !on ? "★ در علاقه‌مندی‌ها" : "☆ علاقه‌مندی";
+    $$(`[data-fav="${id}"]`).forEach((b) => b.classList.toggle("on", !on));
     toast(!on ? "⭐ ذخیره شد؛ کاهش قیمت و فروش را خبر می‌دهیم" : "از علاقه‌مندی‌ها حذف شد");
     if (!on) H.ok();
   } catch (e) { H.err(); toast(errText(e)); }
@@ -302,6 +498,7 @@ document.addEventListener("click", (e) => {
   if (f) { e.stopPropagation(); toggleFav(+f.dataset.fav, f); return; }
   const c = e.target.closest(".card[data-id]"); if (c) { H.tap("soft"); go("#/ad/" + c.dataset.id); }
 });
+
 
 // ---------------------------------------------------------------- views
 const view = $("#view");
@@ -320,23 +517,312 @@ function secondaryButton(text, fn) {
   secondaryButton.fn = fn; tg.SecondaryButton.setParams({ text, is_visible: true, position: "right" }); tg.SecondaryButton.onClick(fn);
 }
 
+
+// ---------------------------------------------------------------- home: hero, tools, stories, deals, top models
+let STORIES = [];
+const SEEN = new Set(loadJSON("erfan_seen", []));
 async function viewHome() {
   setTab("home"); showBack(false); mainButton(null); secondaryButton(null);
-  view.innerHTML = `<div id="rates" class="rates"></div>
-    ${RECENT.length ? `<h2>🕘 جستجوهای اخیر</h2><div class="chips" id="recent">${RECENT.map((r, i) => `<span class="chip" data-r="${i}">${esc(r)}</span>`).join("")}</div>` : ""}
-    <h2>🟢 زیر قیمت بازار <a href="#/deals">همه</a></h2><div class="hscroll" id="deals">${skeleton(3)}</div>
-    <h2>🏁 موجودی نمایشگاه <a href="#/erfan">همه</a></h2><div class="hscroll" id="erf">${skeleton(2)}</div>
-    <h2>🆕 تازه‌ترین آگهی‌ها <a href="#/results">همه</a></h2><div class="grid" id="fresh">${skeleton(6)}</div>`;
+  const hello = tg && tg.initDataUnsafe && tg.initDataUnsafe.user ? esc(tg.initDataUnsafe.user.first_name || "") : "";
+  view.innerHTML = `
+    <div class="hero"><h1>${hello ? `سلام ${hello} 👋` : "ماشین بعدی‌ات را پیدا کن"}</h1>
+      <p>آگهی‌های دیوار، شیپور، باما، کانال‌ها و منطقه آزاد — یک‌جا، با تحلیل قیمت</p>
+      <div class="stats"><div class="st"><b id="hsAds">…</b><span>آگهی فعال</span></div><div class="st"><b id="hsNew">…</b><span>تازه امروز</span></div><div class="st"><b id="hsSrc">…</b><span>منبع</span></div></div></div>
+    <div class="tiles">
+      <a class="tile" href="#/valuate"><span class="ic c1">${ic("tag")}</span>ارزش ماشینم</a>
+      <a class="tile" href="#/prices"><span class="ic c2">${ic("factory")}</span>قیمت کارخانه</a>
+      <a class="tile" href="#/loan"><span class="ic c3">${ic("calc")}</span>محاسبه قسط</a>
+      <a class="tile" href="#/market"><span class="ic c4">${ic("chart")}</span>روند بازار</a>
+    </div>
+    <div id="rates" class="rates"></div>
+    <h2>${ic("zap", "s")} تازه‌های امروز <a href="#/today">همه ${ic("chev", "s")}</a></h2><div class="stories" id="stories">${Array.from({ length: 6 }, () => `<div class="story"><div class="ring sk"></div><span class="sk" style="height:10px"></span></div>`).join("")}</div>
+    ${RECENT.length ? `<h2>${ic("clock", "s")} جستجوهای اخیر</h2><div class="chips" id="recent">${RECENT.map((r, i) => `<span class="chip" data-r="${i}">${esc(r)}</span>`).join("")}</div>` : ""}
+    <h2>${ic("flame", "s")} معامله‌های داغ <a href="#/deals">همه ${ic("chev", "s")}</a></h2><div class="hscroll" id="deals">${skeleton(3)}</div>
+    <h2>${ic("chart", "s")} مدل‌های پرآگهی</h2><div class="mgrid" id="tops"><div class="mrow sk" style="height:62px"></div><div class="mrow sk" style="height:62px"></div></div>
+    <h2>${ic("flag", "s")} موجودی نمایشگاه <a href="#/erfan">همه ${ic("chev", "s")}</a></h2><div class="hscroll" id="erf">${skeleton(2)}</div>
+    <h2>${ic("sparkles", "s")} تازه‌ترین آگهی‌ها <a href="#/results">همه ${ic("chev", "s")}</a></h2><div class="grid" id="fresh">${skeleton(6)}</div>`;
   if ($("#recent")) $("#recent").onclick = (e) => { const c = e.target.closest("[data-r]"); if (!c) return; F = { q: RECENT[+c.dataset.r] }; $("#q").value = F.q; saveFilters(); renderChips(); go("#/results"); };
   if (META && META.rates && (META.rates.aed || META.rates.usd)) {
     const old = META.rates.updated_at && Date.now() - Date.parse(META.rates.updated_at) > 86400000;
-    $("#rates").textContent = `درهم ${num(META.rates.aed)} · دلار ${num(META.rates.usd)} تومان${old ? " · نرخ قدیمی" : ""}`;
+    $("#rates").innerHTML = `${ic("info", "s")} درهم ${num(META.rates.aed)} · دلار ${num(META.rates.usd)} تومان${old ? " · نرخ قدیمی" : ""}`;
   }
   const none = { items: [] };
-  const [d, e, n] = await Promise.all([api("search?below=1&sort=value&limit=10").catch(() => none), api("search?erfan=1&limit=8").catch(() => none), api("search?limit=12").catch((x) => ({ items: [], err: x }))]);
+  const [d, e, n, st, td, tp] = await Promise.all([
+    api("search?below=1&sort=value&limit=10").catch(() => none), api("search?erfan=1&limit=8").catch(() => none),
+    api("search?limit=12").catch((x) => ({ items: [], err: x })), api("stats").catch(() => null),
+    api("search?today=1&photo=1&limit=24").catch(() => none), api("top?limit=8").catch(() => none),
+  ]);
+  if (!$("#deals")) return;
+  if (st) { $("#hsAds").textContent = num(st.ads_active || 0); $("#hsNew").textContent = num(Object.values(st.new_24h || {}).reduce((s, x) => s + x, 0)); $("#hsSrc").textContent = fa(st.sources || 0); }
+  else ["#hsAds", "#hsNew", "#hsSrc"].forEach((s) => ($(s).textContent = "—"));
+  STORIES = td.items.filter((a) => a.photo).slice(0, 18);
+  $("#stories").innerHTML = STORIES.length ? STORIES.map((a, i) => `<div class="story ${SEEN.has(a.id) ? "seen" : ""}" data-st="${i}"><div class="ring"><div style="background-image:url('${esc(a.photo)}')"></div></div><span>${esc(a.model_fa || a.brand_fa || a.title)}</span></div>`).join("") : `<div class="muted">امروز هنوز آگهی عکس‌دار تازه‌ای نیامده</div>`;
+  $("#stories").onclick = (ev) => { const s = ev.target.closest("[data-st]"); if (s) openStories(+s.dataset.st); };
   $("#deals").innerHTML = d.items.length ? d.items.map(cardHtml).join("") : `<div class="muted">فعلاً موردی نیست</div>`;
+  $("#tops").innerHTML = tp.items.length ? tp.items.map((m) => `<a class="mrow" href="#/model/${m.brand}/${m.model}"><span class="av">${esc((m.title || "").split(" ").pop().slice(0, 4))}</span><div style="min-width:0"><div class="t" style="font-size:13px">${esc(m.title)}</div><div class="s">${fa(m.n)} آگهی · میانه ${priceShort(m.median)}</div></div></a>`).join("") : `<div class="muted">به‌زودی</div>`;
   $("#erf").innerHTML = e.items.length ? e.items.map(cardHtml).join("") : `<div class="muted">به‌زودی</div>`;
-  $("#fresh").innerHTML = n.items.map(cardHtml).join("") || `<div class="empty">${n.err ? errText(n.err) : "آگهی‌ای نیست"}</div>`;
+  $("#fresh").innerHTML = n.items.map(cardHtml).join("") || (n.err ? emptyHtml("info", errText(n.err)) : emptyHtml("car", "آگهی‌ای نیست"));
+}
+
+// ---------------------------------------------------------------- stories viewer (Instagram-style)
+let SV = { i: 0, t: null };
+function openStories(i) {
+  if (!STORIES.length) return;
+  SV.i = i; $("#sv").classList.add("open"); H.tap("soft"); renderStory();
+  try { tg.BackButton.show(); } catch (e) {}
+}
+function closeStories() { clearTimeout(SV.t); $("#sv").classList.remove("open"); $("#sv").innerHTML = ""; if (location.hash === "" || location.hash === "#/") showBack(false); }
+function renderStory() {
+  clearTimeout(SV.t);
+  const a = STORIES[SV.i]; if (!a) return closeStories();
+  SEEN.add(a.id); localStorage.setItem("erfan_seen", JSON.stringify([...SEEN].slice(-300)));
+  const q = $(`[data-st="${SV.i}"]`); if (q) q.classList.add("seen");
+  $("#sv").innerHTML = `<div class="bars">${STORIES.map((_, k) => `<i class="${k < SV.i ? "done" : k === SV.i ? "run" : ""}"><b></b></i>`).join("")}</div>
+    <button class="close" id="svx" aria-label="بستن">${ic("x")}</button>
+    <div class="ph" style="background-image:url('${esc(a.photo)}')"><div class="tap l" id="svn"></div><div class="tap r" id="svp"></div></div>
+    <div class="cap"><div class="t">${esc(a.title)}</div><div class="p">${a.approx ? "≈" : ""}${a.price ? priceShort(a.price) + " تومان" : esc(a.price_text || "توافقی")} ${dealPill(a)}</div>
+      <div class="muted" style="color:#ddd">${esc([a.km != null ? kmShort(a.km) : "", a.gearbox_fa, a.city_fa, a.source_fa].filter(Boolean).join(" · "))}</div>
+      <button class="btn w grad" id="svgo" style="margin-top:10px">مشاهدهٔ آگهی ${ic("chev", "s")}</button></div>`;
+  $("#svx").onclick = closeStories;
+  $("#svn").onclick = () => { SV.i++; SV.i >= STORIES.length ? closeStories() : renderStory(); };
+  $("#svp").onclick = () => { SV.i = Math.max(0, SV.i - 1); renderStory(); };
+  $("#svgo").onclick = () => { closeStories(); go("#/ad/" + a.id); };
+  SV.t = setTimeout(() => { SV.i++; SV.i >= STORIES.length ? closeStories() : renderStory(); }, 4500);
+}
+
+// ---------------------------------------------------------------- ad page
+function marketBar(m, price) {
+  if (!m || !price) return "";
+  const lo = Math.min(m.p25 * 0.85, price), hi = Math.max(m.p75 * 1.15, price), span = hi - lo || 1;
+  const X = (v) => Math.max(2, Math.min(98, ((v - lo) / span) * 100));
+  return `<div class="mbar" style="direction:ltr"><div class="r" style="left:${X(m.p25)}%;width:${X(m.p75) - X(m.p25)}%"></div><div class="pin" style="left:${X(price)}%"></div></div>
+    <div class="muted" style="display:flex;justify-content:space-between;direction:ltr"><span>${priceShort(m.p25)}</span><span>میانه ${priceShort(m.median)}</span><span>${priceShort(m.p75)}</span></div>`;
+}
+function dealMeter(deal) {
+  const k = deal ? DEAL_KEYS.indexOf(deal.key) : -1;
+  return `<div class="meter">${DEAL_KEYS.map((_, i) => `<i class="${i === k ? "on" : ""}"></i>`).join("")}</div><div class="mlab"><span>عالی</span><span>خوب</span><span>منصفانه</span><span>کمی گران</span><span>گران</span></div>`;
+}
+function loanBox(price, id = "ln") {
+  return `<div class="box" id="${id}"><div class="h">${ic("calc")} محاسبهٔ اقساط</div>
+    <div class="row"><label>پیش‌پرداخت: <b id="${id}dv">۳۰٪</b></label><input type="range" min="0" max="90" step="5" value="30" id="${id}d"></div>
+    <div class="row"><label>مدت</label><div class="seg" id="${id}m">${[12, 18, 24, 36, 48].map((m) => `<span class="chip ${m === 24 ? "on" : ""}" data-m="${m}">${fa(m)} ماه</span>`).join("")}</div></div>
+    <div class="row"><label>سود سالانه: <b id="${id}rv">۲۳٪</b></label><input type="range" min="0" max="40" step="1" value="23" id="${id}r"></div>
+    <div class="kv"><span>قسط ماهانه</span><b id="${id}o" style="font-size:18px;color:var(--accent)">—</b></div>
+    <div class="kv"><span>پیش‌پرداخت</span><b id="${id}p">—</b></div><div class="kv"><span>جمع سود</span><b id="${id}i">—</b></div>
+    <div class="muted" style="margin-top:6px">تخمینی است؛ شرایط واقعی را از فروشنده یا بانک بپرسید.</div></div>`;
+}
+function bindLoan(price, id = "ln") {
+  let months = 24;
+  const calc = () => {
+    const down = +$("#" + id + "d").value, rate = +$("#" + id + "r").value;
+    $("#" + id + "dv").textContent = fa(down) + "٪"; $("#" + id + "rv").textContent = fa(rate) + "٪";
+    const loan = price * (1 - down / 100), r = rate / 1200;
+    const mo = loan === 0 ? 0 : r === 0 ? loan / months : (loan * r) / (1 - Math.pow(1 + r, -months));
+    $("#" + id + "o").textContent = priceShort(mo) + " تومان"; $("#" + id + "p").textContent = priceShort(price * down / 100);
+    $("#" + id + "i").textContent = priceShort(Math.max(0, mo * months - loan));
+  };
+  ["d", "r"].forEach((k) => ($("#" + id + k).oninput = () => { H.sel(); calc(); }));
+  $("#" + id + "m").onclick = (e) => { const c = e.target.closest("[data-m]"); if (!c) return; months = +c.dataset.m; H.sel(); $$(".chip", $("#" + id + "m")).forEach((x) => x.classList.toggle("on", x === c)); calc(); };
+  calc();
+}
+function shareAd(a) {
+  const bot = META ? META.bot : "Erfanmotorsbot";
+  const link = `https://t.me/${bot}?start=ad_${a.id}`;
+  const text = `${a.title} · ${a.price ? priceShort(a.price) + " تومان" : ""}`;
+  try { tg.openTelegramLink(`https://t.me/share/url?url=${encodeURIComponent(link)}&text=${encodeURIComponent(text)}`); }
+  catch (e) { navigator.clipboard && navigator.clipboard.writeText(link); toast("لینک کپی شد"); }
+}
+async function viewAd(id) {
+  setTab(""); showBack(true); secondaryButton(null); mainButton(null);
+  view.innerHTML = `<div class="gal"><div class="sk" style="aspect-ratio:4/3;border-radius:0"></div></div><div class="box titlebox"><div class="l sk" style="height:18px"></div><div class="l sk" style="height:24px;margin-top:10px;width:50%"></div></div><div class="box"><div class="sk" style="height:80px"></div></div>`;
+  let d;
+  try { d = await api("ads/" + id); } catch (e) { view.innerHTML = emptyHtml("info", e.status === 404 ? "این آگهی پیدا نشد یا حذف شده است." : errText(e)); return; }
+  const a = d.item;
+  if (d.is_fav) FAVS.add(a.id); else FAVS.delete(a.id); saveFavs();
+  const photos = (a.photos && a.photos.length ? a.photos : a.photo ? [a.photo] : []);
+  const m = d.market, deal = d.deal || a.deal, ts = d.trust_score;
+  const yearTxt = a.year_g ? fa(a.year_g) + (a.year_sh ? " / " + fa(a.year_sh) : "") : "—";
+  const tcol = ts ? (ts.level === "high" ? "var(--green)" : ts.level === "medium" ? "var(--orange)" : "var(--red)") : "";
+  view.innerHTML = `
+    ${photos.length ? `<div class="gal"><div class="gallery" id="gal">${photos.map((p, i) => `<img src="${esc(p)}" ${i ? 'loading="lazy"' : ""} alt="عکس ${fa(i + 1)}">`).join("")}</div>${photos.length > 1 ? `<span class="pill glass gcount" id="gc">${fa(1)}/${fa(photos.length)}</span><div class="dots" id="dots">${photos.slice(0, 10).map((_, i) => `<i class="${i ? "" : "on"}"></i>`).join("")}</div>` : ""}</div>` : ""}
+    <div class="box ${photos.length ? "titlebox" : ""}">
+      <div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:4px">${a.is_erfan ? '<span class="pill gold">موجودی نمایشگاه</span>' : `<span class="pill line">${esc(a.source_fa)}</span>`}${a.price_drop ? `<span class="pill drop">${ic("down", "s")} ${fa(a.price_drop)}٪ کاهش قیمت</span>` : ""}${d.dup_count > 1 ? `<span class="pill line">${ic("layers", "s")} در ${fa(d.dup_count)} منبع</span>` : ""}</div>
+      <div class="t" style="white-space:normal;font-size:18px">${esc(a.title)}</div>
+      ${a.raw_title && a.raw_title !== a.title ? `<div class="muted">${esc(a.raw_title)}</div>` : ""}
+      <div class="bigp">${a.approx ? "≈" : ""}${esc(a.price_text)} ${deal ? `<span class="pill ${deal.key}">${esc(deal.fa)}</span>` : badgeHtml(a)}</div>
+      ${a.price_drop && a.price_prev ? `<div class="muted">قیمت قبلی: <s>${priceShort(a.price_prev)}</s></div>` : ""}
+      <div class="s" style="margin-top:2px">${a.city_fa ? ic("pin", "s") + esc(a.city_fa) + " · " : ""}${ic("clock", "s")} ${ago(a.posted_at || a.first_seen_at)}</div>
+      ${a.status !== "active" ? `<div class="badge r" style="margin-top:6px">این آگهی دیگر فعال نیست</div>` : ""}
+    </div>
+    <div class="box qa">
+      <button data-fav="${a.id}" class="${d.is_fav ? "on" : ""}">${ic("star")}نشان</button>
+      <button id="cmp">${ic("scale")}مقایسه</button>
+      <button id="shr">${ic("share")}اشتراک</button>
+      ${a.url ? `<button id="orig">${ic("ext")}آگهی اصلی</button>` : `<button id="call">${ic("phone")}تماس</button>`}
+    </div>
+    <div class="box specs">
+      <div><span>${ic("cal", "s")}سال</span>${yearTxt}</div><div><span>${ic("road", "s")}کارکرد</span>${a.km != null ? kmShort(a.km) : "—"}</div><div><span>${ic("cog", "s")}گیربکس</span>${a.gearbox_fa || "—"}</div>
+      <div><span>${ic("plate", "s")}پلاک</span>${esc(a.plate_fa || "—")}</div><div><span>${ic("fuel", "s")}سوخت</span>${esc(a.fuel_fa || "—")}</div><div><span>${ic("drop", "s")}رنگ</span>${esc(a.color || "—")}</div>
+    </div>
+    <div class="box"><div class="h">${ic("chart")} تحلیل قیمت</div>${m ? `${dealMeter(deal)}${marketBar(m, a.price)}<div class="muted" style="margin-top:6px">بر اساس ${fa(m.n)} آگهی مشابه · اطمینان: ${esc(m.confidence_fa)}${m.pct != null ? ` · ${fa(Math.abs(Math.round(m.pct)))}٪ ${m.pct < 0 ? "زیر" : "بالای"} میانه` : ""}</div>
+      ${a.brand && a.model ? `<div class="actions"><a class="btn sm soft" href="#/model/${a.brand}/${a.model}">${ic("chart", "s")} صفحهٔ مدل</a>${a.year_g ? `<a class="btn sm ghost" href="#/market/${a.brand}/${a.model}/${a.year_g}/${a.plate === "unknown" ? "national" : a.plate}">روند قیمت</a>` : ""}</div>` : ""}` : `<div class="muted" style="margin-top:6px">دادهٔ کافی برای برآورد قیمت این مدل نیست.</div>`}
+      ${d.history && d.history.length > 1 ? `<div style="margin-top:12px"><b style="font-size:14px">تغییر قیمت همین آگهی</b>${lineChart(d.history.map((h) => ({ x: h.seen_at, y: h.price_toman })), 100)}</div>` : ""}</div>
+    ${ts ? `<div class="box"><div class="ringw"><div class="ring2" style="--v:${ts.score};--rc:${tcol}">${fa(ts.score)}</div><div><div class="h">${ic("shield")} ${esc(ts.fa)}</div><div class="muted">${ts.reasons.length ? esc(ts.reasons.join(" · ")) : "امتیاز بر اساس عکس، مشخصات، منبع و گزارش کاربران"}</div></div></div>
+      ${a.is_erfan ? "" : `<div class="muted" style="margin-top:8px">${esc(a.trust || "")}</div>`}</div>` : ""}
+    ${a.risk && a.risk.filter((r) => r !== "no_photo").length ? `<div class="box" style="color:var(--red)">⚠️ ${a.risk.includes("deposit_first") ? "پیش از بازدید بیعانه پرداخت نکنید." : a.risk.includes("too_cheap") ? "قیمت به‌طور غیرعادی پایین است؛ با احتیاط." : "شرایط آگهی را دقیق بررسی کنید."}</div>` : ""}
+    ${a.description ? `<details class="box" ${a.description.length < 280 ? "open" : ""}><summary>متن آگهی ${ic("chev", "s")}</summary><div class="desc">${esc(a.description)}</div></details>` : ""}
+    ${a.price ? loanBox(a.price) : ""}
+    <div class="box"><div class="actions" style="margin-top:0;align-items:center"><span class="muted">این آگهی مفید بود؟</span>
+        <button class="btn sm ghost" data-rk="up">${ic("thumb", "s")}</button><button class="btn sm ghost" data-rk="down"><span style="display:inline-flex;transform:scaleY(-1)">${ic("thumb", "s")}</span></button>
+        <button class="btn sm red" id="rep">${ic("flag", "s")} گزارش</button></div>
+      ${a.is_erfan ? `<div class="muted" style="margin-top:8px">✅ ${esc((META && META.erfan.footer) || "موجود در رشت. بازدید حضوری و کارشناسی آزاد.")}</div>` : ""}</div>
+    ${d.similar.length ? `<h2>آگهی‌های مشابه</h2><div class="hscroll">${d.similar.map(cardHtml).join("")}</div>` : ""}`;
+  const gal = $("#gal");
+  if (gal && $("#gc")) gal.addEventListener("scroll", () => { const i = Math.round(Math.abs(gal.scrollLeft) / gal.clientWidth); $("#gc").textContent = `${fa(i + 1)}/${fa(photos.length)}`; $$("#dots i").forEach((x, k) => x.classList.toggle("on", k === i)); }, { passive: true });
+  if (a.price) bindLoan(a.price);
+  $("#cmp").onclick = async () => { try { await api("compare", { method: "POST", body: { ad_id: a.id } }); H.ok(); toast("به مقایسه اضافه شد"); } catch (e) { H.err(); toast(e.status === 409 ? "حداکثر ۳ آگهی در مقایسه" : errText(e)); } };
+  $("#shr").onclick = () => { H.tap(); shareAd(a); };
+  if ($("#orig")) $("#orig").onclick = () => openLink(a.url);
+  if ($("#call")) $("#call").onclick = () => openLink("tel:" + ((META && META.erfan.phone) || "09116378837"));
+  $$("[data-rk]").forEach((b) => (b.onclick = () => report(a.id, b.dataset.rk)));
+  $("#rep").onclick = () => {
+    const kinds = [["sold", "✅ فروخته شده"], ["wrong", "❌ اطلاعات اشتباه"], ["dup", "🔁 تکراری"], ["spam", "🚫 اسپم / مشکوک"]];
+    if (tg && tg.showPopup) {
+      tg.showPopup({ title: "گزارش آگهی", message: "مشکل این آگهی چیست؟", buttons: [...kinds.slice(0, 2).map(([id, text]) => ({ id, type: "default", text })), { id: "more", type: "default", text: "تکراری / مشکوک" }] }, (id) => {
+        if (id === "more") tg.showPopup({ title: "گزارش آگهی", message: "کدام؟", buttons: kinds.slice(2).map(([kid, text]) => ({ id: kid, type: "default", text })).concat([{ type: "cancel" }]) }, (k) => k && report(a.id, k));
+        else if (id) report(a.id, id);
+      });
+    } else { const k = prompt("sold / wrong / dup / spam"); if (k) report(a.id, k); }
+  };
+  mainButton(a.is_erfan ? "📞 تماس و رزرو بازدید" : "☎️ درخواست مشاوره", async () => {
+    try {
+      tg.MainButton.showProgress();
+      const r = await api("leads", { method: "POST", body: { ad_id: a.id, kind: a.is_erfan ? "visit" : "consult" } });
+      H.ok();
+      const msg = `درخواست شما ثبت شد؛ به‌زودی تماس می‌گیریم.\n📞 ${fa(r.phone)}`;
+      tg && tg.showPopup ? tg.showPopup({ title: "ثبت شد", message: msg, buttons: [{ type: "ok" }] }) : alert(msg);
+    } catch (e) { H.err(); toast(errText(e)); } finally { try { tg.MainButton.hideProgress(); } catch (e) {} }
+  });
+  if (a.url && !a.is_erfan) secondaryButton("🔗 آگهی اصلی", () => openLink(a.url));
+}
+
+// ---------------------------------------------------------------- tools hub
+function viewTools() {
+  setTab("tools"); showBack(false); mainButton(null); secondaryButton(null);
+  const t = (href, c, icon, title, sub) => `<a class="mrow" href="${href}"><span class="ic ${c}" style="width:44px;height:44px;border-radius:14px;display:grid;place-items:center;color:#fff;flex:none">${ic(icon)}</span><div style="flex:1;min-width:0"><div class="t">${title}</div><div class="s" style="white-space:normal">${sub}</div></div>${ic("chev", "s")}</a>`;
+  view.innerHTML = `<h2 style="margin-top:8px">${ic("sparkles", "s")} ابزارهای خرید هوشمند</h2>
+    <div style="display:grid;gap:8px">
+      ${t("#/valuate", "c1", "tag", "ماشین من چند می‌ارزد؟", "برآورد قیمت با مدل، سال و کارکرد از روی آگهی‌های واقعی")}
+      ${t("#/prices", "c2", "factory", "قیمت کارخانه و بازار", "فاصلهٔ قیمت مصوب کارخانه با بازار خودروی صفر")}
+      ${t("#/loan", "c3", "calc", "ماشین‌حساب اقساط", "قسط ماهانه با پیش‌پرداخت، مدت و سود دلخواه")}
+      ${t("#/market", "c4", "chart", "روند قیمت بازار", "نمودار میانهٔ قیمت هر مدل در ۷ تا ۹۰ روز")}
+      ${t("#/compare", "c5", "scale", "مقایسهٔ خودروها", "تا ۳ آگهی کنار هم، بهترین مقدار سبز")}
+    </div>
+    <h2>${ic("info", "s")} بیشتر</h2>
+    <div style="display:grid;gap:8px">${t("#/more", "c4", "layers", "منابع، راهنمای خرید امن و تماس", "فهرست منابع آگهی و نکات ایمنی معامله")}</div>`;
+}
+
+// ---------------------------------------------------------------- valuation
+async function viewValuate() {
+  setTab("tools"); showBack(true); mainButton(null); secondaryButton(null);
+  const brands = (META && META.brands) || [];
+  const last = loadJSON("erfan_val", {});
+  view.innerHTML = `<div class="hero" style="padding:16px"><h1>${ic("tag", "l")} ماشین من چند می‌ارزد؟</h1><p>برآورد از روی آگهی‌های فعال همین مدل و سال، با اصلاح کارکرد</p></div>
+    <div class="box"><div class="two"><select id="vb" aria-label="برند"><option value="">برند</option>${brands.map((x) => `<option value="${x.slug}">${esc(x.fa)}</option>`).join("")}</select><select id="vm" aria-label="مدل"><option value="">مدل</option></select></div>
+      <div class="two" style="margin-top:8px"><input id="vy" type="number" inputmode="numeric" placeholder="سال (مثلاً ۱۳۹۸ یا 2014)"><input id="vk" type="number" inputmode="numeric" placeholder="کارکرد (کیلومتر)"></div>
+      <div class="seg" style="margin-top:8px" id="vp"><span class="chip on" data-p="national">پلاک ملی</span><span class="chip" data-p="free_zone">منطقه آزاد</span><span class="chip" data-p="temp_import">گذر موقت</span></div>
+      <button class="btn w grad" id="vgo" style="margin-top:12px">${ic("sparkles", "s")} برآورد قیمت</button></div><div id="vout"></div>`;
+  let plate = "national";
+  const fill = () => { const br = brands.find((x) => x.slug === $("#vb").value); $("#vm").innerHTML = `<option value="">مدل</option>` + (br ? br.models.map((x) => `<option value="${x.slug}">${esc(x.fa)}</option>`).join("") : ""); };
+  $("#vb").onchange = fill;
+  $("#vp").onclick = (e) => { const c = e.target.closest("[data-p]"); if (!c) return; plate = c.dataset.p; H.sel(); $$("#vp .chip").forEach((x) => x.classList.toggle("on", x === c)); };
+  if (last.b) { $("#vb").value = last.b; fill(); $("#vm").value = last.m || ""; $("#vy").value = last.y || ""; $("#vk").value = last.k || ""; }
+  $("#vgo").onclick = async () => {
+    const b = $("#vb").value, m = $("#vm").value, y = toEn($("#vy").value), k = toEn($("#vk").value);
+    if (!b || !m) return toast("برند و مدل را انتخاب کنید");
+    if (!y) return toast("سال ساخت را وارد کنید");
+    localStorage.setItem("erfan_val", JSON.stringify({ b, m, y, k }));
+    H.tap(); $("#vout").innerHTML = `<div class="box"><div class="sk" style="height:140px"></div></div>`;
+    try {
+      const r = await api(`valuate?brand=${b}&model=${m}&year=${y}${k ? "&km=" + k : ""}&plate=${plate}`);
+      const v = r.valuation;
+      $("#vout").innerHTML = v ? `<div class="box" style="text-align:center"><div class="muted">${esc(r.title)} ${fa(r.year)}${r.km != null ? " · " + kmShort(r.km) : ""}</div>
+          <div class="bigval">${priceShort(v.mid)} تومان</div><div class="muted">بازهٔ منطقی ${priceShort(v.low)} تا ${priceShort(v.high)}</div>
+          ${marketBar({ p25: v.low, p75: v.high, median: v.mid }, v.mid)}
+          <div style="text-align:right;margin-top:8px"><div class="kv"><span>آگهی‌های مشابه</span><b>${fa(v.n)}</b></div>
+          <div class="kv"><span>اطمینان</span><b>${v.confidence === "high" ? "بالا" : v.confidence === "medium" ? "متوسط" : "کم"}</b></div>
+          ${v.km_median != null ? `<div class="kv"><span>میانهٔ کارکرد بازار</span><b>${kmShort(v.km_median)}</b></div>` : ""}
+          ${v.km_adj_pct ? `<div class="kv"><span>اثر کارکرد شما</span><b style="color:${v.km_adj_pct > 0 ? "var(--green)" : "var(--red)"}">${v.km_adj_pct > 0 ? "+" : "−"}${fa(Math.abs(v.km_adj_pct))}٪</b></div>` : ""}
+          ${r.reference_prices.slice(0, 2).map((x) => `<div class="kv"><span>${ic("factory", "s")} صفر: ${esc(x.name)}</span><b>${x.market ? priceShort(x.market) : x.factory ? priceShort(x.factory) : "—"}</b></div>`).join("")}</div>
+          <div class="muted" style="margin-top:8px">${esc(r.disclaimer)}</div>
+          <div class="actions" style="justify-content:center"><a class="btn sm soft" href="#/model/${r.brand}/${r.model}">${ic("chart", "s")} صفحهٔ مدل</a><button class="btn sm ghost" id="vads">آگهی‌های مشابه</button></div></div>`
+        : emptyHtml("info", "دادهٔ کافی نیست", "<div>کمتر از ۵ آگهی مشابه در ۴۵ روز اخیر پیدا شد. سال نزدیک‌تر یا پلاک دیگر را امتحان کنید.</div>");
+      H.ok();
+      if ($("#vads")) $("#vads").onclick = () => { F = { brand: b, model: m, year_min: r.year - 1, year_max: r.year + 1 }; saveFilters(); renderChips(); go("#/results"); };
+    } catch (e) { $("#vout").innerHTML = emptyHtml("info", e.data && e.data.message ? esc(e.data.message) : errText(e)); }
+  };
+}
+
+// ---------------------------------------------------------------- loan calculator
+function viewLoan(price) {
+  setTab("tools"); showBack(true); mainButton(null); secondaryButton(null);
+  const p0 = +price || +localStorage.getItem("erfan_loanp") || 3e9;
+  view.innerHTML = `<div class="hero" style="padding:16px"><h1>${ic("calc", "l")} ماشین‌حساب اقساط</h1><p>قسط ماهانهٔ وام خودرو با فرمول اقساط مساوی</p></div>
+    <div class="box"><label class="muted">قیمت خودرو (میلیون تومان)</label><input type="number" inputmode="numeric" id="lp" value="${Math.round(p0 / 1e6)}" style="margin-top:6px">
+    <div class="seg" style="margin-top:8px" id="lq">${[1e9, 2e9, 3e9, 5e9, 8e9].map((v) => `<span class="chip" data-v="${v}">${priceShort(v)}</span>`).join("")}</div></div><div id="lbox"></div>`;
+  const draw = () => { const p = (+toEn($("#lp").value) || 0) * 1e6; localStorage.setItem("erfan_loanp", p); $("#lbox").innerHTML = p ? loanBox(p, "lc") : ""; if (p) bindLoan(p, "lc"); };
+  $("#lp").oninput = () => { clearTimeout(draw.t); draw.t = setTimeout(draw, 300); };
+  $("#lq").onclick = (e) => { const c = e.target.closest("[data-v]"); if (!c) return; H.sel(); $("#lp").value = +c.dataset.v / 1e6; draw(); };
+  draw();
+}
+
+// ---------------------------------------------------------------- factory vs market price list
+async function viewPrices() {
+  setTab("tools"); showBack(true); mainButton(null); secondaryButton(null);
+  view.innerHTML = `<div class="hero" style="padding:16px"><h1>${ic("factory", "l")} قیمت کارخانه و بازار</h1><p>خودروی صفر: نرخ مصوب کارخانه در برابر قیمت روز بازار</p></div>
+    <div class="box" style="padding:10px"><div class="sbox"><span>${ic("search", "s")}</span><input id="pq" type="text" placeholder="نام خودرو، مثلاً دنا یا تارا" aria-label="جستجو در قیمت‌ها"></div>
+    <div class="seg" style="margin-top:8px" id="pf"><span class="chip on" data-f="1">کارخانه + بازار</span><span class="chip" data-f="0">همهٔ قیمت‌ها</span></div></div>
+    <div class="box plist" id="pl"><div class="sk" style="height:200px"></div></div><div class="muted" id="pn" style="margin:4px"></div>`;
+  let factory = "1", t;
+  const load = async () => {
+    try {
+      const q = $("#pq").value.trim();
+      const d = await api(`prices?factory=${factory}${q ? "&q=" + encodeURIComponent(q) : ""}&limit=150`);
+      $("#pl").innerHTML = d.items.length ? d.items.map((x) => {
+        const g = x.gap_pct;
+        const gp = g != null ? `<span class="pill ${g > 15 ? "over" : g > 3 ? "high" : g < -3 ? "great" : "fair"}">${g > 0 ? "▲" : "▼"} ${fa(Math.abs(Math.round(g)))}٪</span>` : "";
+        return `<div class="it"><div style="min-width:0"><div class="nm">${esc(x.name)}</div><div class="s">${x.year ? "مدل " + fa(x.year) + " · " : ""}${x.source === "carir" ? "car.ir" : "همراه مکانیک"} ${gp}</div></div>
+          <div class="pr">${x.market ? `<div>بازار <b>${priceShort(x.market)}</b></div>` : ""}${x.factory ? `<div class="muted">کارخانه ${priceShort(x.factory)}</div>` : ""}</div></div>`;
+      }).join("") : emptyHtml("factory", "موردی پیدا نشد", "<div>فهرست قیمت‌ها روزی دو بار به‌روز می‌شود.</div>");
+      $("#pn").textContent = d.note || "";
+    } catch (e) { $("#pl").innerHTML = emptyHtml("info", errText(e)); }
+  };
+  $("#pq").oninput = () => { clearTimeout(t); t = setTimeout(load, 350); };
+  $("#pf").onclick = (e) => { const c = e.target.closest("[data-f]"); if (!c) return; factory = c.dataset.f; H.sel(); $$("#pf .chip").forEach((x) => x.classList.toggle("on", x === c)); load(); };
+  load();
+}
+
+// ---------------------------------------------------------------- model page (Avito MultiCard style)
+async function viewModel(b, m) {
+  setTab("tools"); showBack(true); mainButton(null); secondaryButton(null);
+  view.innerHTML = `<div class="hero"><div class="sk" style="height:90px;opacity:.4"></div></div><div class="box"><div class="sk" style="height:160px"></div></div>`;
+  let d;
+  try { d = await api(`model/${b}/${m}`); } catch (e) { view.innerHTML = emptyHtml("info", errText(e)); return; }
+  const maxP = Math.max(1, ...d.years.map((y) => y.p75 || y.max));
+  const ch = d.trend_change_pct;
+  view.innerHTML = `<div class="hero"><h1>${esc(d.title)}</h1><p>${d.total ? `${fa(d.total)} آگهی فعال` : "فعلاً آگهی فعالی نیست"}${ch != null ? ` · روند ۹۰ روزه ${ch < 0 ? "▼" : "▲"} ${fa(Math.abs(ch))}٪` : ""}</p>
+      <div class="stats"><div class="st"><b>${d.price_min ? priceShort(d.price_min) : "—"}</b><span>کمترین</span></div><div class="st"><b>${d.price_max ? priceShort(d.price_max) : "—"}</b><span>بیشترین</span></div><div class="st"><b>${fa(d.years.length)}</b><span>سال ساخت</span></div></div></div>
+    ${d.years.length ? `<div class="box"><div class="h">${ic("cal")} قیمت به تفکیک سال</div>${d.years.map((y) => `<div class="yrow" data-y="${y.year_g}"><b>${fa(y.year_g)}</b>
+        <div><div class="yb"><i style="left:${(y.p25 / maxP) * 100}%;width:${Math.max(3, ((y.p75 - y.p25) / maxP) * 100)}%"></i></div><div class="s">${fa(y.n)} آگهی${y.km_median ? " · کارکرد " + kmShort(y.km_median) : ""}</div></div>
+        <span style="font-weight:800;font-size:13px">${priceShort(y.median)}</span></div>`).join("")}<div class="muted" style="margin-top:6px">نوار = بازهٔ معمول (p25 تا p75) · عدد = میانه</div></div>` : ""}
+    ${d.trend.length > 1 ? `<div class="box"><div class="h">${ic(ch != null && ch < 0 ? "down" : "up")} روند قیمت</div>${lineChart(d.trend.map((t) => ({ x: t.day, y: t.median })), 150)}</div>` : ""}
+    ${d.reference_prices.length ? `<div class="box plist"><div class="h">${ic("factory")} قیمت صفر (مرجع)</div>${d.reference_prices.map((x) => `<div class="it"><div class="nm">${esc(x.name)} ${x.year ? fa(x.year) : ""}</div><div class="pr">${x.market ? `<b>${priceShort(x.market)}</b>` : ""}${x.factory ? `<div class="muted">کارخانه ${priceShort(x.factory)}</div>` : ""}</div></div>`).join("")}</div>` : ""}
+    <div class="actions"><button class="btn soft" id="mval">${ic("tag", "s")} ارزش ماشینم</button><button class="btn ghost" id="malert">${ic("bell", "s")} هشدار این مدل</button></div>
+    ${d.ads.length ? `<h2>بهترین معامله‌های این مدل <a href="#" id="mall">همه ${ic("chev", "s")}</a></h2><div class="grid">${d.ads.map(cardHtml).join("")}</div>` : ""}`;
+  $$("[data-y]").forEach((r) => (r.onclick = () => { F = { brand: b, model: m, year_min: +r.dataset.y, year_max: +r.dataset.y }; saveFilters(); renderChips(); H.tap(); go("#/results"); }));
+  if ($("#mall")) $("#mall").onclick = (e) => { e.preventDefault(); F = { brand: b, model: m }; SORT = "value"; saveFilters(); renderChips(); go("#/results"); };
+  $("#mval").onclick = () => { localStorage.setItem("erfan_val", JSON.stringify({ b, m })); go("#/valuate"); };
+  $("#malert").onclick = async () => { try { await api("searches", { method: "POST", body: { name: d.title, filters: { brand: b, model: m } } }); H.ok(); toast("🔔 هشدار ساخته شد"); } catch (e) { H.err(); toast(e.status === 409 ? "سقف هشدارها پر است" : errText(e)); } };
 }
 
 const SORTS = [["new", "تازه‌ترین"], ["cheap", "ارزان‌ترین"], ["km", "کم‌کارکردترین"], ["value", "زیر قیمت بازار"], ["expensive", "گران‌ترین"]];
@@ -377,9 +863,9 @@ async function loadMore() {
 }
 function renderEmpty(d) {
   const sug = d.suggest || [];
-  $("#res").outerHTML = `<div class="empty" id="res"><div class="big">🔍</div><b>آگهی‌ای با این شرایط پیدا نشد</b>
+  $("#res").outerHTML = `<div class="empty" id="res"><div class="art">${ic("search")}</div><b>آگهی‌ای با این شرایط پیدا نشد</b>
     ${sug.length ? `<p>با کمی تغییر پیدا می‌شود:</p><div class="seg" style="justify-content:center">${sug.map((s, i) => `<span class="chip on" data-sg="${i}">${esc(s.label)} (${fa(s.total)})</span>`).join("")}</div>` : "<p>فیلترها را کمتر کنید یا برای همین جستجو هشدار بسازید.</p>"}
-    <div class="actions" style="justify-content:center"><button class="btn" id="eAlert">🔔 وقتی آمد خبرم کن</button>${activeCount() ? `<button class="btn ghost" id="eClear">پاک کردن فیلترها</button>` : ""}</div></div>`;
+    <div class="actions" style="justify-content:center"><button class="btn" id="eAlert">${ic("bell", "s")} وقتی آمد خبرم کن</button>${activeCount() ? `<button class="btn ghost" id="eClear">پاک کردن فیلترها</button>` : ""}</div></div>`;
   $$("[data-sg]").forEach((c) => (c.onclick = () => { F = apiToF(sug[+c.dataset.sg].filters, F.q); saveFilters(); renderChips(); H.sel(); viewResults(); }));
   $("#eAlert").onclick = saveAlert;
   if ($("#eClear")) $("#eClear").onclick = () => { F = F.q ? { q: F.q } : {}; saveFilters(); renderChips(); viewResults(); };
@@ -405,84 +891,7 @@ async function saveAlert() {
   catch (e) { H.err(); toast(e.status === 409 ? `حداکثر ${fa(e.data.max)} هشدار؛ یکی را حذف کنید` : errText(e)); }
 }
 
-function marketBar(m, price) {
-  if (!m || !price) return "";
-  const lo = Math.min(m.p25 * 0.85, price), hi = Math.max(m.p75 * 1.15, price), span = hi - lo || 1;
-  const X = (v) => ((v - lo) / span) * 100;
-  return `<div class="mbar" style="direction:ltr"><div class="r" style="left:${X(m.p25)}%;width:${X(m.p75) - X(m.p25)}%"></div><div class="pin" style="left:calc(${X(price)}% - 2px)"></div></div>
-    <div class="muted" style="display:flex;justify-content:space-between;direction:ltr"><span>${priceShort(m.p25)}</span><span>میانه ${priceShort(m.median)}</span><span>${priceShort(m.p75)}</span></div>`;
-}
 
-async function viewAd(id) {
-  setTab(""); showBack(true); secondaryButton(null); mainButton(null);
-  view.innerHTML = `<div class="gal"><div class="sk" style="aspect-ratio:4/3;border-radius:0"></div></div><div class="box"><div class="l sk" style="height:18px"></div><div class="l sk" style="height:14px;margin-top:10px;width:50%"></div></div>`;
-  let d;
-  try { d = await api("ads/" + id); } catch (e) { view.innerHTML = `<div class="empty">${e.status === 404 ? "این آگهی پیدا نشد یا حذف شده است." : errText(e)}</div>`; return; }
-  const a = d.item;
-  if (d.is_fav) FAVS.add(a.id); else FAVS.delete(a.id); saveFavs();
-  const photos = (a.photos && a.photos.length ? a.photos : a.photo ? [a.photo] : []);
-  const m = d.market;
-  const yearTxt = a.year_g ? fa(a.year_g) + (a.year_sh ? " / " + fa(a.year_sh) : "") : "—";
-  view.innerHTML = `
-    ${photos.length ? `<div class="gal"><div class="gallery" id="gal">${photos.map((p, i) => `<img src="${esc(p)}" ${i ? 'loading="lazy"' : ""} alt="عکس ${fa(i + 1)}">`).join("")}</div>${photos.length > 1 ? `<span class="gcount" id="gc">${fa(1)}/${fa(photos.length)}</span>` : ""}</div>` : ""}
-    <div class="box"><div class="t" style="white-space:normal;font-size:17px">${a.is_erfan ? "🏁 " : ""}${esc(a.title)}</div>
-      ${a.raw_title && a.raw_title !== a.title ? `<div class="muted">${esc(a.raw_title)}</div>` : ""}
-      <div class="p" style="font-size:20px;margin-top:4px">${a.approx ? "≈" : ""}${esc(a.price_text)} ${badgeHtml(a)}</div>
-      <div class="muted">${a.is_erfan ? "" : esc(a.source_fa) + " · "}${esc(a.city_fa || "")} · ${ago(a.posted_at || a.first_seen_at)}</div>
-      ${a.status !== "active" ? `<div class="badge r" style="margin-top:6px">این آگهی دیگر فعال نیست</div>` : ""}
-      ${d.dup_count > 1 ? `<div class="muted">🔁 همین خودرو در ${fa(d.dup_count)} منبع</div>` : ""}
-    </div>
-    <div class="box specs">
-      <div><span>سال</span>${yearTxt}</div><div><span>کارکرد</span>${a.km != null ? kmShort(a.km) : "—"}</div><div><span>گیربکس</span>${a.gearbox_fa || "—"}</div>
-      <div><span>پلاک</span>${esc(a.plate_fa || "—")}</div><div><span>سوخت</span>${esc(a.fuel_fa || "—")}</div><div><span>رنگ</span>${esc(a.color || "—")}</div>
-    </div>
-    <div class="box"><b>📊 قیمت در بازار</b>${m ? `${marketBar(m, a.price)}<div class="muted" style="margin-top:4px">بر اساس ${fa(m.n)} آگهی مشابه · اطمینان: ${esc(m.confidence_fa)}</div>
-      ${a.brand && a.model && a.year_g ? `<div class="actions"><a class="btn sm ghost" href="#/market/${a.brand}/${a.model}/${a.year_g}/${a.plate === "unknown" ? "national" : a.plate}">📈 روند قیمت مدل</a></div>` : ""}` : `<div class="muted">دادهٔ کافی برای برآورد قیمت این مدل نیست.</div>`}
-      ${d.history && d.history.length > 1 ? `<div style="margin-top:10px"><b style="font-size:14px">تغییر قیمت همین آگهی</b>${lineChart(d.history.map((h) => ({ x: h.seen_at, y: h.price_toman })), 100)}</div>` : ""}</div>
-    ${a.risk && a.risk.filter((r) => r !== "no_photo").length ? `<div class="box" style="color:var(--red)">⚠️ ${a.risk.includes("deposit_first") ? "پیش از بازدید بیعانه پرداخت نکنید." : a.risk.includes("too_cheap") ? "قیمت به‌طور غیرعادی پایین است؛ با احتیاط." : "شرایط آگهی را دقیق بررسی کنید."}</div>` : ""}
-    ${a.description ? `<details class="box" ${a.description.length < 280 ? "open" : ""}><summary>متن آگهی</summary><div class="desc">${esc(a.description)}</div></details>` : ""}
-    <div class="box">
-      <div class="actions" style="margin-top:0">
-        <button class="btn sm ghost" id="favBig">${d.is_fav ? "★ در علاقه‌مندی‌ها" : "☆ علاقه‌مندی"}</button>
-        <button class="btn sm ghost" id="cmp">⚖️ مقایسه</button>
-        <button class="btn sm ghost" id="shr">📤 اشتراک</button>
-        ${a.url ? `<button class="btn sm ghost" id="orig">🔗 آگهی اصلی</button>` : ""}
-      </div>
-      <div class="actions"><span class="muted" style="align-self:center">این آگهی مفید بود؟</span>
-        <button class="btn sm ghost" data-rk="up">👍</button><button class="btn sm ghost" data-rk="down">👎</button>
-        <button class="btn sm red" id="rep">🚩 گزارش</button></div>
-      <div class="muted" style="margin-top:8px">${a.is_erfan ? "✅ " + esc((META && META.erfan.footer) || "موجود در رشت. بازدید حضوری و کارشناسی آزاد.") : esc(a.trust || "")}</div>
-    </div>
-    ${d.similar.length ? `<h2>آگهی‌های مشابه</h2><div class="hscroll">${d.similar.map(cardHtml).join("")}</div>` : ""}`;
-  const gal = $("#gal");
-  if (gal && $("#gc")) gal.addEventListener("scroll", () => { const i = Math.round(Math.abs(gal.scrollLeft) / gal.clientWidth); $("#gc").textContent = `${fa(i + 1)}/${fa(photos.length)}`; }, { passive: true });
-  $("#favBig").onclick = (e) => toggleFav(a.id, e.currentTarget);
-  $("#cmp").onclick = async () => { try { await api("compare", { method: "POST", body: { ad_id: a.id } }); H.ok(); toast("به مقایسه اضافه شد"); } catch (e) { H.err(); toast(e.status === 409 ? "حداکثر ۳ آگهی در مقایسه" : errText(e)); } };
-  $("#shr").onclick = () => { try { tg.switchInlineQuery("ad_" + a.id, ["users", "groups", "channels"]); } catch (e) { navigator.clipboard && navigator.clipboard.writeText(`https://t.me/${META ? META.bot : "Erfanmotorsbot"}?start=ad_${a.id}`); toast("لینک کپی شد"); } };
-  if ($("#orig")) $("#orig").onclick = () => openLink(a.url);
-  $$("[data-rk]").forEach((b) => (b.onclick = () => report(a.id, b.dataset.rk)));
-  $("#rep").onclick = () => {
-    const kinds = [["sold", "✅ فروخته شده"], ["wrong", "❌ اطلاعات اشتباه"], ["dup", "🔁 تکراری"], ["spam", "🚫 اسپم / مشکوک"]];
-    if (tg && tg.showPopup) {
-      tg.showPopup({ title: "گزارش آگهی", message: "مشکل این آگهی چیست؟", buttons: [...kinds.slice(0, 2).map(([id, text]) => ({ id, type: "default", text })), { id: "more", type: "default", text: "تکراری / مشکوک" }] }, (id) => {
-        if (id === "more") tg.showPopup({ title: "گزارش آگهی", message: "کدام؟", buttons: kinds.slice(2).map(([kid, text]) => ({ id: kid, type: "default", text })).concat([{ type: "cancel" }]) }, (k) => k && report(a.id, k));
-        else if (id) report(a.id, id);
-      });
-    } else { const k = prompt("sold / wrong / dup / spam"); if (k) report(a.id, k); }
-  };
-  {
-    mainButton(a.is_erfan ? "📞 تماس و رزرو بازدید" : "☎️ درخواست مشاوره", async () => {
-      try {
-        tg.MainButton.showProgress();
-        const r = await api("leads", { method: "POST", body: { ad_id: a.id, kind: a.is_erfan ? "visit" : "consult" } });
-        H.ok();
-        const msg = `درخواست شما ثبت شد؛ به‌زودی تماس می‌گیریم.\n📞 ${fa(r.phone)}`;
-        tg && tg.showPopup ? tg.showPopup({ title: "ثبت شد", message: msg, buttons: [{ type: "ok" }] }) : alert(msg);
-      } catch (e) { H.err(); toast(errText(e)); } finally { try { tg.MainButton.hideProgress(); } catch (e) {} }
-    });
-    if (a.url && !a.is_erfan) secondaryButton("🔗 آگهی اصلی", () => openLink(a.url));
-  }
-}
 async function report(id, kind) {
   try {
     const r = await api("report", { method: "POST", body: { ad_id: id, kind } });
@@ -492,12 +901,12 @@ async function report(id, kind) {
 
 async function viewFavs(sub = "favs") {
   setTab("favs"); showBack(false); mainButton(null); secondaryButton(null);
-  view.innerHTML = `<div class="segc"><a href="#/favs" class="${sub === "favs" ? "on" : ""}">⭐ علاقه‌مندی‌ها</a><a href="#/compare" class="${sub === "cmp" ? "on" : ""}">⚖️ مقایسه</a></div><div id="fv"><div class="grid">${skeleton(4)}</div></div>`;
+  view.innerHTML = `<div class="segc"><a href="#/favs" class="${sub === "favs" ? "on" : ""}">${ic("star", "s")} نشان‌شده‌ها</a><a href="#/compare" class="${sub === "cmp" ? "on" : ""}">${ic("scale", "s")} مقایسه</a></div><div id="fv"><div class="grid">${skeleton(4)}</div></div>`;
   if (sub === "cmp") return viewCompare();
   try {
     const d = await api("favs");
     FAVS = new Set(d.items.map((a) => a.id)); saveFavs();
-    if (!d.items.length) { $("#fv").innerHTML = `<div class="empty"><div class="big">⭐</div>هنوز آگهی‌ای ذخیره نکرده‌اید.<br>روی ☆ هر آگهی بزنید تا کاهش قیمت و فروش آن را همان لحظه خبر بدهیم.</div>`; return; }
+    if (!d.items.length) { $("#fv").innerHTML = emptyHtml("star", "هنوز آگهی‌ای نشان نکرده‌اید", "<div>روی ☆ هر آگهی بزنید تا کاهش قیمت و فروش آن را همان لحظه خبر بدهیم.</div>"); return; }
     $("#fv").innerHTML = `<div class="grid">${d.items.map((a) => {
       let ch = "";
       if (a.added_price && a.price && a.price !== a.added_price) { const p = Math.round(((a.price - a.added_price) / a.added_price) * 100); ch = p < 0 ? `<span class="badge g">▼${fa(-p)}٪ از زمان ذخیره</span>` : `<span class="badge r">▲${fa(p)}٪</span>`; }
@@ -513,12 +922,12 @@ async function viewAlerts() {
     const d = await api("searches");
     const u = META && META.user;
     const modeFa = { instant: "⚡ لحظه‌ای", digest: "🗞 خلاصهٔ روزانه", off: "⏸ خاموش" };
-    view.innerHTML = `<h2>🔔 هشدارها <span class="muted">${fa(d.items.length)} از ${fa(d.max)}</span></h2>
+    view.innerHTML = `<h2>${ic("bell", "s")} هشدارها <span class="muted">${fa(d.items.length)} از ${fa(d.max)}</span></h2>
       <div>${d.items.map((s) => `<div class="box"><div class="bar" style="margin:0"><b>${esc(s.name_fa || "هشدار")}</b><span class="muted">${modeFa[s.mode]}</span></div>
         <div class="muted">${s.last_hit_at ? "آخرین آگهی: " + ago(s.last_hit_at) : "هنوز آگهی جدیدی نیامده"}</div>
         <div class="actions"><button class="btn sm" data-run="${s.id}">🔎 نتایج</button>
         <button class="btn sm ghost" data-m="${s.id}:${s.mode === "instant" ? "digest" : s.mode === "digest" ? "off" : "instant"}">${s.mode === "instant" ? "🗞 روزانه کن" : s.mode === "digest" ? "⏸ خاموش" : "⚡ روشن کن"}</button>
-        <button class="btn sm red" data-d="${s.id}">حذف</button></div></div>`).join("") || `<div class="empty"><div class="big">🔔</div>هشداری ندارید.<br>یک جستجو انجام دهید و «خبرم کن» را بزنید؛ آگهی تازه همان لحظه در ربات می‌رسد.</div>`}</div>
+        <button class="btn sm red" data-d="${s.id}">حذف</button></div></div>`).join("") || emptyHtml("bell", "هشداری ندارید", "<div>یک جستجو انجام دهید و «خبرم کن» را بزنید؛ آگهی تازه همان لحظه در ربات می‌رسد.</div>")}</div>
       ${u ? `<div class="box"><b>🌙 ساعت سکوت</b><div class="muted">در این بازه پیامی نمی‌فرستیم؛ هشدارها بعد از آن یک‌جا می‌رسند.</div><div class="two" style="margin-top:8px"><select id="qf" aria-label="از">${hours(u.quiet_from)}</select><select id="qt" aria-label="تا">${hours(u.quiet_to)}</select></div>
         <div class="row"><label>ساعت خلاصهٔ روزانه</label><select id="dh">${hours(u.digest_hour)}</select></div><button class="btn sm" id="saveq">ذخیره</button></div>` : ""}`;
     const byId = Object.fromEntries(d.items.map((s) => [s.id, s]));
@@ -534,9 +943,9 @@ async function viewAlerts() {
 const hours = (sel) => Array.from({ length: 24 }, (_, h) => `<option value="${h}" ${h === sel ? "selected" : ""}>${fa(h)}:۰۰</option>`).join("");
 
 async function viewMarket(b, m, y, p) {
-  setTab("market"); showBack(!!b); mainButton(null); secondaryButton(null);
+  setTab("tools"); showBack(!!b); mainButton(null); secondaryButton(null);
   const brands = (META && META.brands) || [];
-  view.innerHTML = `<h2>📊 قیمت روز و روند بازار</h2><div class="box">
+  view.innerHTML = `<h2>${ic("chart", "s")} قیمت روز و روند بازار</h2><div class="box">
     <div class="two"><select id="mb" aria-label="برند"><option value="">برند</option>${brands.map((x) => `<option value="${x.slug}">${esc(x.fa)}</option>`).join("")}</select><select id="mm" aria-label="مدل"><option value="">مدل</option></select></div>
     <div class="two" style="margin-top:8px"><input id="my" type="number" inputmode="numeric" placeholder="سال (میلادی یا شمسی)"><select id="mp" aria-label="پلاک"><option value="national">ملی</option><option value="free_zone">منطقه آزاد</option><option value="temp_import">گذر موقت</option></select></div>
     <div class="seg" style="margin-top:8px"><span class="chip on" data-d="30">۳۰ روز</span><span class="chip" data-d="7">۷ روز</span><span class="chip" data-d="90">۹۰ روز</span></div>
@@ -572,7 +981,7 @@ async function viewMarket(b, m, y, p) {
 async function viewCompare() {
   const box = $("#fv");
   const d = await api("compare").catch((e) => ({ items: [], err: e }));
-  if (!d.items.length) { box.innerHTML = `<div class="empty"><div class="big">⚖️</div>${d.err ? errText(d.err) : "لیست مقایسه خالی است.<br>در صفحهٔ هر آگهی «⚖️ مقایسه» را بزنید (تا ۳ آگهی)."}</div>`; return; }
+  if (!d.items.length) { box.innerHTML = (d.err ? emptyHtml("info", errText(d.err)) : emptyHtml("scale", "لیست مقایسه خالی است", "<div>در صفحهٔ هر آگهی «مقایسه» را بزنید (تا ۳ آگهی).</div>")); return; }
   const A = d.items;
   const minIdx = (vals) => { let b = -1, bv = Infinity; vals.forEach((v, i) => { if (v != null && v < bv) { bv = v; b = i; } }); return b; };
   const rows = [
@@ -591,7 +1000,7 @@ async function viewCompare() {
 }
 
 function viewMore() {
-  setTab("more"); showBack(false); mainButton(null); secondaryButton(null);
+  setTab("tools"); showBack(true); mainButton(null); secondaryButton(null);
   const e = (META && META.erfan) || { name: "عرفان موتورز", phone: "09116378837", footer: "موجود در رشت. بازدید حضوری و کارشناسی آزاد." };
   view.innerHTML = `<div class="box"><b>🏁 ${esc(e.name)}</b><br>✅ ${esc(e.footer)}<br>📞 <a href="tel:${esc(e.phone)}">${fa(e.phone)}</a>
       <div class="actions"><a class="btn sm" href="#/erfan">موجودی نمایشگاه</a>${e.adviser ? `<button class="btn sm ghost" id="adv">💬 پیام به مشاور</button>` : ""}</div></div>
@@ -713,13 +1122,16 @@ function lineChart(pts, h = 150) {
     <text x="${X(pts.length - 1)}" y="${h - 3}" font-size="9" text-anchor="end" fill="var(--hint)">${lbl(last.x)}</text></svg>`;
 }
 
+
 // ---------------------------------------------------------------- router
 function go(h) { if (location.hash === h) route(); else location.hash = h; }
 async function route() {
   if ($("#sheet").classList.contains("open")) closeSheet();
+  if ($("#sv").classList.contains("open")) closeStories();
   const h = location.hash.replace(/^#/, "") || "/";
-  const p = h.split("/").filter(Boolean);
+  const p = h.split("/").filter(Boolean).map(decodeURIComponent);
   window.scrollTo(0, 0);
+  view.style.animation = "none"; void view.offsetWidth; view.style.animation = "";
   try {
     if (p[0] === "ad") return await viewAd(+p[1]);
     if (p[0] === "results") return await viewResults();
@@ -728,31 +1140,41 @@ async function route() {
     if (p[0] === "compare") return await viewFavs("cmp");
     if (p[0] === "alerts") return await viewAlerts();
     if (p[0] === "market") return await viewMarket(p[1], p[2], p[3], p[4]);
+    if (p[0] === "model" && p[1] && p[2]) return await viewModel(p[1], p[2]);
+    if (p[0] === "tools" && p[1] === "loan") return viewLoan(p[2]);
+    if (p[0] === "tools") return viewTools();
+    if (p[0] === "valuate") return await viewValuate();
+    if (p[0] === "loan") return viewLoan(p[1]);
+    if (p[0] === "prices") return await viewPrices();
     if (p[0] === "deals") { F = { below: true }; SORT = "value"; saveFilters(); renderChips(); return await viewResults(); }
+    if (p[0] === "today") { F = { today: true }; SORT = "new"; saveFilters(); renderChips(); return await viewResults(); }
     if (p[0] === "erfan") { F = { erfan: true }; saveFilters(); renderChips(); return await viewResults(); }
     if (p[0] === "more") return viewMore();
     return await viewHome();
-  } catch (e) { view.innerHTML = `<div class="empty">${errText(e)}</div>`; }
+  } catch (e) { view.innerHTML = emptyHtml("info", errText(e)); }
 }
 window.addEventListener("hashchange", route);
 if (tg) tg.BackButton.onClick(() => {
+  if ($("#sv").classList.contains("open")) { closeStories(); return; }
   if ($("#sheet").classList.contains("open")) { closeSheet(); route(); return; }
   history.length > 1 ? history.back() : go("#/");
 });
 
 (async function init() {
+  hydrateIcons();
   renderChips();
   qEl.value = F.q || ""; syncQx();
   try { META = await api("meta"); } catch (e) { META = null; }
   renderChips();
   if (META) $("#ac").innerHTML = META.brands.flatMap((b) => b.models.slice(0, 6).map((m) => `<option value="${esc(b.fa + " " + m.fa)}">`)).join("");
-  // deep links: startapp=ad_<id> | s_<hash> | m_<brand>_<model>_<year>_<plate> | erfan
+  // deep links: startapp=ad_<id> | s_<hash> | m_<brand>_<model>_<year>_<plate> | md_<brand>_<model> | erfan | tools | prices | valuate | loan
   const sp = (tg && tg.initDataUnsafe && tg.initDataUnsafe.start_param) || qs.get("startapp") || "";
   if (!location.hash || location.hash === "#/") {
     if (/^ad_\d+/.test(sp)) location.hash = "#/ad/" + sp.split("_")[1];
     else if (/^s_/.test(sp)) location.hash = "#/s/" + sp.slice(2);
+    else if (/^md_/.test(sp)) { const [, b, m] = sp.split("_"); location.hash = `#/model/${b}/${m}`; }
     else if (/^m_/.test(sp)) { const [, b, m, y, pl] = sp.split("_"); location.hash = `#/market/${b}/${m}/${y}/${pl || "national"}`; }
-    else if (sp === "erfan") location.hash = "#/erfan";
+    else if (["erfan", "tools", "prices", "valuate", "loan", "deals", "today"].includes(sp)) location.hash = "#/" + sp;
   }
   route();
 })();
