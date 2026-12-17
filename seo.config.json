@@ -1,5 +1,5 @@
 {
-  "gsc_meta": "",
+  "gsc_meta": "CXzAbGMjA1zjtvQbsYAYIm0sWZ4yRdsthVGEXfQuorw",
   "gsc_html_file": "",
   "gsc_html_content": "",
   "_help": "Google Search Console: either paste the meta tag 'content' value into gsc_meta, or put the HTML file name (e.g. google1234abcd.html) into gsc_html_file and its one-line content into gsc_html_content. The daily build adds it to every page / the site root."
