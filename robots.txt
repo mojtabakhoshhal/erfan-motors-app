@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://mojtabakhoshhal.github.io/erfan-motors-app/sitemap.xml

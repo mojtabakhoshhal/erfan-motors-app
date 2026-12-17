@@ -785,6 +785,10 @@ function viewTools() {
       ${t("#/cities", "c4", "map", "آگهی‌ها به تفکیک شهر", "کدام شهر آگهی و فرصت بیشتری دارد")}
       ${t("#/report", "c3", "image", "کارت گزارش هفتگی بازار", "تصویر آماده برای اشتراک‌گذاری")}
       ${t("#/brands", "c1", "heart", "برندهای موردعلاقه", "شخصی‌سازی «برای شما»")}
+      ${t("#/go/offer", "c3", "wallet", "پیشنهاد خرید فوری", "ماشینت را سریع به نمایشگاه‌ها بفروش")}
+      ${t("#/go/tradein", "c5", "scale", "ماشین‌حساب معاوضه", "ارزش ماشین تو + مابه‌التفاوت با ماشین موردنظر")}
+      ${t("#/go/services", "c6", "check", "کارشناسی، بیمه، وام", "درخواست رایگان؛ همکار ما تماس می‌گیرد")}
+      ${t("#/go/invite", "c8", "heart", "دعوت دوستان = حرفه‌ای رایگان", "هر ۳ دعوت، ۳ روز اشتراک حرفه‌ای هدیه")}
     </div>
     <h2>${ic("info", "s")} بیشتر</h2>
     <div style="display:grid;gap:8px">${t("#/sell", "c7", "plus", "ثبت آگهی خودروی من", "رایگان؛ پس از بررسی منتشر می‌شود")}${t("#/more", "c4", "layers", "منابع، ابزار جاسازی و تماس", "فهرست منابع، ویجت سایت، افزودن به گروه")}</div>`;
@@ -1094,8 +1098,9 @@ function viewMore() {
   api("me3").then((m) => {
     const st = { pending: "⏳ در انتظار بررسی", approved: "✅ منتشر شده", rejected: "❌ رد شده", withdrawn: "🗑 حذف شده" };
     $("#mine").innerHTML = `<b>📋 آگهی‌های من</b>${m.listings.length ? m.listings.map((l) => `<div class="kv"><span>${esc(l.title)}</span><b>${l.ad_id && l.status === "approved" ? `<a href="#/ad/${l.ad_id}">${st[l.status]}</a>` : st[l.status] || l.status}</b></div>`).join("") : `<div class="muted">هنوز آگهی ثبت نکرده‌اید.</div>`}
-      <div class="actions"><a class="btn sm" href="#/sell">${ic("plus", "s")} ثبت آگهی</a>${m.monetization ? `<button class="btn sm ghost" id="pro">💎 اشتراک حرفه‌ای</button>` : ""}</div>`;
+      <div class="actions"><a class="btn sm" href="#/sell">${ic("plus", "s")} ثبت آگهی</a>${m.monetization ? `<button class="btn sm ghost" id="pro">💎 اشتراک حرفه‌ای</button><button class="btn sm ghost" id="shop">🛍 پلن‌ها و نردبان</button>` : ""}</div>`;
     if ($("#pro")) $("#pro").onclick = () => openTg(`https://t.me/${botName()}?start=pro`);
+    if ($("#shop")) $("#shop").onclick = () => openTg(`https://t.me/${botName()}?start=shop`);
   }).catch(() => ($("#mine").style.display = "none"));
   api("sources").then((d) => { $("#srcs").innerHTML = d.items.filter((s) => s.enabled).map((s) => `${esc(s.name)} · ${fa(s.active_ads)}`).join("<br>"); }).catch(() => ($("#srcs").textContent = ""));
 }
@@ -1430,6 +1435,7 @@ async function route() {
     if (p[0] === "cities") return await viewCities();
     if (p[0] === "report") return await viewReport();
     if (p[0] === "brands") return await viewBrands();
+    if (p[0] === "go" && /^(offer|tradein|services|invite|shop|trial|terms)$/.test(p[1] || "")) { openTg(`https://t.me/${botName()}?start=${p[1]}`); history.length > 1 ? history.back() : go("#/"); return; }
     if (p[0] === "sell") { openTg(`https://t.me/${botName()}?start=sell`); history.length > 1 ? history.back() : go("#/"); return; }
     return await viewHome();
   } catch (e) { view.innerHTML = emptyHtml("info", errText(e)); }
