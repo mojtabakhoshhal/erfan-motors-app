@@ -586,6 +586,24 @@ table.cmp td.best{color:var(--green)}
 .svc{border-radius:var(--r)}
 .tagu{background:var(--card2)}
 .tagu.ok{background:rgba(4,120,87,.14);color:var(--green)}
+/* ---------- g10 growth UI (marker: g10-ui) — freshness pill, trial sheet, weekly switch, share/sell rows; AA contrast in both themes */
+.pill.fresh{background:#065f46;color:#fff}
+.pill.stale{background:#4b5563;color:#fff}
+.g10sw{flex:none;position:relative;width:50px;height:30px;border-radius:15px;border:0;padding:0;cursor:pointer;background:var(--card2);box-shadow:inset 0 0 0 1.5px var(--hint);transition:background .2s}
+.g10sw:after{content:"";position:absolute;top:4px;inset-inline-start:4px;width:22px;height:22px;border-radius:50%;background:var(--hint);transition:inset-inline-start .2s,background .2s}
+.g10sw[aria-checked=true]{background:var(--green);box-shadow:none}
+.g10sw[aria-checked=true]:after{inset-inline-start:24px;background:#fff}
+:root[data-theme=dark] .g10sw[aria-checked=true]:after{background:#0b0f1d}
+.g10sw:disabled{opacity:.6}
+.g10row{display:flex;align-items:center;gap:12px}.g10row .m{flex:1;min-width:0}.g10row b{display:block;font-size:14.5px}.g10row span{font-size:12.5px;color:var(--hint)}
+.trial h3{margin:4px 0 6px;font-size:19px;line-height:1.5;color:var(--tx)}
+.trial .lead{color:var(--hint);font-size:13.5px;line-height:1.9;margin:0 0 10px}
+.trial ul{margin:0 0 12px;padding:0 18px 0 0;line-height:2;font-size:14px;color:var(--tx)}
+.trial .fine{font-size:12px;color:var(--hint);margin-top:8px;text-align:center}
+.trial .actions{display:grid;gap:8px;margin-top:6px}.trial .actions .btn{justify-content:center;width:100%}
+.trial .medal{width:54px;height:54px;border-radius:17px;display:grid;place-items:center;background:var(--goldg);color:var(--on-gold);margin:2px auto 6px}
+.bar .shs{flex:none;white-space:nowrap}
+.jcta.sell .ic{background:linear-gradient(135deg,#0b6e57,#065f46);color:#fff}
 </style>
 </head>
 <body>
@@ -678,6 +696,30 @@ const H = {
   err() { try { tg.HapticFeedback.notificationOccurred("error"); } catch (e) {} },
 };
 function openLink(u) { try { tg.openLink(u); } catch (e) { window.open(u, "_blank"); } }
+// ---- g10: growth state (weekly opt-in, trial, sell link), cached per session
+let G10 = null;
+async function g10State(force) { if (G10 && !force) return G10; try { G10 = await api("g10/state"); } catch (e) { G10 = null; } return G10; }
+const sellLink = () => (G10 && G10.sell_link) || `https://t.me/${(typeof META !== "undefined" && META && META.bot) || "Erfanmotorsbot"}?start=forosh`;
+function freshPill(a) { const f = a && a.freshness; return f === "new" || f === "fresh" ? '<span class="pill fresh">تازه</span>' : f === "stale" ? '<span class="pill stale">قدیمی</span>' : ""; }
+/** Free alert limit (409): offer the one-time PRO trial when the server says it is available, otherwise the old toast. */
+function alertLimit(e, fallback) {
+  if (e && e.status === 409 && e.data && e.data.trial_available && e.data.trial_link) { trialSheet(e.data); return; }
+  toast(e && e.status === 409 ? (fallback || `حداکثر ${fa((e.data && e.data.max) || 0)} هشدار؛ یکی را حذف کنید`) : errText(e));
+}
+function trialSheet(d) {
+  const days = (G10 && G10.trial_days) || d.trial_days || 3;
+  mainButton(null); secondaryButton(null);
+  $("#sheetIn").innerHTML = `<div class="grab"></div><div class="trial">
+    <div class="medal">${ic("star")}</div>
+    <h3 style="text-align:center">${fa(days)} روز PRO رایگان امتحان کن</h3>
+    <p class="lead" style="text-align:center">سقف هشدارهای رایگان شما پر شده${d.max ? ` (${fa(d.max)} هشدار)` : ""}. با دورهٔ آزمایشی PRO هشدارهای بیشتری بسازید و آگهی تازه را زودتر ببینید.</p>
+    <div class="actions"><button class="btn grad" id="trGo">${ic("zap", "s")} شروع ${fa(days)} روز رایگان</button><button class="btn ghost" id="trNo">بعداً</button></div>
+    <div class="fine">بدون پرداخت · خودکار تمدید نمی‌شود · شروع در ربات تلگرام</div></div>`;
+  $("#sheet").dataset.kind = "trial"; $("#sheet").classList.add("open"); H.tap();
+  $("#trGo").onclick = () => { H.ok(); closeSheet(); openTg(d.trial_link); route(); };
+  $("#trNo").onclick = () => { closeSheet(); route(); };
+}
+document.addEventListener("click", (e) => { const t = e.target.closest("[data-tglink]"); if (!t) return; e.preventDefault(); H.tap(); openTg(t.dataset.tglink === "sell" ? sellLink() : t.dataset.tglink); });
 
 async function api(path, opts = {}) {
   const res = await fetch(API + "/api/" + path, {
@@ -847,7 +889,7 @@ function cardHtml(a) {
   const spec = [yearOf(a), a.km != null ? kmShort(a.km) : "", a.gearbox_fa].filter(Boolean).join(" · ");
   const drop = a.price_drop ? `<span class="pill drop">${ic("down", "s")}${fa(a.price_drop)}٪</span>` : "";
   return `<div class="card ${a.is_erfan ? "erfan" : ""}" data-id="${a.id}">
-    <div class="img">${img}<div class="tl">${a.is_erfan ? '<span class="pill gold">نمایشگاه</span>' : (a.featured ? '<span class="pill feat">⭐ ویژه</span>' : "") + dealPill(a)}${drop}</div>
+    <div class="img">${img}<div class="tl">${a.is_erfan ? '<span class="pill gold">نمایشگاه</span>' : (a.featured ? '<span class="pill feat">⭐ ویژه</span>' : "") + dealPill(a)}${drop}${a.is_erfan ? "" : freshPill(a)}</div>
       ${a.is_erfan ? "" : `<div class="bl"><span class="pill glass">${esc(a.source_fa || "")}</span></div>`}
       <button class="fav ${FAVS.has(a.id) ? "on" : ""}" data-fav="${a.id}" aria-label="علاقه‌مندی">${ic("star", "s")}</button></div>
     <div class="b"><div class="t">${esc(a.title)}</div>
@@ -897,6 +939,7 @@ let STORIES = [];
 const SEEN = new Set(loadJSON("erfan_seen", []));
 async function viewHome() {
   setTab("home"); showBack(false); mainButton(null); secondaryButton(null);
+  if (INIT) g10State();
   const hello = tg && tg.initDataUnsafe && tg.initDataUnsafe.user ? esc(tg.initDataUnsafe.user.first_name || "") : "";
   const reduce = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
   view.innerHTML = `
@@ -904,6 +947,7 @@ async function viewHome() {
       <p>آگهی‌های دیوار، شیپور، باما، کانال‌ها و منطقه آزاد — یک‌جا، با تحلیل قیمت</p>
       <div class="stats"><div class="st"><b id="hsAds">…</b><span>آگهی فعال</span></div><div class="st"><b id="hsNew">…</b><span>تازه امروز</span></div><div class="st"><b id="hsSrc">…</b><span>منبع</span></div></div></div>
     <form class="ask" id="askf"><span class="av">${ic("msg")}</span><input id="askq" enterkeyhint="send" placeholder="بهم بگو چی می‌خوای… مثلاً «خانوادگی اتومات حدود ۳ میلیارد»" aria-label="دستیار"><button class="go" type="submit">${ic("sparkles", "s")}پیدا کن</button></form>
+    <a class="jcta sell" href="#forosh" data-tglink="sell"><span class="ic">${ic("tag")}</span><div class="m"><b>💰 ماشینتو بفروش</b><span>قیمت پیشنهادی فروش + ثبت رایگان آگهی</span></div>${ic("chev", "s")}</a>
     <a class="jcta" href="#/kharid"><span class="ic">${ic("car")}</span><div class="m"><b>خرید ماشین قدم‌به‌قدم</b><span>از بودجه تا انتقال سند، با قیمت واقعی بازار</span></div>${ic("chev", "s")}</a>
     <div class="tiles">
       <a class="tile" href="#/valuate"><span class="ic c1">${ic("tag")}</span>ارزش ماشینم</a>
@@ -1063,6 +1107,7 @@ function shareAd(a) {
   try { tg.openTelegramLink(`https://t.me/share/url?url=${encodeURIComponent(link)}&text=${encodeURIComponent(text)}`); }
   catch (e) { navigator.clipboard && navigator.clipboard.writeText(link); toast("لینک کپی شد"); }
 }
+const simHtml = (list) => list && list.length ? `<h2>${ic("car", "s")} آگهی‌های مشابه <span class="muted" style="font-size:12.5px;font-weight:600">${fa(list.length)} مورد</span></h2><div class="hscroll">${list.map(cardHtml).join("")}</div>` : "";
 async function viewAd(id) {
   setTab(""); showBack(true); secondaryButton(null); mainButton(null);
   view.innerHTML = `<div class="gal"><div class="sk" style="aspect-ratio:4/3;border-radius:0"></div></div><div class="box titlebox"><div class="l sk" style="height:18px"></div><div class="l sk" style="height:24px;margin-top:10px;width:50%"></div></div><div class="box"><div class="sk" style="height:80px"></div></div>`;
@@ -1077,7 +1122,7 @@ async function viewAd(id) {
   view.innerHTML = `
     ${photos.length ? `<div class="gal"><div class="gallery" id="gal">${photos.map((p, i) => `<img src="${esc(p)}" ${i ? 'loading="lazy"' : ""} alt="عکس ${fa(i + 1)}">`).join("")}</div>${photos.length > 1 ? `<span class="pill glass gcount" id="gc">${fa(1)}/${fa(photos.length)}</span><div class="dots" id="dots">${photos.slice(0, 10).map((_, i) => `<i class="${i ? "" : "on"}"></i>`).join("")}</div>` : ""}</div>` : ""}
     <div class="box ${photos.length ? "titlebox" : ""}">
-      <div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:4px">${a.is_erfan ? '<span class="pill gold">موجودی نمایشگاه</span>' : `<span class="pill line">${esc(a.source_fa)}</span>`}${a.price_drop ? `<span class="pill drop">${ic("down", "s")} ${fa(a.price_drop)}٪ کاهش قیمت</span>` : ""}${d.dup_count > 1 ? `<span class="pill line">${ic("layers", "s")} در ${fa(d.dup_count)} منبع</span>` : ""}</div>
+      <div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:4px">${a.is_erfan ? '<span class="pill gold">موجودی نمایشگاه</span>' : `<span class="pill line">${esc(a.source_fa)}</span>`}${a.price_drop ? `<span class="pill drop">${ic("down", "s")} ${fa(a.price_drop)}٪ کاهش قیمت</span>` : ""}${d.dup_count > 1 ? `<span class="pill line">${ic("layers", "s")} در ${fa(d.dup_count)} منبع</span>` : ""}${a.is_erfan ? "" : freshPill(a)}</div>
       <div class="t" style="white-space:normal;font-size:18px">${esc(a.title)}</div>
       ${a.raw_title && a.raw_title !== a.title ? `<div class="muted">${esc(a.raw_title)}</div>` : ""}
       <div class="bigp">${a.approx ? "≈" : ""}${esc(a.price_text)} ${deal ? `<span class="pill ${deal.key}">${esc(deal.fa)}</span>` : badgeHtml(a)}</div>
@@ -1114,7 +1159,8 @@ async function viewAd(id) {
         <button class="btn sm ghost" data-rk="up">${ic("thumb", "s")}</button><button class="btn sm ghost" data-rk="down"><span style="display:inline-flex;transform:scaleY(-1)">${ic("thumb", "s")}</span></button>
         <button class="btn sm red" id="rep">${ic("flag", "s")} گزارش</button></div>
       ${a.is_erfan ? `<div class="muted" style="margin-top:8px">✅ ${esc((META && META.erfan.footer) || "موجود در رشت. بازدید حضوری و کارشناسی آزاد.")}</div>` : ""}</div>
-    ${d.similar.length ? `<h2>آگهی‌های مشابه</h2><div class="hscroll">${d.similar.map(cardHtml).join("")}</div>` : ""}`;
+    <div id="simbox">${simHtml(d.similar)}</div>`;
+  if (!Array.isArray(d.similar)) api("similar/" + a.id).then((r) => { const el = $("#simbox"); if (el) el.innerHTML = simHtml(r.items); }).catch(() => {});
   const gal = $("#gal");
   if (gal && $("#gc")) gal.addEventListener("scroll", () => { const i = Math.round(Math.abs(gal.scrollLeft) / gal.clientWidth); $("#gc").textContent = `${fa(i + 1)}/${fa(photos.length)}`; $$("#dots i").forEach((x, k) => x.classList.toggle("on", k === i)); }, { passive: true });
   if (a.price) bindLoan(a.price);
@@ -1123,7 +1169,7 @@ async function viewAd(id) {
   if ($("#simA")) $("#simA").onclick = async () => {
     const f = { brand: a.brand, model: a.model, year_min: a.year_g ? a.year_g - 1 : null, year_max: a.year_g ? a.year_g + 1 : null, price_max: a.price ? Math.round(a.price * 1.1) : null };
     try { await api("searches", { method: "POST", body: { filters: f, name: `مشابه ${a.title}`.slice(0, 60) } }); H.ok(); toast("🔔 هشدار ساخته شد؛ مشابه این آمد در ربات خبرتان می‌کنیم"); }
-    catch (e) { H.err(); toast(e.status === 409 ? `حداکثر ${fa(e.data.max)} هشدار؛ یکی را حذف کنید` : errText(e)); }
+    catch (e) { H.err(); alertLimit(e); }
   };
   $("#card").onclick = () => shareCard(a, photos[0]);
   if ($("#orig")) $("#orig").onclick = () => openLink(a.url);
@@ -1157,6 +1203,7 @@ function viewTools() {
   view.innerHTML = `<h2 style="margin-top:8px">${ic("sparkles", "s")} ابزارهای خرید هوشمند</h2>
     <div style="display:grid;gap:8px">
       ${t("#/kharid", "c4", "car", "خرید ماشین قدم‌به‌قدم", "۹ مرحله از بودجه تا انتقال سند و بیمه؛ پیشرفتت ذخیره می‌شه")}
+      ${t("#forosh", "c7", "tag", "💰 ماشینتو بفروش", "قیمت پیشنهادی فروش از روی بازار + ثبت رایگان آگهی در ربات").replace('<a class="mrow"', '<a class="mrow" data-tglink="sell"')}
       ${t("#/khadamat", "c6", "layers", "خدمات خودرو گیلان", "کارشناسی، مکانیکی، صافکاری، بیمه، دفترخانه و نمایشگاه")}
       ${t("#/valuate", "c1", "tag", "ماشین من چند می‌ارزد؟", "برآورد قیمت با مدل، سال و کارکرد از روی آگهی‌های واقعی")}
       ${t("#/prices", "c2", "factory", "قیمت کارخانه و بازار", "فاصلهٔ قیمت مصوب کارخانه با بازار خودروی صفر")}
@@ -1283,7 +1330,7 @@ async function viewModel(b, m) {
   $$("[data-y]").forEach((r) => (r.onclick = () => { F = { brand: b, model: m, year_min: +r.dataset.y, year_max: +r.dataset.y }; saveFilters(); renderChips(); H.tap(); go("#/results"); }));
   if ($("#mall")) $("#mall").onclick = (e) => { e.preventDefault(); F = { brand: b, model: m }; SORT = "value"; saveFilters(); renderChips(); go("#/results"); };
   $("#mval").onclick = () => { localStorage.setItem("erfan_val", JSON.stringify({ b, m })); go("#/valuate"); };
-  $("#malert").onclick = async () => { try { await api("searches", { method: "POST", body: { name: d.title, filters: { brand: b, model: m } } }); H.ok(); toast("🔔 هشدار ساخته شد"); } catch (e) { H.err(); toast(e.status === 409 ? "سقف هشدارها پر است" : errText(e)); } };
+  $("#malert").onclick = async () => { try { await api("searches", { method: "POST", body: { name: d.title, filters: { brand: b, model: m } } }); H.ok(); toast("🔔 هشدار ساخته شد"); } catch (e) { H.err(); alertLimit(e, "سقف هشدارها پر است"); } };
 }
 
 const SORTS = [["new", "تازه‌ترین"], ["cheap", "ارزان‌ترین"], ["km", "کم‌کارکردترین"], ["value", "زیر قیمت بازار"], ["expensive", "گران‌ترین"]];
@@ -1292,7 +1339,7 @@ let io = null;
 async function viewResults(hash) {
   setTab("results"); showBack(true); secondaryButton(null);
   RES = { offset: 0, done: false, loading: false, hash: hash || null, total: 0, ctl: null };
-  view.innerHTML = `<div class="bar"><div class="muted" id="cnt">در حال جستجو…</div></div>
+  view.innerHTML = `<div class="bar"><div class="muted" id="cnt">در حال جستجو…</div><button class="btn sm ghost shs" id="shareS" hidden>${ic("share", "s")} اشتراک این جستجو</button></div>
     <div class="chips" id="sorts" style="padding-top:0">${SORTS.map(([k, t]) => `<span class="chip ${SORT === k ? "on" : ""}" data-s="${k}">${t}</span>`).join("")}</div>
     <div id="note"></div><div class="grid" id="res" style="margin-top:8px">${skeleton(6)}</div><div class="loader" id="more"></div>`;
   $("#sorts").onclick = (e) => { const c = e.target.closest("[data-s]"); if (!c || c.dataset.s === SORT) return; SORT = c.dataset.s; localStorage.setItem("erfan_sort", SORT); H.sel(); viewResults(hash); };
@@ -1315,6 +1362,8 @@ async function loadMore() {
       if (d.corrections && d.corrections.length) $("#note").innerHTML = `<div class="note">🔤 منظورتان ${d.corrections.map((c) => "«" + esc(c.to) + "»").join("، ")} بود؛ نتایج همان را نشان می‌دهیم.</div>`;
       if (!d.items.length) renderEmpty(d);
       if (F.q) pushRecent(F.q);
+      RES.shareHash = d.hash; RES.total = d.total;
+      const sb = $("#shareS"); if (sb && d.hash && d.total) { sb.hidden = false; sb.onclick = shareSearch; }
     }
     $("#res").insertAdjacentHTML("beforeend", d.items.map(cardHtml).join(""));
     RES.offset += d.items.length; RES.done = d.next == null; RES.lastFilters = d.filters;
@@ -1345,11 +1394,21 @@ function apiToF(f, q) {
   return o;
 }
 
+async function shareSearch() {
+  if (!RES.shareHash) return;
+  H.tap();
+  try {
+    const r = await api("share/" + RES.shareHash);
+    const text = `${fa(RES.total || 0)} آگهی خودرو با همین شرایط؛ قیمت‌ها و ارزان‌ترین‌ها را ببین 👇`;
+    try { tg.openTelegramLink(`https://t.me/share/url?url=${encodeURIComponent(r.link)}&text=${encodeURIComponent(text)}`); }
+    catch (e) { navigator.clipboard && navigator.clipboard.writeText(r.link); toast("لینک کپی شد"); }
+  } catch (e) { H.err(); toast(e.status === 404 ? "این جستجو قابل اشتراک نیست؛ از داخل ربات باز کنید." : errText(e)); }
+}
 async function saveAlert() {
   const f = RES.lastFilters || {};
   const name = [f.brand ? (brandOf(f.brand)?.fa || "") + (f.model ? " " + (modelOf(f.brand, f.model)?.fa || "") : "") : "", f.q || "", f.price_max ? "تا " + priceShort(f.price_max) : ""].filter(Boolean).join(" ") || "هشدار جستجو";
   try { await api("searches", { method: "POST", body: { filters: f, name } }); H.ok(); toast("🔔 هشدار ساخته شد؛ آگهی تازه همان لحظه در ربات می‌رسد"); }
-  catch (e) { H.err(); toast(e.status === 409 ? `حداکثر ${fa(e.data.max)} هشدار؛ یکی را حذف کنید` : errText(e)); }
+  catch (e) { H.err(); alertLimit(e); }
 }
 
 
@@ -1431,7 +1490,7 @@ async function viewMarket(b, m, y, p) {
         ${d.cheapest.length ? `<h2>ارزان‌ترین آگهی‌های فعال</h2><div class="grid">${d.cheapest.map(cardHtml).join("")}</div>` : ""}`;
       if ($("#below")) $("#below").onclick = async () => {
         try { await api("searches", { method: "POST", body: { name: `${d.title} زیر میانه`, filters: { brand: d.brand, model: d.model, year_min: year ? year - 1 : null, year_max: year ? year + 1 : null, plate_type: d.plate, price_max: e.median } } }); H.ok(); toast("🔔 هشدار ساخته شد"); }
-        catch (er) { H.err(); toast(er.status === 409 ? "سقف هشدارها پر است" : errText(er)); }
+        catch (er) { H.err(); alertLimit(er, "سقف هشدارها پر است"); }
       };
     } catch (er) { $("#mout").innerHTML = `<div class="empty">${errText(er)}</div>`; }
   };
@@ -1620,6 +1679,17 @@ async function viewReport() {
     <div class="actions"><a class="btn" href="${url}" download="erfan-weekly.png">${ic("down", "s")} ذخیرهٔ تصویر</a><button class="btn ghost" id="shareR">${ic("share", "s")} اشتراک</button></div>
     <div class="muted" style="margin:8px 4px">میانهٔ قیمت آگهی‌های جدید این هفته در برابر هفتهٔ قبل؛ تخمینی است.</div>`;
   $("#shareR").onclick = () => sharePng(url, "erfan-weekly.png");
+  const st = await g10State(true);
+  if (st && $("#shareR")) {
+    $("#shareR").closest(".actions").insertAdjacentHTML("afterend", `<div class="box g10row" style="margin-top:10px">${ic("bell")}<div class="m"><b id="wkL">گزارش هفتگی در ربات</b><span>هر جمعه خلاصهٔ بازار برایتان فرستاده می‌شود؛ هر وقت خواستید خاموش کنید.</span></div><button class="g10sw" id="wkSw" role="switch" aria-labelledby="wkL" aria-checked="${st.weekly ? "true" : "false"}"></button></div>`);
+    $("#wkSw").onclick = async (ev) => {
+      const b = ev.currentTarget, on = b.getAttribute("aria-checked") !== "true";
+      b.disabled = true; H.sel();
+      try { const r = await api("g10/weekly", { method: "POST", body: { on } }); b.setAttribute("aria-checked", r.weekly ? "true" : "false"); G10 = { ...G10, weekly: !!r.weekly }; H.ok(); toast(r.weekly ? "🔔 هر جمعه گزارش را در ربات می‌فرستیم" : "گزارش هفتگی خاموش شد"); }
+      catch (e) { H.err(); toast(errText(e)); }
+      b.disabled = false;
+    };
+  }
 }
 
 async function viewBrands() {
@@ -1737,7 +1807,7 @@ function openFilters() {
   mainButton("نمایش نتایج", () => { sync(); applyFilters(); });
   liveCount();
 }
-function closeSheet() { $("#sheet").classList.remove("open"); }
+function closeSheet() { $("#sheet").classList.remove("open"); delete $("#sheet").dataset.kind; }
 function applyFilters() {
   F = draft; saveFilters(); renderChips(); closeSheet(); H.tap();
   if (location.hash === "#/results") route(); else go("#/results");
@@ -1863,7 +1933,7 @@ function bindKharid() {
   const km = $("#jkm"); if (km) km.onclick = () => save({ action: "findings", findings: { ...(st.findings || {}), km: !(st.findings || {}).km } });
   $$("[data-rm]").forEach((c) => (c.onclick = () => { const [kind, days] = c.dataset.rm.split("/"); save({ action: "remind", kind, days: +days }, "⏰ یادآور ثبت شد؛ در ربات خبرت می‌کنیم"); }));
   const dn = $("#jdone"); if (dn) dn.onclick = () => save({ action: "done" }, "🎉 مبارکه!");
-  const al = $("#jal"); if (al) al.onclick = async () => { try { await api("searches", { method: "POST", body: { name: d.model_title, filters: { brand: st.brand, model: st.model } } }); H.ok(); toast("🔔 هشدار ساخته شد"); } catch (e) { H.err(); toast(e.status === 409 ? "سقف هشدارها پر است" : errText(e)); } };
+  const al = $("#jal"); if (al) al.onclick = async () => { try { await api("searches", { method: "POST", body: { name: d.model_title, filters: { brand: st.brand, model: st.model } } }); H.ok(); toast("🔔 هشدار ساخته شد"); } catch (e) { H.err(); alertLimit(e, "سقف هشدارها پر است"); } };
   const all = $("#jall"); if (all) all.onclick = () => { F = { brand: st.brand, model: st.model }; SORT = "value"; saveFilters(); renderChips(); go("#/results"); };
 }
 async function loadJAds() {
