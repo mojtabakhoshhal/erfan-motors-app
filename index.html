@@ -274,6 +274,69 @@ table.cmp td.best{color:var(--green);font-weight:800}
 .mrow .av{width:42px;height:42px;border-radius:13px;background:var(--soft);color:var(--accent);display:grid;place-items:center;font-weight:900;font-size:14px;flex:none}
 .mgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
 .bigval{font-size:30px;font-weight:900;letter-spacing:-.6px;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+/* ------------------------------------------------------------ admin panel (#/admin) — data only from /v1/admin/* */
+body.admin-mode header .search,body.admin-mode #chips,body.admin-mode nav.tabs:not(#atabs){display:none}
+#atabs{display:none}body.admin-mode #atabs{display:flex}
+.adm{--teal:#14b8a6;--teal2:color-mix(in srgb,#14b8a6 16%,transparent);--warn:#f59e0b}
+.adm h2{display:flex;align-items:center;gap:8px}
+.adm .kgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:10px 0}
+.adm .kpi{background:var(--card);border-radius:14px;padding:11px 12px;box-shadow:var(--sh1);min-width:0;position:relative;overflow:hidden}
+.adm .kpi small{display:block;color:var(--hint);font-size:11.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.adm .kpi b{display:block;font-size:22px;font-weight:900;letter-spacing:-.4px;line-height:1.35}
+.adm .kpi em{font-style:normal;font-size:11.5px;color:var(--hint)}
+.adm .kpi.kt b{color:var(--teal)}.adm .kpi.kg b{color:var(--green)}.adm .kpi.kr b{color:var(--red)}.adm .kpi.ko b{color:var(--warn)}
+.adm .kpi:before{content:"";position:absolute;inset:0 auto 0 0;width:3px;background:var(--teal);opacity:.55}
+.adm .hl{display:flex;align-items:center;gap:8px;padding:8px 0;border-bottom:1px solid var(--sep);font-size:13.5px;min-width:0}
+.adm .hl:last-child{border-bottom:0}.adm .hl>span:first-of-type{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.adm .st{width:9px;height:9px;border-radius:50%;flex:none;background:var(--hint)}.adm .st.ok{background:var(--green)}.adm .st.bad{background:var(--red)}.adm .st.warn{background:var(--warn)}
+.adm .note{background:var(--teal2);border-radius:12px;padding:9px 11px;font-size:12.5px;line-height:1.7;margin:8px 0;color:var(--tx)}
+.adm .search2{display:flex;gap:8px;align-items:center;background:var(--card);border-radius:14px;padding:0 10px;box-shadow:var(--sh1)}
+.adm .search2 input{flex:1;border:0;background:transparent;color:var(--tx);padding:11px 2px;font:inherit;outline:0;min-width:0}
+.adm .search2 svg{color:var(--hint)}
+.adm .fchips{display:flex;gap:6px;overflow-x:auto;padding:10px 0 4px;scrollbar-width:none}.adm .fchips::-webkit-scrollbar{display:none}
+.adm .fchips .chip.on{background:var(--teal);color:#fff}
+.adm .urow{display:flex;gap:10px;align-items:center;background:var(--card);border-radius:14px;padding:10px;margin:8px 0;box-shadow:var(--sh1);cursor:pointer;min-width:0;color:var(--tx)}
+.adm .urow:active{transform:scale(.99)}
+.adm .av{width:42px;height:42px;border-radius:14px;background:var(--teal2);color:var(--teal);display:grid;place-items:center;font-weight:900;font-size:16px;flex:none;position:relative}
+.adm .av i{position:absolute;bottom:-2px;left:-2px;width:12px;height:12px;border-radius:50%;background:var(--green);box-shadow:0 0 0 2px var(--card)}
+.adm .urow .m{flex:1;min-width:0}
+.adm .urow .n{font-weight:800;font-size:14.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.adm .urow .d{font-size:12px;color:var(--hint);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.adm .tags{display:flex;flex-wrap:wrap;gap:4px;margin-top:3px}
+.adm .tg{font-size:10.5px;font-weight:700;border-radius:7px;padding:0 6px;line-height:1.8;background:var(--bg2);color:var(--hint);white-space:nowrap}
+.adm .tg.pro{background:var(--teal2);color:var(--teal)}.adm .tg.dealer{background:color-mix(in srgb,var(--gold) 18%,transparent);color:var(--gold)}
+.adm .tg.on{background:color-mix(in srgb,var(--green) 16%,transparent);color:var(--green)}
+.adm .tg.bad{background:color-mix(in srgb,var(--red) 14%,transparent);color:var(--red)}
+.adm .ltr{direction:ltr;unicode-bidi:embed;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:12.5px}
+.adm .acts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:10px 0}
+.adm .acts .btn{padding:10px 8px;font-size:13.5px;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.adm .btn.teal{background:var(--teal);color:#fff}.adm .btn.soft2{background:var(--card);color:var(--tx);box-shadow:var(--sh1);border:1px solid var(--sep)}
+.adm .btn.danger{background:color-mix(in srgb,var(--red) 14%,transparent);color:var(--red)}
+.adm .sec{font-weight:800;font-size:14px;margin:16px 4px 4px;display:flex;align-items:center;gap:6px}
+.adm .sec em{font-style:normal;color:var(--hint);font-weight:500;font-size:12px}
+.adm .msg{background:var(--card);border-radius:14px;padding:11px 12px;margin:8px 0;box-shadow:var(--sh1)}
+.adm .msg .h{display:flex;justify-content:space-between;gap:8px;font-size:12px;color:var(--hint);margin-bottom:4px}
+.adm .msg .h b{color:var(--tx);font-size:13.5px;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.adm .msg p{margin:0 0 8px;font-size:14px;white-space:pre-wrap;overflow-wrap:anywhere}
+.adm textarea{width:100%;min-height:64px;border-radius:12px;border:1px solid var(--sep);background:var(--bg2);color:var(--tx);font:inherit;padding:9px 10px;resize:vertical;outline:0}
+.adm textarea:focus,.adm .setrow input:focus{border-color:var(--teal)}
+.adm .rowb{display:flex;gap:8px;margin-top:6px}.adm .rowb .btn{flex:1;padding:9px 10px;font-size:13.5px}
+.adm .setrow{display:flex;align-items:center;gap:8px;padding:9px 0;border-bottom:1px solid var(--sep)}
+.adm .setrow:last-child{border-bottom:0}
+.adm .setrow .l{flex:1;min-width:0}.adm .setrow .l b{display:block;font-size:13.5px}.adm .setrow .l small{color:var(--hint);font-size:11px}
+.adm .setrow input{width:92px;border-radius:10px;border:1px solid var(--sep);background:var(--bg2);color:var(--tx);font:inherit;padding:7px 8px;text-align:center;outline:0}
+.adm .setrow .btn{padding:7px 10px;font-size:12.5px}
+.adm .more{display:block;width:100%;margin:10px 0}
+.adm .top{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:4px 2px 0}
+.adm .top h2{margin:6px 0}
+.adm .rf{border:0;background:var(--card);color:var(--tx);border-radius:12px;padding:7px 10px;box-shadow:var(--sh1);display:flex;align-items:center;gap:4px;font-size:12.5px;cursor:pointer}
+.amodal{position:fixed;inset:0;z-index:60;background:rgba(5,10,20,.55);display:flex;align-items:flex-end;justify-content:center;animation:fade .15s}
+.amodal .in{background:var(--card);color:var(--tx);width:100%;max-width:520px;border-radius:22px 22px 0 0;padding:18px 16px calc(16px + var(--bot));box-shadow:var(--sh3)}
+.amodal h3{margin:0 0 6px;font-size:16px}.amodal p{margin:0 0 10px;color:var(--hint);font-size:13.5px;line-height:1.8}
+.amodal input,.amodal textarea{width:100%;border-radius:12px;border:1px solid var(--sep);background:var(--bg2);color:var(--tx);font:inherit;padding:10px;outline:0;margin-bottom:10px}
+.amodal .rowb{display:flex;gap:8px}.amodal .rowb .btn{flex:1}
+.amodal .btn.teal{background:#14b8a6;color:#fff}.amodal .btn.danger{background:var(--red);color:#fff}.amodal .btn.soft2{background:var(--bg2);color:var(--tx)}
+.amodal .ch{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -298,14 +361,22 @@ table.cmp td.best{color:var(--green);font-weight:800}
   <a href="#/favs" data-t="favs"><span class="pi" data-ic="star"></span>نشان‌ها</a>
   <a href="#/alerts" data-t="alerts"><span class="pi" data-ic="bell"></span>هشدارها</a>
 </nav>
+<nav class="tabs" id="atabs" aria-label="پنل مدیریت">
+  <a href="#/admin" data-t="dash"><span class="pi" data-ic="chart"></span>داشبورد</a>
+  <a href="#/admin/users" data-t="users"><span class="pi" data-ic="layers"></span>کاربران</a>
+  <a href="#/admin/subs" data-t="subs"><span class="pi" data-ic="star"></span>اشتراک‌ها</a>
+  <a href="#/admin/support" data-t="support"><span class="pi" data-ic="msg"></span>پشتیبانی</a>
+  <a href="#/admin/settings" data-t="settings"><span class="pi" data-ic="cog"></span>تنظیمات</a>
+</nav>
 <div class="sheet" id="sheet"><div class="in" id="sheetIn"></div></div>
 <div class="sv" id="sv"></div>
 <div class="toast" id="toast"></div>
 <script>
 const DEFAULT_API = "https://iywzsnpjjjpmhvvcmjjx.supabase.co/functions/v1/erfan-bot";
 const qs = new URLSearchParams(location.search);
-const API = (qs.get("api") || localStorage.getItem("erfan_api") || DEFAULT_API).replace(/\/$/, "");
-if (qs.get("api")) localStorage.setItem("erfan_api", API);
+const apiOk = (u) => /^https:\/\/iywzsnpjjjpmhvvcmjjx\.supabase\.co\/functions\/v1\/erfan-bot\/?$/.test(u || "") || (/^(localhost|127\.0\.0\.1)$/.test(location.hostname) && /^http:\/\/(localhost|127\.0\.0\.1)(:\d+)?(\/|$)/.test(u || ""));
+const API = ([qs.get("api"), localStorage.getItem("erfan_api")].find(apiOk) || DEFAULT_API).replace(/\/$/, "");
+if (qs.get("api") && apiOk(qs.get("api"))) localStorage.setItem("erfan_api", API);
 const tg = window.Telegram && Telegram.WebApp && Telegram.WebApp.initData !== undefined ? Telegram.WebApp : null;
 if (tg) {
   tg.ready(); tg.expand();
@@ -1454,6 +1525,310 @@ function lineChart(pts, h = 150) {
 }
 
 
+// ---------------------------------------------------------------- admin panel (#/admin) — no data or secrets here;
+// everything comes from /v1/admin/* which checks Telegram initData (HMAC) + the admin allow-list on every call.
+const ADM = { users: { q: "", f: "", items: [], total: 0, offset: 0 }, timer: null };
+async function aapi(path, opts = {}) {
+  const res = await fetch(API + "/v1/admin/" + path, {
+    method: opts.method || "GET",
+    headers: { authorization: "tma " + INIT, ...(opts.body ? { "content-type": "application/json" } : {}) },
+    body: opts.body ? JSON.stringify(opts.body) : undefined,
+  });
+  const data = await res.json().catch(() => ({}));
+  if (!res.ok) { const e = new Error(data.error || res.status); e.status = res.status; e.data = data; throw e; }
+  return data;
+}
+const A_ERR = {
+  bad_plan: "پلن نامعتبر است.", bad_days: "تعداد روز باید عددی بین ۱ تا ۳۶۵۰ باشد.", no_active_plan: "این کاربر اشتراک فعالی ندارد.",
+  bad_text: "متن پیام خالی یا خیلی طولانی است.", send_failed: "ارسال نشد (احتمالاً کاربر ربات را بسته است).", not_refundable: "این پرداخت قابل بازپرداخت نیست.",
+  refund_failed: "بازپرداخت در تلگرام انجام نشد.", unknown_key: "کلید ناشناخته.", not_a_whole_number: "فقط عدد صحیح (بدون اعشار).", out_of_range: "خارج از بازهٔ مجاز.",
+  self: "نمی‌توانید خودتان را مسدود کنید.", owner: "مالک ربات قابل مسدود شدن نیست.", rate_limited: "درخواست‌ها زیاد است؛ یک دقیقه صبر کنید.",
+};
+function aErr(e) {
+  if (!e) return "خطا";
+  if (e.status === 403) return "دسترسی ندارید.";
+  return A_ERR[e.data && e.data.error] || A_ERR[e.message] || "خطا در ارتباط با سرور؛ دوباره امتحان کنید.";
+}
+const faDate = (iso) => { try { return iso ? new Date(iso).toLocaleDateString("fa-IR", { year: "numeric", month: "short", day: "numeric" }) : "—"; } catch (e) { return "—"; } };
+const faDT = (iso) => { try { return iso ? new Date(iso).toLocaleString("fa-IR", { month: "short", day: "numeric", hour: "2-digit", minute: "2-digit" }) : "—"; } catch (e) { return "—"; } };
+const isOnline = (iso) => iso && Date.now() - Date.parse(iso) < 5 * 60000;
+const seen = (iso) => isOnline(iso) ? `<span class="tg on">● آنلاین در ربات</span>` : `<span class="tg">آخرین فعالیت ${esc(ago(iso) || "—")}</span>`;
+const PAY_FA = { pro: "اشتراک", featured: "آگهی ویژه", listing: "ثبت آگهی", report: "گزارش قیمت", bump: "نردبان", verify: "نشان تأیید", lead: "لید خریدار", bundle: "بستهٔ ویژه" };
+const payLine = (p) => `<b>${esc(PAY_FA[p.kind] || p.kind)}${p.kind === "pro" && p.ref ? " " + esc(PLAN_FA[p.ref] || p.ref) : ""}</b> · ${fa(p.stars)} ⭐ <small class="muted">· ${faDT(p.created_at)}</small>`;
+const PLAN_FA = { pro: "حرفه‌ای", dealer: "نمایشگاه‌دار", free: "رایگان", api_basic: "API پایه", api_pro: "API حرفه‌ای" };
+const planTag = (plan, until) => plan ? `<span class="tg ${plan === "dealer" ? "dealer" : "pro"}">${esc(PLAN_FA[plan] || plan)}${until ? " تا " + faDate(until) : ""}</span>` : `<span class="tg">رایگان</span>`;
+const uname = (u) => esc(u.first_name || (u.username ? "@" + u.username : "کاربر " + fa(u.tg_id)));
+const initial = (u) => esc(((u.first_name || u.username || "?").trim()[0] || "?").toUpperCase());
+
+/** Confirm / input dialog. opts: {title, text, input:{type,placeholder,value,area}, choices:[...], okText, danger} → value | true | null */
+function aDialog(o) {
+  return new Promise((resolve) => {
+    const el = document.createElement("div");
+    el.className = "amodal";
+    const inp = o.input ? (o.input.area ? `<textarea id="amIn" rows="4" placeholder="${esc(o.input.placeholder || "")}">${esc(o.input.value || "")}</textarea>` : `<input id="amIn" type="text" inputmode="${o.input.type === "number" ? "numeric" : "text"}" placeholder="${esc(o.input.placeholder || "")}" value="${esc(o.input.value || "")}">`) : "";
+    const ch = o.choices ? `<div class="ch">${o.choices.map((c) => `<span class="chip" data-v="${esc(c)}">${fa(c)}</span>`).join("")}</div>` : "";
+    el.innerHTML = `<div class="in" role="dialog" aria-modal="true"><h3>${o.title}</h3>${o.text ? `<p>${o.text}</p>` : ""}${inp}${ch}<div class="rowb"><button class="btn ${o.danger ? "danger" : "teal"}" id="amOk">${o.okText || "تأیید"}</button><button class="btn soft2" id="amNo">انصراف</button></div></div>`;
+    document.body.appendChild(el);
+    const input = $("#amIn", el);
+    if (input) setTimeout(() => input.focus(), 50);
+    $$(".ch .chip", el).forEach((c) => (c.onclick = () => { if (input) input.value = c.dataset.v; H.sel(); }));
+    const done = (v) => { el.remove(); resolve(v); };
+    el._done = done;
+    $("#amNo", el).onclick = () => done(null);
+    el.onclick = (e) => { if (e.target === el) done(null); };
+    $("#amOk", el).onclick = () => { H.tap(); done(input ? toEn(input.value).trim() : true); };
+  });
+}
+
+function admShell(tab, inner) {
+  $$("#atabs a").forEach((a) => a.classList.toggle("on", a.dataset.t === tab));
+  view.innerHTML = `<div class="adm">${inner}</div>`;
+}
+function admDenied(e) {
+  document.body.classList.remove("admin-mode");
+  const t = !tg || !INIT ? "پنل مدیریت فقط داخل تلگرام و از دکمهٔ /panel ربات باز می‌شود." : e && e.status === 403 ? "این بخش فقط برای مدیر ربات است." : aErr(e);
+  view.innerHTML = `<div class="adm">${emptyHtml("shield", "دسترسی به پنل مدیریت", `<p>${esc(t)}</p>`, `<a class="btn sm" href="#/">بازگشت به خانه</a>`)}</div>`;
+}
+
+async function viewAdmin(p) {
+  setTab(""); showBack(!!p[0] && p[0] !== "dash"); mainButton(null); secondaryButton(null);
+  clearInterval(ADM.timer);
+  if (!INIT) return admDenied(null);
+  const tab = p[0] || "dash";
+  admShell(tab === "user" ? "users" : tab, `<div class="kgrid">${Array.from({ length: 6 }, () => `<div class="sk" style="height:74px;border-radius:14px"></div>`).join("")}</div>`);
+  try {
+    if (tab === "users") return await admUsers();
+    if (tab === "user") return await admUser(+p[1]);
+    if (tab === "subs") return await admSubs();
+    if (tab === "support") return await admSupport();
+    if (tab === "settings") return await admSettings();
+    return await admDash();
+  } catch (e) { admDenied(e); }
+}
+
+const kpi = (label, val, sub = "", cls = "") => `<div class="kpi ${cls}"><small>${label}</small><b>${typeof val === "number" ? num(val) : val}</b>${sub ? `<em>${sub}</em>` : ""}</div>`;
+async function admDash() {
+  const t0 = performance.now();
+  const [d, health] = await Promise.all([
+    aapi("dashboard"),
+    fetch(API + "/health").then((r) => ({ ok: r.ok, status: r.status, ms: Math.round(performance.now() - t0) })).catch(() => ({ ok: false, status: 0, ms: 0 })),
+  ]);
+  const plans = Object.entries(d.subs_by_plan || {});
+  const subsTotal = plans.reduce((x, [, n]) => x + n, 0);
+  const srcOk = !d.sources_failing;
+  admShell("dash", `
+    <div class="top"><h2>${ic("chart")} داشبورد</h2><button class="rf" id="aRf">${ic("clock", "s")} ${esc(faDT(d.at))}</button></div>
+    <div class="kgrid">
+      ${kpi("کل کاربران", d.users_total, `مسدود ${fa(d.banned)} · ربات را بسته ${fa(d.blocked)}`)}
+      ${kpi("آنلاین الان (۵ دقیقه)", d.active_5m, "فعالیت در ربات/مینی‌اپ", "kg")}
+      ${kpi("جدید امروز", d.new_today, `۷ روز: ${fa(d.new_7d)}`, "kt")}
+      ${kpi("فعال امروز", d.active_today, `DAU ${fa(d.dau)} · WAU ${fa(d.wau)} · MAU ${fa(d.mau)}`)}
+      ${kpi("جستجوی امروز", d.searches_today, `قیمت‌گیری امروز: ${fa(d.valuations_today)}`)}
+      ${kpi("هشدار فعال", d.alerts_active)}
+      ${kpi("اشتراک فعال", subsTotal, plans.length ? plans.map(([k, n]) => `${esc(PLAN_FA[k] || k)} ${fa(n)}`).join(" · ") : "هنوز اشتراکی نیست", "kt")}
+      ${kpi("درآمد ستاره امروز", `${num(d.stars_today)} ⭐`, `۳۰ روز: ${num(d.stars_30d)} ⭐ (${fa(d.payments_30d)} پرداخت)`, "ko")}
+      ${kpi("پشتیبانی باز", d.support_open, `درخواست بی‌پاسخ ${fa(d.leads_open)} · گزارش آگهی ${fa(d.reports_open)}`, d.support_open ? "kr" : "")}
+      ${kpi("آگهی‌های فعال", d.ads_active, `۲۴ ساعت اخیر: ${num(d.ads_new_24h)} جدید`)}
+    </div>
+    <div class="box">
+      <div class="sec" style="margin-top:0">${ic("shield", "s")} سلامت سرویس</div>
+      <div class="hl"><i class="st ${health.ok ? "ok" : "bad"}"></i><span>تابع /health</span><span class="ltr">${health.ok ? "200" : esc(String(health.status || "خطا"))} · ${fa(health.ms)}ms</span></div>
+      <div class="hl"><i class="st ${d.db_ms < 1500 ? "ok" : "warn"}"></i><span>پایگاه داده (آمار داشبورد)</span><span class="ltr">${fa(d.db_ms)}ms</span></div>
+      <div class="hl"><i class="st ${d.webhook && d.webhook.ok ? "ok" : "warn"}"></i><span>وبهوک تلگرام${d.webhook && d.webhook.last_error ? " · " + esc(d.webhook.last_error) : ""}</span><span>صف ${fa(d.webhook && d.webhook.pending != null ? d.webhook.pending : "؟")}</span></div>
+      <div class="hl"><i class="st ${srcOk ? (d.sources_stale ? "warn" : "ok") : "bad"}"></i><span>منابع آگهی: ${fa(d.sources_enabled)} فعال</span><span>${srcOk ? "بدون خطا" : fa(d.sources_failing) + " خطا"}${d.sources_stale ? " · " + fa(d.sources_stale) + " کهنه" : ""}</span></div>
+      <div class="hl"><i class="st ${d.queue < 200 ? "ok" : "warn"}"></i><span>صف اعلان‌ها</span><span>${fa(d.queue)}</span></div>
+      ${(d.failing || []).map((s) => `<div class="hl"><i class="st bad"></i><span class="ltr">${esc(s.id)}</span><span style="font-size:11.5px;color:var(--hint);max-width:55%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${esc(s.err || "")}</span></div>`).join("")}
+    </div>
+    <div class="box">
+      <div class="sec" style="margin-top:0">${ic("clock", "s")} آخرین اجرای کارهای زمان‌بندی‌شده</div>
+      ${(d.cron || []).map((c) => `<div class="hl"><i class="st ${c.status === "ok" ? "ok" : "bad"}"></i><span class="ltr">${esc(c.job)}</span><span>${esc(ago(c.at))}</span></div>`).join("") || `<p class="muted">—</p>`}
+    </div>`);
+  $("#aRf").onclick = () => { H.tap(); route(); };
+  ADM.timer = setInterval(() => { if (location.hash.replace(/\/$/, "") === "#/admin" && !document.hidden) admDash().catch(() => {}); }, 60000);
+}
+
+const FILTERS = [["", "همه"], ["online", "آنلاین الان"], ["pro", "حرفه‌ای"], ["dealer", "نمایشگاه‌دار"], ["new", "جدید (۷ روز)"], ["banned", "مسدود"], ["blocked", "ربات را بسته"]];
+function userRow(u) {
+  return `<a class="urow" href="#/admin/user/${u.tg_id}">
+    <div class="av">${initial(u)}${isOnline(u.last_active_at) ? "<i></i>" : ""}</div>
+    <div class="m"><div class="n">${uname(u)}${u.is_admin ? ` <span class="tg pro">مدیر</span>` : ""}</div>
+      <div class="d">${u.username ? `<span class="ltr">@${esc(u.username)}</span> · ` : ""}<span class="ltr">${esc(String(u.tg_id))}</span> · عضویت ${faDate(u.created_at)}</div>
+      <div class="tags">${seen(u.last_active_at)}${planTag(u.plan, u.until)}${u.referrals ? `<span class="tg">دعوت ${fa(u.referrals)}${u.referrals_q ? " (" + fa(u.referrals_q) + " موفق)" : ""}</span>` : ""}${u.banned ? `<span class="tg bad">مسدود</span>` : ""}${u.blocked ? `<span class="tg bad">ربات را بسته</span>` : ""}</div>
+    </div></a>`;
+}
+async function admUsers(append = false) {
+  const S = ADM.users;
+  if (!append) S.offset = 0;
+  const r = await aapi(`users?q=${encodeURIComponent(S.q)}&f=${S.f}&offset=${S.offset}&limit=30`);
+  S.items = append ? S.items.concat(r.items) : r.items; S.total = r.total;
+  if (append && $("#aList")) {
+    $("#aList").insertAdjacentHTML("beforeend", r.items.map(userRow).join(""));
+    $("#aMore").outerHTML = S.items.length < S.total ? `<button class="btn soft2 more" id="aMore">بیشتر (${fa(S.total - S.items.length)} نفر دیگر)</button>` : "";
+    bindMore(); return;
+  }
+  admShell("users", `
+    <div class="top"><h2>${ic("layers")} کاربران <span class="muted" style="font-size:13px">${num(S.total)} نفر</span></h2></div>
+    <div class="search2">${ic("search", "s")}<input id="aQ" type="search" placeholder="آیدی عددی، ‎@username، نام یا شماره" value="${esc(S.q)}" autocomplete="off"></div>
+    <div class="fchips">${FILTERS.map(([k, t]) => `<span class="chip ${S.f === k ? "on" : ""}" data-f="${k}">${t}</span>`).join("")}</div>
+    <div class="note">«آنلاین» یعنی فعالیت در ربات یا مینی‌اپ در ۵ دقیقهٔ اخیر. تلگرام وضعیت آنلاین واقعی کاربران را به ربات‌ها نمی‌دهد.</div>
+    <div id="aList">${S.items.map(userRow).join("") || emptyHtml("search", "کاربری پیدا نشد")}</div>
+    ${S.items.length < S.total ? `<button class="btn soft2 more" id="aMore">بیشتر (${fa(S.total - S.items.length)} نفر دیگر)</button>` : ""}`);
+  let qt;
+  $("#aQ").addEventListener("input", (e) => { clearTimeout(qt); qt = setTimeout(() => { S.q = toEn(e.target.value).trim(); admUsers().then(() => { const q = $("#aQ"); q.focus(); q.setSelectionRange(q.value.length, q.value.length); }).catch(admDenied); }, 400); });
+  $$(".fchips .chip").forEach((c) => (c.onclick = () => { H.sel(); S.f = c.dataset.f; admUsers().catch(admDenied); }));
+  bindMore();
+}
+function bindMore() { const b = $("#aMore"); if (b) b.onclick = () => { b.disabled = true; ADM.users.offset += 30; admUsers(true).catch((e) => toast(aErr(e))); }; }
+
+async function admUser(id) {
+  const d = await aapi("users/" + id);
+  const u = d.user, s = d.subscription;
+  const act = (label, k, cls = "soft2", icon = "") => `<button class="btn ${cls}" data-a="${k}">${icon ? ic(icon, "s") : ""}${label}</button>`;
+  const sec = (title, n, body) => `<div class="sec">${title} <em>${n != null ? fa(n) : ""}</em></div><div class="box" style="margin-top:4px">${body}</div>`;
+  const list = (arr, f) => arr.length ? arr.map(f).join("") : `<p class="muted" style="margin:0">—</p>`;
+  const chatUrl = u.username ? `https://t.me/${u.username}` : `tg://user?id=${u.tg_id}`;
+  admShell("users", `
+    <div class="box" style="display:flex;gap:12px;align-items:center">
+      <div class="av" style="width:54px;height:54px;font-size:20px">${initial(u)}${u.online ? "<i></i>" : ""}</div>
+      <div style="min-width:0;flex:1"><div style="font-weight:900;font-size:17px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${uname(u)}</div>
+        <div class="muted" style="font-size:12.5px;display:flex;flex-wrap:wrap;gap:4px;align-items:center">${u.username ? `<span class="ltr">@${esc(u.username)}</span> · ` : ""}<span id="aCopy" style="cursor:pointer;display:inline-flex;gap:3px;align-items:center"><span class="ltr">${esc(String(u.tg_id))}</span>${ic("copy", "s")}</span></div>
+        <div class="tags">${seen(u.last_active_at)}${planTag(s && s.active ? s.plan : null, s && s.active ? s.until : null)}${u.banned ? `<span class="tg bad">مسدود</span>` : ""}${u.blocked ? `<span class="tg bad">ربات را بسته</span>` : ""}${u.founder ? `<span class="tg dealer">بنیان‌گذار</span>` : ""}${u.verified ? `<span class="tg on">تأییدشده</span>` : ""}</div>
+      </div>
+    </div>
+    <div class="box">
+      <div class="kv"><span>عضویت</span><b>${faDT(u.created_at)}</b></div>
+      <div class="kv"><span>آخرین فعالیت</span><b>${faDT(u.last_active_at)}</b></div>
+      ${u.phone ? `<div class="kv"><span>شماره (خود کاربر فرستاده)</span><b class="ltr">${esc(u.phone)}</b></div>` : ""}
+      <div class="kv"><span>سقف هشدار</span><b>${fa(u.max_searches)}</b></div>
+      <div class="kv"><span>ورودی از</span><b class="ltr">${esc(u.ref || "—")}</b></div>
+      ${d.invited_by ? `<div class="kv"><span>دعوت‌شده توسط</span><a href="#/admin/user/${d.invited_by.tg_id}">${uname(d.invited_by)}</a></div>` : ""}
+      ${d.activity ? `<div class="kv"><span>جستجو · قیمت‌گیری · هشدار</span><b>${fa(d.activity.searches)} · ${fa(d.activity.valuations)} · ${fa(d.activity.alerts)}</b></div>` : ""}
+      <div class="kv"><span>نشان‌شده‌ها</span><b>${fa(d.favorites)}</b></div>
+    </div>
+    <div class="acts">
+      ${act("اعطا/تمدید حرفه‌ای", "pro", "teal", "star")}
+      ${act("اعطا/تمدید نمایشگاه‌دار", "dealer", "teal", "car")}
+      ${s && s.active ? act("لغو اشتراک", "revoke", "danger", "x") : ""}
+      ${act(u.banned ? "رفع مسدودی" : "مسدود کردن", u.banned ? "unban" : "ban", u.banned ? "soft2" : "danger", "shield")}
+      ${act("پیام مستقیم", "msg", "soft2", "msg")}
+      ${act("باز کردن چت", "chat", "soft2", "ext")}
+    </div>
+    ${sec("اشتراک", null, s ? `<div class="kv"><span>${esc(PLAN_FA[s.plan] || s.plan)}</span><b>${s.active ? "فعال تا " + faDT(s.until) : "منقضی " + faDT(s.until)}</b></div>` + d.plan_history.map((h) => `<div class="kv"><span>${h.action === "plan_grant" ? "اعطا توسط مدیر" : "لغو توسط مدیر"}${h.payload && h.payload.days ? " · " + fa(h.payload.days) + " روز " + esc(PLAN_FA[h.payload.plan] || "") : ""}</span><b>${faDT(h.at)}</b></div>`).join("") : `<p class="muted" style="margin:0">بدون اشتراک (رایگان)</p>`)}
+    ${sec("پرداخت‌ها (ستاره)", d.payments.length, list(d.payments, (p) => `<div class="hl"><i class="st ${p.status === "paid" ? "ok" : p.status === "refunded" ? "warn" : ""}"></i><span>${payLine(p)}</span>${p.refundable ? `<button class="btn danger sm" data-refund="${p.id}" data-stars="${p.stars}">بازپرداخت</button>` : `<span class="tg">${p.status === "refunded" ? "بازپرداخت‌شده" : p.status === "paid" ? "پرداخت‌شده" : "ناتمام"}</span>`}</div>`))}
+    ${sec("آگهی‌های ثبت‌شده", d.listings.length, list(d.listings, (l) => `<div class="hl"><i class="st ${l.status === "approved" ? "ok" : l.status === "pending" ? "warn" : ""}"></i><span>${esc(l.title || "—")}</span>${l.ad_id ? `<a href="#/ad/${l.ad_id}">#${fa(l.ad_id)}</a>` : `<span class="tg">${esc(l.status)}</span>`}</div>`))}
+    ${sec("هشدارها", d.alerts.length, list(d.alerts, (a) => `<div class="hl"><i class="st ${a.mode !== "off" ? "ok" : ""}"></i><span>${esc(a.name || [a.brand, a.model].filter(Boolean).join(" ") || "هشدار")}</span><span class="tg">${a.mode === "off" ? "خاموش" : a.mode === "digest" ? "خلاصه" : "فوری"}</span></div>`))}
+    ${sec("دعوت‌ها", d.referrals.length, list(d.referrals, (r) => `<a class="hl" href="#/admin/user/${r.tg_id}" style="color:var(--tx)"><i class="st ${r.qualified_at ? "ok" : ""}"></i><span>${uname(r)}</span><span class="tg">${r.qualified_at ? "موفق" : "در انتظار"} · ${faDate(r.created_at)}</span></a>`))}
+    ${sec("جستجوهای اخیر", d.recent_searches.length, list(d.recent_searches, (q) => `<div class="hl"><span>${esc(q.label)}</span><span class="tg">${esc(ago(q.at))}</span></div>`))}
+    ${sec("پیام‌های پشتیبانی", d.support.length, list(d.support, (m) => `<div class="hl"><i class="st ${m.status === "open" ? "warn" : "ok"}"></i><span>${esc(m.text)}</span><span class="tg">${esc(ago(m.created_at))}</span></div>`))}
+    ${sec("اقدام‌های مدیر روی این کاربر", d.audit.length, list(d.audit, (x) => `<div class="hl"><i class="st ${x.ok ? "ok" : "bad"}"></i><span class="ltr">${esc(x.action)}</span><span class="tg">${faDT(x.at)}</span></div>`))}`);
+  $("#aCopy").onclick = () => { try { navigator.clipboard.writeText(String(u.tg_id)); toast("آیدی کپی شد"); } catch (e) {} };
+  const run = async (path, body, okMsg) => {
+    try { await aapi(path, { method: "POST", body }); H.ok(); toast(okMsg); await admUser(id); } catch (e) { H.err(); toast(aErr(e)); }
+  };
+  $$("[data-a]").forEach((b) => (b.onclick = async () => {
+    H.tap();
+    const a = b.dataset.a, who = uname(u);
+    if (a === "pro" || a === "dealer") {
+      const days = await aDialog({ title: `${a === "pro" ? "اشتراک حرفه‌ای" : "پلن نمایشگاه‌دار"} برای ${who}`, text: s && s.active && s.plan === a ? `اشتراک فعلی تا ${faDT(s.until)} است؛ روزها به آن اضافه می‌شود.` : "از همین الان شروع می‌شود. چند روز؟", input: { type: "number", placeholder: "تعداد روز (۱ تا ۳۶۵۰)", value: "30" }, choices: ["7", "30", "90", "365"], okText: "ادامه" });
+      if (days == null) return;
+      const n = Number(days);
+      if (!Number.isInteger(n) || n < 1 || n > 3650) return toast(A_ERR.bad_days);
+      if (!(await aDialog({ title: "تأیید نهایی", text: `${fa(n)} روز ${a === "pro" ? "حرفه‌ای" : "نمایشگاه‌دار"} به ${who} داده شود؟ (رایگان، بدون پرداخت)`, okText: "بله، اعطا شود" }))) return;
+      return run(`users/${id}/plan`, { plan: a, days: n }, "✅ اشتراک اعطا شد");
+    }
+    if (a === "revoke") {
+      if (!(await aDialog({ title: "لغو اشتراک", text: `اشتراک ${esc(PLAN_FA[s.plan] || s.plan)} ${who} همین الان پایان یابد؟ ستاره‌ای خودکار برنمی‌گردد.`, okText: "لغو اشتراک", danger: true }))) return;
+      return run(`users/${id}/revoke`, {}, "اشتراک لغو شد");
+    }
+    if (a === "ban" || a === "unban") {
+      if (!(await aDialog({ title: a === "ban" ? "مسدود کردن کاربر" : "رفع مسدودی", text: a === "ban" ? `${who} دیگر پاسخی از ربات و مینی‌اپ نمی‌گیرد.` : `${who} دوباره می‌تواند از ربات استفاده کند.`, okText: a === "ban" ? "مسدود شود" : "آزاد شود", danger: a === "ban" }))) return;
+      return run(`users/${id}/ban`, { banned: a === "ban" }, a === "ban" ? "⛔️ مسدود شد" : "✅ آزاد شد");
+    }
+    if (a === "msg") {
+      const text = await aDialog({ title: `پیام به ${who}`, text: "از طرف ربات فرستاده می‌شود (با عنوان «پیام از …»).", input: { area: true, placeholder: "متن پیام" }, okText: "ادامه" });
+      if (!text) return;
+      if (!(await aDialog({ title: "ارسال شود؟", text: esc(text).slice(0, 400), okText: "ارسال" }))) return;
+      return run(`users/${id}/message`, { text }, "✅ پیام ارسال شد");
+    }
+    if (a === "chat") { if (u.username) openTg(chatUrl); else location.href = chatUrl; }
+  }));
+  $$("[data-refund]").forEach((b) => (b.onclick = () => refundFlow(+b.dataset.refund, +b.dataset.stars, () => admUser(id))));
+}
+
+async function refundFlow(pid, stars, after) {
+  if (!(await aDialog({ title: "بازپرداخت ستاره", text: `${fa(stars)} ⭐ از طریق تلگرام به کاربر برمی‌گردد و قابل برگشت نیست.`, okText: "ادامه", danger: true }))) return;
+  const w = await aDialog({ title: "تأیید دوم", text: "برای اطمینان کلمهٔ «بازپرداخت» را بنویسید.", input: { placeholder: "بازپرداخت" }, okText: "بازپرداخت کن", danger: true });
+  if (w !== "بازپرداخت") { if (w != null) toast("تأیید نشد؛ کاری انجام نشد."); return; }
+  try { await aapi(`payments/${pid}/refund`, { method: "POST", body: { confirm: "REFUND" } }); H.ok(); toast("↩️ بازپرداخت شد"); after && after(); } catch (e) { H.err(); toast(aErr(e)); }
+}
+
+async function admSubs() {
+  const d = await aapi("subs");
+  const row = (x) => `<a class="urow" href="#/admin/user/${x.tg_id}"><div class="av">${initial(x)}</div><div class="m"><div class="n">${uname(x)}</div><div class="d"><span class="ltr">${esc(String(x.tg_id))}</span> · تا ${faDT(x.until)} (${fa(Math.max(0, Math.ceil((Date.parse(x.until) - Date.now()) / 864e5)))} روز)</div></div>${planTag(x.plan)}</a>`;
+  const STATUS = { paid: "پرداخت‌شده", refunded: "بازپرداخت‌شده", created: "ناتمام" };
+  admShell("subs", `
+    <div class="top"><h2>${ic("star")} اشتراک‌ها</h2></div>
+    <div class="sec">در حال انقضا (۷ روز) <em>${fa(d.expiring.length)}</em></div>
+    ${d.expiring.map(row).join("") || `<div class="box"><p class="muted" style="margin:0">اشتراکی در ۷ روز آینده تمام نمی‌شود.</p></div>`}
+    <div class="sec">همهٔ اشتراک‌های فعال <em>${fa(d.active.length)}</em></div>
+    ${d.active.map(row).join("") || `<div class="box"><p class="muted" style="margin:0">هنوز اشتراک فعالی نیست.</p></div>`}
+    <div class="sec">آخرین پرداخت‌ها <em>${fa(d.payments.length)}</em></div>
+    <div class="box">${d.payments.map((p) => `<div class="hl"><i class="st ${p.status === "paid" ? "ok" : p.status === "refunded" ? "warn" : ""}"></i><span><a href="#/admin/user/${p.tg_id}">${uname(p)}</a> · ${payLine(p)}</span><span class="tg">${STATUS[p.status] || esc(p.status)}</span></div>`).join("") || `<p class="muted" style="margin:0">هنوز پرداختی ثبت نشده.</p>`}</div>
+    <p class="muted" style="font-size:12px;margin:6px 4px">بازپرداخت فقط از صفحهٔ هر کاربر و با دو مرحله تأیید انجام می‌شود.</p>`);
+}
+
+async function admSupport() {
+  const d = await aapi("support");
+  const KIND = { sos: "🆘 پشتیبانی", pay: "💳 پرداخت", text: "💬 پیام نامفهوم" };
+  const card = (m, kind) => `<div class="msg" data-id="${m.id}" data-kind="${kind}" data-tg="${m.tg_id}">
+      <div class="h"><b><a href="#/admin/user/${m.tg_id}">${uname(m)}</a></b><span>${kind === "lead" ? "🧲 " + esc(m.kind) : KIND[m.kind] || esc(m.kind)} · ${esc(ago(m.created_at))}</span></div>
+      <p>${esc(kind === "lead" ? [m.note, m.ad_id ? "آگهی #" + m.ad_id : ""].filter(Boolean).join(" · ") || "درخواست تماس" : m.text)}</p>
+      <textarea placeholder="پاسخ شما…"></textarea>
+      <div class="rowb"><button class="btn teal" data-send>${ic("msg", "s")} ارسال پاسخ</button><button class="btn soft2" data-close>بستن بدون پاسخ</button></div>
+    </div>`;
+  admShell("support", `
+    <div class="top"><h2>${ic("msg")} پشتیبانی</h2></div>
+    <div class="sec">پیام‌های بی‌پاسخ <em>${fa(d.messages.length)}</em></div>
+    ${d.messages.map((m) => card(m, "msg")).join("") || `<div class="box"><p class="muted" style="margin:0">✅ پیام بی‌پاسخی نمانده.</p></div>`}
+    <div class="sec">درخواست‌ها (۱۴ روز) <em>${fa(d.leads.length)}</em></div>
+    ${d.leads.map((m) => card(m, "lead")).join("") || `<div class="box"><p class="muted" style="margin:0">درخواست بی‌پاسخی نیست.</p></div>`}
+    <div class="sec">گزارش آگهی باز <em>${fa(d.reports.length)}</em></div>
+    <div class="box">${d.reports.map((r) => `<div class="hl"><i class="st warn"></i><span>${esc(r.kind)}${r.note ? " · " + esc(r.note) : ""}</span><a href="#/ad/${r.ad_id}">#${fa(r.ad_id)}</a></div>`).join("") || `<p class="muted" style="margin:0">—</p>`}
+    ${d.reports.length ? `<p class="muted" style="font-size:12px;margin:6px 0 0">تأیید/رد گزارش‌ها در ربات: /reports</p>` : ""}</div>`);
+  $$(".msg").forEach((c) => {
+    $("[data-send]", c).onclick = async () => {
+      const text = $("textarea", c).value.trim();
+      if (!text) return toast("متن پاسخ را بنویسید");
+      if (!(await aDialog({ title: "ارسال پاسخ", text: esc(text).slice(0, 300), okText: "ارسال" }))) return;
+      try { await aapi("support/reply", { method: "POST", body: { tg_id: +c.dataset.tg, text } }); H.ok(); toast("✅ پاسخ ارسال شد"); admSupport(); } catch (e) { H.err(); toast(aErr(e)); }
+    };
+    $("[data-close]", c).onclick = async () => {
+      if (!(await aDialog({ title: "بستن بدون پاسخ؟", text: "پیامی برای کاربر فرستاده نمی‌شود.", okText: "بستن" }))) return;
+      try { await aapi("support/close", { method: "POST", body: { id: +c.dataset.id, kind: c.dataset.kind } }); toast("بسته شد"); admSupport(); } catch (e) { toast(aErr(e)); }
+    };
+  });
+}
+
+async function admSettings() {
+  const d = await aapi("settings");
+  const UNIT = { stars: "⭐", days: "روز", count: "عدد", percent: "٪" };
+  admShell("settings", `
+    <div class="top"><h2>${ic("cog")} تنظیمات قیمت و پاداش</h2></div>
+    <div class="note">همان کلیدهای دستور /setprice. فقط عدد صحیح، از ۰ تا سقف هر مورد. هر تغییر در گزارش اقدام‌های مدیر ثبت می‌شود.</div>
+    <div class="box">${d.items.map((x) => `<div class="setrow" data-k="${esc(x.k)}" data-max="${x.max}">
+      <div class="l"><b>${esc(x.fa)}</b><small class="ltr">${esc(x.k)}</small> <small>· ${UNIT[x.unit] || ""} · سقف ${num(x.max)}</small></div>
+      <input type="text" inputmode="numeric" value="${esc(fa(x.value))}" placeholder="پیش‌فرض" aria-label="${esc(x.fa)}">
+      <button class="btn teal sm" data-save>ذخیره</button></div>`).join("")}</div>`);
+  $$(".setrow").forEach((r) => {
+    $("[data-save]", r).onclick = async () => {
+      const v = toEn($("input", r).value).trim();
+      if (!/^\d{1,9}$/.test(v) || +v > +r.dataset.max) { H.err(); return toast(!/^\d+$/.test(v) ? A_ERR.not_a_whole_number : A_ERR.out_of_range); }
+      if (!(await aDialog({ title: "ذخیرهٔ تنظیم", text: `${esc($(".l b", r).textContent)} = ${fa(v)}`, okText: "ذخیره" }))) return;
+      try { const res = await aapi("settings", { method: "POST", body: { k: r.dataset.k, v } }); $("input", r).value = fa(res.value); H.ok(); toast("✅ ذخیره شد"); } catch (e) { H.err(); toast(aErr(e)); }
+    };
+  });
+}
+
 // ---------------------------------------------------------------- router
 function go(h) { if (location.hash === h) route(); else location.hash = h; }
 async function route() {
@@ -1463,7 +1838,11 @@ async function route() {
   const p = h.split("/").filter(Boolean).map(decodeURIComponent);
   window.scrollTo(0, 0);
   view.style.animation = "none"; void view.offsetWidth; view.style.animation = "";
+  document.body.classList.toggle("admin-mode", p[0] === "admin");
+  $$(".amodal").forEach((m) => (m._done ? m._done(null) : m.remove()));
+  if (p[0] !== "admin") clearInterval(ADM.timer);
   try {
+    if (p[0] === "admin") return await viewAdmin(p.slice(1));
     if (p[0] === "ad") return await viewAd(+p[1]);
     if (p[0] === "results") return await viewResults();
     if (p[0] === "s") return await viewResults(p[1]);
