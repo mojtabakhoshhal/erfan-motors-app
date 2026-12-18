@@ -337,6 +337,42 @@ body.admin-mode header .search,body.admin-mode #chips,body.admin-mode nav.tabs:n
 .amodal .rowb{display:flex;gap:8px}.amodal .rowb .btn{flex:1}
 .amodal .btn.teal{background:#14b8a6;color:#fff}.amodal .btn.danger{background:var(--red);color:#fff}.amodal .btn.soft2{background:var(--bg2);color:var(--tx)}
 .amodal .ch{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px}
+/* ------------------------------------------------------------ journey 9 (#/kharid) + services (#/khadamat) */
+.jhead{background:var(--grad);color:#fff;border-radius:var(--r-lg);padding:14px 14px 12px;box-shadow:var(--sh2);margin-top:6px}
+.jhead h1{margin:0;font-size:17px;font-weight:900;display:flex;align-items:center;gap:6px}
+.jhead p{margin:2px 0 10px;font-size:12.5px;opacity:.92}
+.jdots{display:grid;grid-template-columns:repeat(9,minmax(0,1fr));gap:4px}
+.jdots a{height:30px;border-radius:9px;background:rgba(255,255,255,.18);color:#fff;display:grid;place-items:center;font-size:12.5px;font-weight:800}
+.jdots a.ok{background:rgba(255,255,255,.38)}.jdots a.on{background:#fff;color:var(--accent);box-shadow:0 2px 8px rgba(0,0,0,.18)}
+.jstep h2{margin:14px 2px 4px;justify-content:flex-start;gap:8px}
+.jstep .intro{margin:0 2px 8px;font-size:14px;line-height:1.9}
+.jlist{margin:0;padding:0 18px 0 0;line-height:1.95;font-size:14px}.jlist li{margin:2px 0}
+.jtip{background:var(--soft);color:var(--tx);border-radius:12px;padding:9px 12px;font-size:13px;line-height:1.8;margin:10px 0}
+.jnav{display:flex;gap:8px;margin:14px 0 6px}.jnav .btn{flex:1;min-width:0}
+.jsug{display:flex;align-items:center;gap:10px;padding:10px 2px;border-bottom:1px solid var(--sep)}.jsug:last-child{border-bottom:0}
+.jsug .m{flex:1;min-width:0}.jsug .m b{display:block;font-size:14.5px}.jsug .m span{font-size:12.5px;color:var(--hint)}
+.jsug.on b{color:var(--accent)}
+.jad{display:flex;gap:10px;align-items:center;padding:9px 2px;border-bottom:1px solid var(--sep);color:var(--tx);min-width:0}.jad:last-child{border-bottom:0}
+.jad .m{flex:1;min-width:0}.jad .t{font-weight:700;font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.jad .s{font-size:12px;color:var(--hint)}
+.jad .p{font-weight:900;font-size:14px;white-space:nowrap}
+.jstp{display:flex;align-items:center;gap:8px;padding:8px 0;border-bottom:1px solid var(--sep)}.jstp:last-child{border-bottom:0}
+.jstp .l{flex:1;min-width:0;font-size:14px}.jstp .l small{display:block;color:var(--hint);font-size:11.5px}
+.jstp button{width:36px;height:36px;border-radius:11px;border:0;background:var(--bg2);color:var(--tx);font-size:18px;font-weight:800;cursor:pointer}
+.jstp b{min-width:22px;text-align:center;font-size:16px}
+.jcalc .kv b{font-weight:900}.jcalc .big{font-size:20px;font-weight:900;color:var(--accent)}
+.svc{background:var(--card);border-radius:var(--r);padding:12px 13px;margin:10px 0;box-shadow:var(--sh1)}
+.svc .n{display:flex;align-items:center;gap:6px;font-weight:800;font-size:15px;min-width:0}.svc .n span{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.svc .d{font-size:12.5px;color:var(--hint);margin:2px 0 6px}
+.svc .r{font-size:13.5px;line-height:1.85;overflow-wrap:anywhere}
+.svc .acts{display:flex;gap:8px;margin-top:8px;flex-wrap:wrap}.svc .acts .btn{flex:1;min-width:120px}
+.svc .ph{direction:ltr;unicode-bidi:embed;font-weight:800}
+.tagu{font-size:10.5px;font-weight:700;border-radius:7px;padding:0 6px;line-height:1.8;background:var(--bg2);color:var(--hint);white-space:nowrap;flex:none}
+.tagu.ok{background:color-mix(in srgb,var(--green) 16%,transparent);color:var(--green)}
+.ck.nost.on span{text-decoration:none;color:var(--tx)}
+.jfun>div{display:flex;align-items:center;gap:8px;padding:3px 0;font-size:12.5px}.jfun span{width:64px;flex:none;color:var(--hint)}.jfun i{flex:1;height:8px;border-radius:6px;background:var(--bg2);overflow:hidden}.jfun i b{display:block;height:100%;background:var(--teal,#14b8a6)}.jfun em{font-style:normal;width:30px;text-align:left;font-weight:800}
+.jcta{display:flex;align-items:center;gap:10px;background:var(--card);border-radius:var(--r);padding:11px 12px;margin-top:12px;box-shadow:var(--sh1);border:1px solid var(--sep);color:var(--tx)}
+.jcta .ic{width:40px;height:40px;border-radius:13px;display:grid;place-items:center;color:#fff;flex:none;background:var(--grad)}
+.jcta .m{flex:1;min-width:0}.jcta b{display:block;font-size:14.5px}.jcta span{font-size:12.5px;color:var(--hint)}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -366,6 +402,7 @@ body.admin-mode header .search,body.admin-mode #chips,body.admin-mode nav.tabs:n
   <a href="#/admin/users" data-t="users"><span class="pi" data-ic="layers"></span>کاربران</a>
   <a href="#/admin/subs" data-t="subs"><span class="pi" data-ic="star"></span>اشتراک‌ها</a>
   <a href="#/admin/support" data-t="support"><span class="pi" data-ic="msg"></span>پشتیبانی</a>
+  <a href="#/admin/services" data-t="services"><span class="pi" data-ic="check"></span>خدمات</a>
   <a href="#/admin/settings" data-t="settings"><span class="pi" data-ic="cog"></span>تنظیمات</a>
 </nav>
 <div class="sheet" id="sheet"><div class="in" id="sheetIn"></div></div>
@@ -642,6 +679,7 @@ async function viewHome() {
       <p>آگهی‌های دیوار، شیپور، باما، کانال‌ها و منطقه آزاد — یک‌جا، با تحلیل قیمت</p>
       <div class="stats"><div class="st"><b id="hsAds">…</b><span>آگهی فعال</span></div><div class="st"><b id="hsNew">…</b><span>تازه امروز</span></div><div class="st"><b id="hsSrc">…</b><span>منبع</span></div></div></div>
     <form class="ask" id="askf"><span class="av">${ic("msg")}</span><input id="askq" enterkeyhint="send" placeholder="بهم بگو چی می‌خوای… مثلاً «خانوادگی اتومات حدود ۳ میلیارد»" aria-label="دستیار"><button class="go" type="submit">${ic("sparkles", "s")}پیدا کن</button></form>
+    <a class="jcta" href="#/kharid"><span class="ic">${ic("car")}</span><div class="m"><b>خرید ماشین قدم‌به‌قدم</b><span>از بودجه تا انتقال سند، با قیمت واقعی بازار</span></div>${ic("chev", "s")}</a>
     <div class="tiles">
       <a class="tile" href="#/valuate"><span class="ic c1">${ic("tag")}</span>ارزش ماشینم</a>
       <a class="tile" href="#/prices"><span class="ic c2">${ic("factory")}</span>قیمت کارخانه</a>
@@ -893,6 +931,8 @@ function viewTools() {
   const t = (href, c, icon, title, sub) => `<a class="mrow" href="${href}"><span class="ic ${c}" style="width:44px;height:44px;border-radius:14px;display:grid;place-items:center;color:#fff;flex:none">${ic(icon)}</span><div style="flex:1;min-width:0"><div class="t">${title}</div><div class="s" style="white-space:normal">${sub}</div></div>${ic("chev", "s")}</a>`;
   view.innerHTML = `<h2 style="margin-top:8px">${ic("sparkles", "s")} ابزارهای خرید هوشمند</h2>
     <div style="display:grid;gap:8px">
+      ${t("#/kharid", "c4", "car", "خرید ماشین قدم‌به‌قدم", "۹ مرحله از بودجه تا انتقال سند و بیمه؛ پیشرفتت ذخیره می‌شه")}
+      ${t("#/khadamat", "c6", "layers", "خدمات خودرو گیلان", "کارشناسی، مکانیکی، صافکاری، بیمه، دفترخانه و نمایشگاه")}
       ${t("#/valuate", "c1", "tag", "ماشین من چند می‌ارزد؟", "برآورد قیمت با مدل، سال و کارکرد از روی آگهی‌های واقعی")}
       ${t("#/prices", "c2", "factory", "قیمت کارخانه و بازار", "فاصلهٔ قیمت مصوب کارخانه با بازار خودروی صفر")}
       ${t("#/loan", "c3", "calc", "ماشین‌حساب اقساط", "قسط ماهانه با پیش‌پرداخت، مدت و سود دلخواه")}
@@ -1525,6 +1565,119 @@ function lineChart(pts, h = 150) {
 }
 
 
+// ---------------------------------------------------------------- journey 9: «خرید ماشین قدم‌به‌قدم» (#/kharid[/n]) — state is saved per user via /api/journey
+const J9 = { d: null, t: null };
+async function j9post(body) { const d = await api("journey", { method: "POST", body }); J9.d = d; return d; }
+async function viewKharid(n) {
+  setTab("tools"); showBack(true); mainButton(null); secondaryButton(null);
+  view.innerHTML = `<div class="sk" style="height:118px;border-radius:22px;margin-top:6px"></div><div class="sk" style="height:260px;border-radius:18px;margin-top:12px"></div>`;
+  let d;
+  if (INIT) d = await j9post(n ? { action: "step", step: +n } : { action: "start" });
+  else { d = await api("journey"); d.state = { step: Math.max(1, Math.min(9, +n || 1)), max_step: 9, checks: [], findings: {}, preview: true }; J9.d = d; }
+  renderKharid();
+}
+function renderKharid() {
+  const d = J9.d, st = d.state, C = d.content, s = C.steps[st.step - 1];
+  const list = (secs, vars = {}) => secs.map((x) => `<div class="box"><div class="h">${esc(x.h)}</div><ol class="jlist">${x.items.map((i) => `<li>${esc(i.replace(/\{(\w+)\}/g, (_, k) => vars[k] || "…"))}</li>`).join("")}</ol></div>`).join("");
+  let w = "", vars = {};
+  if (st.step === 1) {
+    w = `<div class="box"><div class="h">${ic("wallet", "s")} بودجه‌ات حدوداً چقدره؟</div><div class="seg" style="margin-top:8px" id="jb">${Object.entries(C.bands).map(([k, b]) => `<span class="chip ${st.budget === k ? "on" : ""}" data-v="${k}">${esc(b.fa)}</span>`).join("")}</div>
+      <div class="h" style="margin-top:14px">${ic("car", "s")} بیشتر برای چی؟</div><div class="seg" style="margin-top:8px" id="ju">${Object.entries(C.uses).map(([k, u]) => `<span class="chip ${st.usage === k ? "on" : ""}" data-v="${k}">${esc(u)}</span>`).join("")}</div></div>`;
+    if (d.suggestions) w += `<div class="box"><div class="h">${ic("sparkles", "s")} ${d.suggestions.length ? fa(d.suggestions.length) + " پیشنهاد با قیمت واقعی آگهی‌ها" : "برای این بودجه مدلی با آگهی کافی نیست"}</div>
+      ${d.suggestions.map((m) => `<div class="jsug ${st.brand === m.brand && st.model === m.model ? "on" : ""}"><div class="m"><b>${esc(m.title)}${m.use_fit ? " ✓" : ""}</b><span>میانه ${priceShort(m.median)} تومان · ${fa(m.n)} آگهی</span></div><button class="btn sm ${st.brand === m.brand && st.model === m.model ? "grad" : "soft"}" data-bm="${m.brand}/${m.model}">${st.brand === m.brand && st.model === m.model ? "انتخاب شد" : "انتخاب"}</button></div>`).join("")}
+      <div class="muted" style="margin-top:6px">میانهٔ همهٔ سال‌ها؛ آگهی‌ها و قیمت هر سال در مرحلهٔ بعد.</div></div>`;
+  } else if (st.step === 2) {
+    w = d.model_title ? `<div class="box"><div class="h">${ic("search", "s")} ${esc(d.model_title)}</div><div id="jads"><div class="sk" style="height:120px;border-radius:12px"></div></div>
+      <div class="jnav" style="margin-top:10px"><button class="btn soft" id="jall">${ic("search", "s")} همهٔ آگهی‌ها</button><button class="btn grad" id="jal">${ic("bell", "s")} هشدار ارزون‌تر</button></div></div>`
+      : `<div class="box">${emptyHtml("car", "اول یک مدل انتخاب کن", "<p>در مرحلهٔ ۱ بودجه و کاربری رو بزن تا ۳ مدل پیشنهاد بدم.</p>", `<a class="btn sm" href="#/kharid/1">برو به مرحلهٔ ۱</a>`)}</div>`;
+  } else if (st.step === 4) {
+    const done = new Set(st.checks || []), total = C.visit.reduce((a, x) => a + x.items.length, 0);
+    w = `<div class="box"><div class="prog"><b style="width:${(done.size / total) * 100}%"></b></div><div class="muted">${fa(done.size)} از ${fa(total)} مورد بررسی شد</div></div>
+      ${C.visit.map((x) => `<div class="box"><div class="h">${esc(x.h)} <span class="muted" style="font-weight:500">${fa(x.items.filter((i) => done.has(i.id)).length)}/${fa(x.items.length)}</span></div>${x.items.map((i) => `<div class="ck ${done.has(i.id) ? "on" : ""}" data-ck="${i.id}"><i>✓</i><span>${esc(i.t)}</span></div>`).join("")}</div>`).join("")}`;
+  } else if (st.step === 5) {
+    w = `<a class="jcta" href="#/khadamat/inspection"><span class="ic">${ic("search")}</span><div class="m"><b>مراکز کارشناسی بدنه و رنگ</b><span>با امتیاز کسانی که واقعاً رفتن</span></div>${ic("chev", "s")}</a>`;
+  } else if (st.step === 6) {
+    const p = d.price || {}, c = p.calc, f = st.findings || {};
+    if (!c) w = `<div class="box">${emptyHtml("calc", "اول مدل یا آگهی رو انتخاب کن", "<p>قیمت از میانهٔ آگهی‌های همون مدل حساب می‌شه.</p>", `<a class="btn sm" href="#/kharid/1">مرحلهٔ ۱</a>`)}</div>`;
+    else {
+      vars = { median: priceShort(c.base), fair: priceShort(c.fair), open: priceShort(c.open) };
+      const stp = (k, label, sub, v) => `<div class="jstp"><div class="l">${label}<small>${sub}</small></div><button data-f="${k}" data-d="-1" aria-label="کم">−</button><b>${fa(v || 0)}</b><button data-f="${k}" data-d="1" aria-label="زیاد">+</button></div>`;
+      w = `<div class="box"><div class="h">${ic("calc", "s")} ایرادهای پیدا شده</div>
+        ${stp("paint", "🎨 قطعهٔ رنگ‌شده", C.rules.paint.fa, f.paint)}${stp("parts", "🔩 قطعهٔ تعویضی", C.rules.parts.fa, f.parts)}
+        ${p.km_in_base ? `<div class="muted" style="padding-top:8px">🛣 کارکرد آگهی در مبنا لحاظ شده</div>` : `<div class="ck nost ${f.km ? "on" : ""}" id="jkm" style="border:0"><i>✓</i><span>🛣 کارکرد بالاتر از معمول (${esc(C.rules.km.fa.split(": ").pop())})</span></div>`}</div>
+        <div class="box jcalc"><div class="kv"><span>مبنا (میانهٔ بازار)</span><b>${priceShort(c.base)}</b></div><div class="muted" style="margin:2px 0 4px">${esc(p.src || "")}</div>
+        ${p.ad_price ? `<div class="kv"><span>قیمت آگهی انتخابی</span><b>${priceShort(p.ad_price)}</b></div>` : ""}
+        <div class="kv"><span>کسورات تقریبی</span><b>${fa(c.total_pct)}٪${c.capped ? " (سقف)" : ""}</b></div>
+        <div class="kv"><span>قیمت منصفانهٔ تقریبی</span><b class="big">${priceShort(c.fair)}</b></div>
+        <div class="kv" style="border:0"><span>پیشنهاد شروع</span><b>${priceShort(c.open)}</b></div>
+        <div class="muted" style="margin-top:6px;line-height:1.8">${esc(C.rules.note)}</div></div>`;
+    }
+  } else if (st.step === 9) {
+    w = `<div class="box"><div class="h">${ic("clock", "s")} یادآور در ربات</div><div class="seg" style="margin-top:8px"><span class="chip" data-rm="svc/30">سرویس اول (۱ ماه)</span><span class="chip" data-rm="insp/180">معاینه فنی (۶ ماه)</span><span class="chip" data-rm="insp/365">معاینه فنی (۱ سال)</span></div>
+      <button class="btn grad w" id="jdone" style="margin-top:12px">${st.done_at ? "🎉 خرید ثبت شده" : "🎉 خریدم! تمومش کن"}</button></div>`;
+  } else if (st.step === 8) {
+    w = `<a class="jcta" href="#/khadamat/notary"><span class="ic">${ic("shield")}</span><div class="m"><b>دفترخانه‌ها و تعویض پلاک</b><span>فهرست مراکز ثبت‌شده</span></div>${ic("chev", "s")}</a>`;
+  }
+  const dots = C.steps.map((x) => `<a href="#/kharid/${x.n}" class="${x.n === st.step ? "on" : x.n <= (st.max_step || 1) ? "ok" : ""}" aria-label="مرحله ${fa(x.n)}">${fa(x.n)}</a>`).join("");
+  view.innerHTML = `<div class="jhead"><h1>${ic("car", "s")} ${esc(C.title)}</h1><p>مرحلهٔ ${fa(st.step)} از ${fa(C.steps.length)} · ${esc(s.title)}</p><div class="jdots">${dots}</div></div>
+    <div class="jstep"><h2>${s.emoji} ${esc(s.title)}</h2><p class="intro">${esc(s.intro)}</p>${st.preview ? `<div class="note">برای ذخیرهٔ پیشرفت، مینی‌اپ رو از داخل ربات باز کن.</div>` : ""}
+    ${w}${list(s.sections, vars)}${s.tip ? `<div class="jtip">💡 ${esc(s.tip)}</div>` : ""}
+    <div class="jnav">${st.step > 1 ? `<a class="btn ghost" href="#/kharid/${st.step - 1}">قبلی</a>` : ""}${st.step < 9 ? `<a class="btn grad" href="#/kharid/${st.step + 1}">مرحله بعد</a>` : ""}</div>
+    <a class="jcta" href="#/khadamat"><span class="ic">${ic("layers")}</span><div class="m"><b>خدمات خودرو گیلان</b><span>کارشناسی، مکانیکی، بیمه، دفترخانه</span></div>${ic("chev", "s")}</a></div>`;
+  bindKharid();
+  if (st.step === 2 && d.model_title) loadJAds();
+}
+function bindKharid() {
+  const d = J9.d, st = d.state;
+  const save = async (body, msg) => { if (!INIT) return toast("از داخل ربات باز کن تا ذخیره بشه"); try { await j9post(body); H.sel(); if (msg) toast(msg); renderKharid(); } catch (e) { H.err(); toast(errText(e)); } };
+  $$("#jb .chip").forEach((c) => (c.onclick = () => save({ action: "set", budget: c.dataset.v })));
+  $$("#ju .chip").forEach((c) => (c.onclick = () => save({ action: "set", usage: c.dataset.v })));
+  $$("[data-bm]").forEach((b) => (b.onclick = async () => { const [brand, model] = b.dataset.bm.split("/"); await save({ action: "set", brand, model }); if (INIT) go("#/kharid/2"); }));
+  $$("[data-ck]").forEach((c) => (c.onclick = () => { c.classList.toggle("on"); save({ action: "toggle", id: c.dataset.ck }); }));
+  $$("[data-f]").forEach((b) => (b.onclick = () => { const f = { ...(st.findings || {}) }; f[b.dataset.f] = Math.max(0, (f[b.dataset.f] || 0) + +b.dataset.d); save({ action: "findings", findings: f }); }));
+  const km = $("#jkm"); if (km) km.onclick = () => save({ action: "findings", findings: { ...(st.findings || {}), km: !(st.findings || {}).km } });
+  $$("[data-rm]").forEach((c) => (c.onclick = () => { const [kind, days] = c.dataset.rm.split("/"); save({ action: "remind", kind, days: +days }, "⏰ یادآور ثبت شد؛ در ربات خبرت می‌کنیم"); }));
+  const dn = $("#jdone"); if (dn) dn.onclick = () => save({ action: "done" }, "🎉 مبارکه!");
+  const al = $("#jal"); if (al) al.onclick = async () => { try { await api("searches", { method: "POST", body: { name: d.model_title, filters: { brand: st.brand, model: st.model } } }); H.ok(); toast("🔔 هشدار ساخته شد"); } catch (e) { H.err(); toast(e.status === 409 ? "سقف هشدارها پر است" : errText(e)); } };
+  const all = $("#jall"); if (all) all.onclick = () => { F = { brand: st.brand, model: st.model }; SORT = "value"; saveFilters(); renderChips(); go("#/results"); };
+}
+async function loadJAds() {
+  const st = J9.d.state, b = J9.d.content.bands[st.budget || ""];
+  const r = await api(`search?brand=${st.brand}&model=${st.model}${b && b.max ? "&price_max=" + Math.round(b.max * 1.1) : ""}&sort=value&limit=6`).catch(() => null);
+  const el = $("#jads"); if (!el) return;
+  if (!r || !r.items.length) { el.innerHTML = `<div class="muted">فعلاً آگهی قیمت‌دار نیست؛ هشدار بساز تا خبرت کنیم.</div>`; return; }
+  el.innerHTML = r.items.map((a) => `<a class="jad" href="#/ad/${a.id}" data-ad="${a.id}"><div class="m"><div class="t">${esc(a.title)}</div><div class="s">${[a.year_sh || a.year_g ? fa(a.year_sh || a.year_g) : "", a.km != null ? num(a.km) + " km" : "", a.city_fa ? esc(a.city_fa) : ""].filter(Boolean).join(" · ")}</div><div style="margin-top:3px">${dealPill(a) || `<span class="muted">بدون مقایسه</span>`}</div></div><div class="p">${a.price ? priceShort(a.price) : "توافقی"}</div></a>`).join("");
+  $$("[data-ad]", el).forEach((x) => x.addEventListener("click", () => { if (INIT) j9post({ action: "set", ad_id: +x.dataset.ad }).catch(() => {}); }));
+}
+
+// ---------------------------------------------------------------- services directory (#/khadamat[/cat[/city]])
+async function viewKhadamat(cat, city) {
+  setTab("tools"); showBack(true); mainButton(null); secondaryButton(null);
+  view.innerHTML = `<div class="sk" style="height:150px;border-radius:18px;margin-top:6px"></div><div class="sk" style="height:220px;border-radius:18px;margin-top:12px"></div>`;
+  const d = await api(`khadamat${cat ? "?cat=" + encodeURIComponent(cat) : ""}`);
+  const cities = [...new Set(d.items.map((p) => p.city))];
+  const items = city ? d.items.filter((p) => p.city === city) : d.items;
+  const reg = `<button class="btn soft w" id="kreg">${ic("plus", "s")} ثبت رایگان کسب‌وکار من</button>`;
+  const card = (p) => `<div class="svc"><div class="n"><span>${esc(p.name)}</span>${p.unclaimed ? `<span class="tagu">ثبت‌نشده توسط مالک</span>` : `<span class="tagu ok">تأییدشده</span>`}</div>
+    <div class="d">${esc(p.cat_fa)} · ${esc(p.city_fa)}${p.area ? "، " + esc(p.area) : ""}</div>
+    <div class="r">${p.services ? `🧰 ${esc(p.services)}<br>` : ""}${p.hours ? `🕘 ${esc(p.hours)}<br>` : ""}${p.rating ? `⭐ ${esc(p.rating)}<br>` : ""}${p.phone ? `📞 <a class="ph" href="tel:${esc(p.phone)}">${esc(p.phone)}</a>` : p.unclaimed ? `<span class="muted">از روی آگهی‌های عمومی همین نمایشگاه؛ شماره نمایش داده نمی‌شه.</span>` : `<span class="muted">شماره فقط با اجازهٔ خود کسب‌وکار نمایش داده می‌شه.</span>`}</div>
+    <div class="acts"><button class="btn grad sm" data-pick="${p.id}">${ic("check", "s")} همین رو انتخاب کردم</button></div></div>`;
+  view.innerHTML = `<h2 style="margin-top:8px">${ic("layers", "s")} خدمات خودرو گیلان</h2>
+    <div class="note">کارشناسی، مکانیکی، صافکاری، بیمه، دفترخانه و نمایشگاه‌ها. امتیازها فقط از کسانی که واقعاً انتخابشون کردن.</div>
+    <div class="chips" id="kcat"><span class="chip ${!cat ? "on" : ""}" data-c="">همه</span>${Object.entries(d.cats).map(([k, c]) => `<span class="chip ${cat === k ? "on" : ""}" data-c="${k}">${c.emoji} ${esc(c.fa)} ${fa(d.counts[k] || 0)}</span>`).join("")}</div>
+    ${cities.length > 1 ? `<div class="chips" id="kcity"><span class="chip ${!city ? "on" : ""}" data-v="">همهٔ شهرها</span>${cities.map((c) => `<span class="chip ${city === c ? "on" : ""}" data-v="${c}">${esc(d.cities[c] || c)}</span>`).join("")}</div>` : ""}
+    ${items.length ? items.map(card).join("") : `<div class="box">${emptyHtml("layers", cat ? "هنوز مرکزی در این دسته ثبت نشده" : "هنوز مرکزی ثبت نشده", "<p>اگر صاحب این کسب‌وکاری، ثبتش رایگانه و بعد از بررسی منتشر می‌شه.</p>")}</div>`}
+    ${reg}<div class="muted" style="margin:8px 4px 14px">نشان «ثبت‌نشده توسط مالک» یعنی این نمایشگاه از روی آگهی‌های عمومی‌اش در فهرست آمده. اگر مال توست، از ربات «این کسب‌وکار منه» را بزن.</div>`;
+  $$("#kcat .chip").forEach((c) => (c.onclick = () => { H.sel(); go("#/khadamat" + (c.dataset.c ? "/" + c.dataset.c : "")); }));
+  $$("#kcity .chip").forEach((c) => (c.onclick = () => { H.sel(); go(`#/khadamat/${cat || "all"}${c.dataset.v ? "/" + c.dataset.v : ""}`); }));
+  $("#kreg").onclick = () => openTg(`https://t.me/${botName()}?start=sabt_khadamat`);
+  try { const on = $("#kcat .chip.on"); if (on && cat) on.scrollIntoView({ inline: "center", block: "nearest" }); } catch (e) {}
+  $$("[data-pick]").forEach((b) => (b.onclick = async () => {
+    if (!INIT) return toast("از داخل ربات باز کن");
+    try { await api("khadamat/pick", { method: "POST", body: { id: +b.dataset.pick, src: J9.d ? "journey" : "dir" } }); H.ok(); toast("✅ ثبت شد؛ چند روز بعد در ربات نظرت رو می‌پرسیم"); b.disabled = true; } catch (e) { H.err(); toast(errText(e)); }
+  }));
+}
+
 // ---------------------------------------------------------------- admin panel (#/admin) — no data or secrets here;
 // everything comes from /v1/admin/* which checks Telegram initData (HMAC) + the admin allow-list on every call.
 const ADM = { users: { q: "", f: "", items: [], total: 0, offset: 0 }, timer: null };
@@ -1602,6 +1755,7 @@ async function viewAdmin(p) {
     if (tab === "subs") return await admSubs();
     if (tab === "support") return await admSupport();
     if (tab === "settings") return await admSettings();
+    if (tab === "services") return await admServices();
     return await admDash();
   } catch (e) { admDenied(e); }
 }
@@ -1829,6 +1983,67 @@ async function admSettings() {
   });
 }
 
+// ---- journey 9: services moderation tab (#/admin/services)
+const SVC_ST = { pending: "در انتظار", approved: "تأییدشده", unclaimed: "بی‌صاحب", hidden: "پنهان", rejected: "ردشده" };
+function svcEditDialog(p, d) {
+  return new Promise((resolve) => {
+    const el = document.createElement("div");
+    el.className = "amodal";
+    const f = (k, label, v, ph = "") => `<label class="muted" style="display:block;margin-bottom:3px">${label}</label><input data-k="${k}" type="text" ${k === "phone" || k === "slug" ? 'dir="ltr" style="text-align:right"' : ""} value="${esc(v || "")}" placeholder="${esc(ph)}">`;
+    el.innerHTML = `<div class="in" role="dialog" aria-modal="true" style="max-height:88vh;overflow:auto"><h3>ویرایش «${esc(p.name)}»</h3>
+      ${f("name", "نام", p.name)}
+      <label class="muted" style="display:block;margin-bottom:3px">دسته</label><select data-k="category" style="margin-bottom:10px">${Object.entries(d.cats).map(([k, c]) => `<option value="${k}" ${p.category === k ? "selected" : ""}>${esc(c.fa)}</option>`).join("")}</select>
+      <label class="muted" style="display:block;margin-bottom:3px">شهر</label><select data-k="city" style="margin-bottom:10px">${Object.entries(d.cities).map(([k, c]) => `<option value="${k}" ${p.city === k ? "selected" : ""}>${esc(c)}</option>`).join("")}</select>
+      ${f("area", "محله/خیابان", p.area)}${f("services", "خدمات", p.services)}${f("hours", "ساعت کاری", p.hours)}${f("phone", "تلفن", p.phone, "09…")}
+      <label class="ck nost ${p.phone_ok ? "on" : ""}" data-k="phone_ok" style="margin-bottom:10px"><i>✓</i><span>شماره با اجازهٔ کسب‌وکار نمایش داده شود</span></label>
+      ${f("slug", "لینک اختصاصی (src_service_…)", p.slug, "a-z 0-9 - _")}
+      <div class="rowb"><button class="btn teal" id="seOk">ذخیره</button><button class="btn soft2" id="seNo">انصراف</button></div></div>`;
+    document.body.appendChild(el);
+    const ck = $("[data-k=phone_ok]", el); ck.onclick = () => ck.classList.toggle("on");
+    const done = (v) => { el.remove(); resolve(v); };
+    el._done = done;
+    $("#seNo", el).onclick = () => done(null);
+    el.onclick = (e) => { if (e.target === el) done(null); };
+    $("#seOk", el).onclick = () => {
+      const out = {};
+      $$("input[data-k],select[data-k]", el).forEach((i) => { const v = toEn(i.value).trim(); if ((p[i.dataset.k] ?? "") !== v) out[i.dataset.k] = v; });
+      if (ck.classList.contains("on") !== !!p.phone_ok) out.phone_ok = ck.classList.contains("on");
+      done(out);
+    };
+  });
+}
+async function admServices() {
+  const d = await aapi("services");
+  const f = d.funnel || { kinds: {}, providers: {} }, K = (k) => (f.kinds[k] || {}).users || 0, P = f.providers || {};
+  const row = (p, acts) => `<div class="msg" data-id="${p.id}"><div class="h"><b>${esc(p.name)}</b><span>${esc(SVC_ST[p.status] || p.status)} · #${fa(p.id)}</span></div>
+    <p>${esc(p.cat_fa)} · ${esc(p.city_fa)}${p.area ? "، " + esc(p.area) : ""}${p.services ? "\n🧰 " + esc(p.services) : ""}${p.hours ? "\n🕘 " + esc(p.hours) : ""}${p.phone ? `\n📞 ${esc(p.phone)} ${p.phone_ok ? "(نمایش)" : "(مخفی)"}` : ""}${p.owner ? `\n👤 <a href="#/admin/user/${p.owner_tg_id}">${uname({ ...p.owner, tg_id: p.owner_tg_id })}</a>` : ""}${p.source_id ? "\n🔗 منبع آگهی: " + esc(p.source_id) : ""}${p.rating_n ? `\n⭐ ${fa(p.rating_avg)} (${fa(p.rating_n)})` : ""}</p>
+    <div class="rowb">${acts}</div></div>`;
+  admShell("services", `
+    <div class="top"><h2>${ic("check")} خدمات و مسیر خرید</h2></div>
+    <div class="kgrid">${kpi("شروع مسیر خرید (۳۰ روز)", K("journey_start"), "کاربر یکتا", "kt")}${kpi("پایان مسیر", K("journey_done"), K("journey_start") ? fa(Math.round((K("journey_done") / K("journey_start")) * 100)) + "٪" : "—", "kg")}
+      ${kpi("مراکز تأییدشده", P.approved || 0, `بی‌صاحب ${fa(P.unclaimed || 0)}`)}${kpi("در انتظار بررسی", P.pending || 0, `ادعای مالکیت ${fa(f.claims_pending || 0)}`, (P.pending || 0) ? "ko" : "")}
+      ${kpi("انتخاب مرکز", K("service_pick"), `بازدید ${fa(K("service_view"))}`)}${kpi("امتیازها", f.ratings || 0, `لینک اختصاصی ${fa(K("service_link"))}`)}</div>
+    <div class="box"><div class="h" style="font-size:13.5px">قیف مراحل (کاربر یکتا)</div><div class="jfun">${Array.from({ length: 9 }, (_, i) => { const n = K(i ? "journey_step_" + (i + 1) : "journey_start"), top = K("journey_start") || 1; return `<div><span>مرحلهٔ ${fa(i + 1)}</span><i><b style="width:${Math.min(100, (n / top) * 100)}%"></b></i><em>${fa(n)}</em></div>`; }).join("")}<div><span>پایان</span><i><b style="width:${Math.min(100, (K("journey_done") / (K("journey_start") || 1)) * 100)}%"></b></i><em>${fa(K("journey_done"))}</em></div></div></div>
+    <div class="sec">در انتظار تأیید <em>${fa(d.pending.length)}</em></div>
+    ${d.pending.map((p) => row(p, `<button class="btn teal" data-ap="${p.id}">تأیید</button><button class="btn danger" data-rj="${p.id}">رد</button><button class="btn soft2" data-ed="${p.id}">ویرایش</button>`)).join("") || `<div class="box"><p class="muted" style="margin:0">✅ موردی در انتظار نیست.</p></div>`}
+    <div class="sec">ادعای مالکیت <em>${fa(d.claims.length)}</em></div>
+    ${d.claims.map((c) => `<div class="msg"><div class="h"><b>${esc(c.provider || "#" + c.provider_id)}</b><span>${esc(ago(c.created_at))}</span></div><p>👤 <a href="#/admin/user/${c.tg_id}">${uname(c)}</a> می‌گوید مالک است. قبل از تأیید، هویتش را بررسی کن.</p><div class="rowb"><button class="btn teal" data-ca="${c.id}">تأیید مالکیت</button><button class="btn soft2" data-cr="${c.id}">رد</button></div></div>`).join("") || `<div class="box"><p class="muted" style="margin:0">ادعایی نیست.</p></div>`}
+    <div class="sec">فهرست <em>${fa(d.listed.length)}</em></div>
+    ${d.listed.map((p) => row(p, `<button class="btn soft2" data-ed="${p.id}">ویرایش</button>${p.status === "unclaimed" ? `<button class="btn teal" data-cl="${p.id}">اتصال به مالک</button>` : ""}${p.status === "hidden" ? `<button class="btn soft2" data-sh="${p.id}">نمایش</button>` : `<button class="btn danger" data-hd="${p.id}">پنهان</button>`}`)).join("")}
+    ${d.rejected.length ? `<div class="sec">ردشده‌ها <em>${fa(d.rejected.length)}</em></div><div class="box">${d.rejected.map((p) => `<div class="hl"><i class="st bad"></i><span>${esc(p.name)} · ${esc(p.cat_fa)}</span><span class="tg">${esc(p.reject_reason || "—")}</span></div>`).join("")}</div>` : ""}
+    <div class="note">نشان «ویژه» در پایگاه داده هست ولی فعلاً خاموش است. برای جذب مراکز، لینک ثبت رایگان: <span class="ltr">t.me/${esc(botName())}?start=sabt_khadamat</span></div>`);
+  const byId = new Map([...d.pending, ...d.listed].map((p) => [p.id, p]));
+  const act = async (path, body, ok) => { try { await aapi(path, { method: "POST", body: body || {} }); H.ok(); toast(ok); await admServices(); } catch (e) { H.err(); toast(aErr(e)); } };
+  $$("[data-ap]").forEach((b) => (b.onclick = async () => { if (await aDialog({ title: "تأیید و انتشار؟", text: "به صاحب کسب‌وکار پیام و لینک اختصاصی فرستاده می‌شود.", okText: "تأیید" })) act(`services/${b.dataset.ap}/approve`, {}, "✅ منتشر شد"); }));
+  $$("[data-rj]").forEach((b) => (b.onclick = async () => { const r = await aDialog({ title: "رد ثبت‌نام", text: "دلیل کوتاه (برای خود کسب‌وکار فرستاده می‌شود):", input: { placeholder: "مثلاً اطلاعات ناقص است" }, okText: "رد", danger: true }); if (r !== null) act(`services/${b.dataset.rj}/reject`, { reason: r }, "رد شد"); }));
+  $$("[data-ed]").forEach((b) => (b.onclick = async () => { const p = byId.get(+b.dataset.ed); const v = await svcEditDialog(p, d); if (v && Object.keys(v).length) act(`services/${p.id}/edit`, v, "✅ ذخیره شد"); }));
+  $$("[data-hd]").forEach((b) => (b.onclick = async () => { if (await aDialog({ title: "پنهان شود؟", text: "از فهرست عمومی برداشته می‌شود.", okText: "پنهان", danger: true })) act(`services/${b.dataset.hd}/edit`, { status: "hidden" }, "پنهان شد"); }));
+  $$("[data-sh]").forEach((b) => (b.onclick = () => act(`services/${b.dataset.sh}/edit`, { status: byId.get(+b.dataset.sh).owner_tg_id ? "approved" : "unclaimed" }, "نمایش داده شد")));
+  $$("[data-cl]").forEach((b) => (b.onclick = async () => { const v = await aDialog({ title: "اتصال به مالک", text: "شناسهٔ تلگرام مالک (باید یک بار ربات را استارت کرده باشد):", input: { type: "number", placeholder: "مثلاً 123456789" }, okText: "اتصال" }); if (v) act(`services/${b.dataset.cl}/claim`, { owner_tg_id: +v }, "✅ وصل شد"); }));
+  $$("[data-ca]").forEach((b) => (b.onclick = async () => { if (await aDialog({ title: "تأیید مالکیت؟", text: "این کاربر صاحب این صفحه می‌شود.", okText: "تأیید" })) act(`claims/${b.dataset.ca}/approve`, {}, "✅ تأیید شد"); }));
+  $$("[data-cr]").forEach((b) => (b.onclick = () => act(`claims/${b.dataset.cr}/reject`, {}, "رد شد")));
+}
+
 // ---------------------------------------------------------------- router
 function go(h) { if (location.hash === h) route(); else location.hash = h; }
 async function route() {
@@ -1843,6 +2058,8 @@ async function route() {
   if (p[0] !== "admin") clearInterval(ADM.timer);
   try {
     if (p[0] === "admin") return await viewAdmin(p.slice(1));
+    if (p[0] === "kharid") return await viewKharid(p[1]);
+    if (p[0] === "khadamat") return await viewKhadamat(p[1] && p[1] !== "all" ? p[1] : "", p[2] || "");
     if (p[0] === "ad") return await viewAd(+p[1]);
     if (p[0] === "results") return await viewResults();
     if (p[0] === "s") return await viewResults(p[1]);
@@ -1900,7 +2117,7 @@ if (tg) tg.BackButton.onClick(() => {
     else if (/^md_/.test(sp)) { const [, b, m] = sp.split("_"); location.hash = `#/model/${b}/${m}`; }
     else if (/^m_/.test(sp)) { const [, b, m, y, pl] = sp.split("_"); location.hash = `#/market/${b}/${m}/${y}/${pl || "national"}`; }
     else if (/^budget_b\d$/.test(sp)) location.hash = "#/budget/" + sp.slice(7);
-    else if (["erfan", "tools", "prices", "valuate", "loan", "deals", "today", "ask", "guide", "cost", "cities", "report", "brands", "safety", "videos", "budget"].includes(sp)) location.hash = "#/" + sp;
+    else if (["erfan", "tools", "prices", "valuate", "loan", "deals", "today", "ask", "guide", "cost", "cities", "report", "brands", "safety", "videos", "budget", "kharid", "khadamat"].includes(sp)) location.hash = "#/" + sp;
   }
   route();
 })();
