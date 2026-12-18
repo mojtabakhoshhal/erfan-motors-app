@@ -2,5 +2,13 @@
   "gsc_meta": "CXzAbGMjA1zjtvQbsYAYIm0sWZ4yRdsthVGEXfQuorw",
   "gsc_html_file": "",
   "gsc_html_content": "",
-  "_help": "Google Search Console: either paste the meta tag 'content' value into gsc_meta, or put the HTML file name (e.g. google1234abcd.html) into gsc_html_file and its one-line content into gsc_html_content. The daily build adds it to every page / the site root."
+  "_help": "Google Search Console: either paste the meta tag 'content' value into gsc_meta, or put the HTML file name (e.g. google1234abcd.html) into gsc_html_file and its one-line content into gsc_html_content. The daily build adds it to every page / the site root.",
+  "local_pages": [
+    {
+      "city": "rasht",
+      "brand": "saipa",
+      "model": "pride"
+    }
+  ],
+  "_help_local": "local_pages: hand-picked «قیمت <model> در <city>» pages (local/<brand>-<model>-<city>.html), built only with ≥5 active listings in that city."
 }
