@@ -2035,8 +2035,8 @@ function aErr(e) {
   if (e.status === 403) return "دسترسی ندارید.";
   return A_ERR[e.data && e.data.error] || A_ERR[e.message] || "خطا در ارتباط با سرور؛ دوباره امتحان کنید.";
 }
-const faDate = (iso) => { try { return iso ? new Date(iso).toLocaleDateString("fa-IR", { year: "numeric", month: "short", day: "numeric" }) : "—"; } catch (e) { return "—"; } };
-const faDT = (iso) => { try { return iso ? new Date(iso).toLocaleString("fa-IR", { month: "short", day: "numeric", hour: "2-digit", minute: "2-digit" }) : "—"; } catch (e) { return "—"; } };
+const faDate = (iso) => { try { return iso ? new Date(iso).toLocaleDateString("fa-IR", { year: "numeric", month: "short", day: "numeric", timeZone: "Asia/Tehran" }) : "—"; } catch (e) { return "—"; } };
+const faDT = (iso) => { try { return iso ? new Date(iso).toLocaleString("fa-IR", { month: "short", day: "numeric", hour: "2-digit", minute: "2-digit", timeZone: "Asia/Tehran" }) : "—"; } catch (e) { return "—"; } };
 const isOnline = (iso) => iso && Date.now() - Date.parse(iso) < 5 * 60000;
 const seen = (iso) => isOnline(iso) ? `<span class="tg on">● آنلاین در ربات</span>` : `<span class="tg">آخرین فعالیت ${esc(ago(iso) || "—")}</span>`;
 const PAY_FA = { pro: "اشتراک", featured: "آگهی ویژه", listing: "ثبت آگهی", report: "گزارش قیمت", bump: "نردبان", verify: "نشان تأیید", lead: "لید خریدار", bundle: "بستهٔ ویژه" };
@@ -2141,13 +2141,26 @@ function userRow(u) {
     <div class="av">${initial(u)}${isOnline(u.last_active_at) ? "<i></i>" : ""}</div>
     <div class="m"><div class="n">${uname(u)}${u.is_admin ? ` <span class="tg pro">مدیر</span>` : ""}</div>
       <div class="d">${u.username ? `<span class="ltr">@${esc(u.username)}</span> · ` : ""}<span class="ltr">${esc(String(u.tg_id))}</span> · عضویت ${faDate(u.created_at)}</div>
-      <div class="tags">${seen(u.last_active_at)}${planTag(u.plan, u.until)}${u.referrals ? `<span class="tg">دعوت ${fa(u.referrals)}${u.referrals_q ? " (" + fa(u.referrals_q) + " موفق)" : ""}</span>` : ""}${u.banned ? `<span class="tg bad">مسدود</span>` : ""}${u.blocked ? `<span class="tg bad">ربات را بسته</span>` : ""}</div>
+      <div class="d">آخرین فعالیت ${faDT(u.last_active_at)}${u.source ? ` · ورودی: <b>${esc(u.source)}</b>` : ""}</div>
+      <div class="tags">${seen(u.last_active_at)}${u.plan_status ? `<span class="tg ${u.plan_status.code === "free" || u.plan_status.code === "free_after_trial" ? "" : "pro"}">${esc(u.plan_status.label)}</span>` : planTag(u.plan, u.until)}${u.actions_7d != null ? `<span class="tg">${fa(u.actions_7d)} کار در ۷ روز</span>` : ""}${u.paid_stars || u.paid_toman ? `<span class="tg on">پرداخت ${paidTxt(u.paid_stars, u.paid_toman)}</span>` : ""}${u.referrals ? `<span class="tg">دعوت ${fa(u.referrals)}${u.referrals_q ? " (" + fa(u.referrals_q) + " موفق)" : ""}</span>` : ""}${u.banned ? `<span class="tg bad">مسدود</span>` : ""}${u.blocked ? `<span class="tg bad">ربات را بسته</span>` : ""}</div>
     </div></a>`;
+}
+const paidTxt = (st, tm) => [st ? fa(st) + " ⭐" : "", tm ? num(tm) + " تومان" : ""].filter(Boolean).join(" + ") || "۰";
+function usersSumHtml(m) {
+  if (!m) return "";
+  const col = (t, b) => `<div class="box" style="margin:0"><div class="sec" style="margin-top:0">${t}</div>
+    <div class="kv"><span>کاربر جدید</span><b>${fa(b.new_users)}</b></div>
+    ${b.by_source.map((x) => `<div class="kv" style="font-size:12.5px"><span>· ${esc(x.label)}</span><b>${fa(x.n)}</b></div>`).join("")}
+    <div class="kv"><span>کاربر فعال</span><b>${fa(b.active)}</b></div>
+    <div class="kv"><span>پرداخت‌کننده</span><b>${fa(b.payers)}</b></div>
+    <div class="kv"><span>درآمد</span><b>${paidTxt(b.stars, b.toman)}</b></div></div>`;
+  return `<div class="kgrid" id="aSum">${col("امروز", m.today)}${col("۷ روز اخیر", m.week)}</div>`;
 }
 async function admUsers(append = false) {
   const S = ADM.users;
   if (!append) S.offset = 0;
-  const r = await aapi(`users?q=${encodeURIComponent(S.q)}&f=${S.f}&offset=${S.offset}&limit=30`);
+  const [r, sum] = await Promise.all([aapi(`users?q=${encodeURIComponent(S.q)}&f=${S.f}&offset=${S.offset}&limit=30`), append || S.q ? Promise.resolve(null) : aapi("users_summary").catch(() => null)]);
+  if (sum) S.sum = sum;
   S.items = append ? S.items.concat(r.items) : r.items; S.total = r.total;
   if (append && $("#aList")) {
     $("#aList").insertAdjacentHTML("beforeend", r.items.map(userRow).join(""));
@@ -2156,6 +2169,7 @@ async function admUsers(append = false) {
   }
   admShell("users", `
     <div class="top"><h2>${ic("layers")} کاربران <span class="muted" style="font-size:13px">${num(S.total)} نفر</span></h2></div>
+    ${usersSumHtml(S.sum)}
     <div class="search2">${ic("search", "s")}<input id="aQ" type="search" placeholder="آیدی عددی، ‎@username، نام یا شماره" value="${esc(S.q)}" autocomplete="off"></div>
     <div class="fchips">${FILTERS.map(([k, t]) => `<span class="chip ${S.f === k ? "on" : ""}" data-f="${k}">${t}</span>`).join("")}</div>
     <div class="note">«آنلاین» یعنی فعالیت در ربات یا مینی‌اپ در ۵ دقیقهٔ اخیر. تلگرام وضعیت آنلاین واقعی کاربران را به ربات‌ها نمی‌دهد.</div>
@@ -2188,7 +2202,9 @@ async function admUser(id) {
       <div class="kv"><span>آخرین فعالیت</span><b>${faDT(u.last_active_at)}</b></div>
       ${u.phone ? `<div class="kv"><span>شماره (خود کاربر فرستاده)</span><b class="ltr">${esc(u.phone)}</b></div>` : ""}
       <div class="kv"><span>سقف هشدار</span><b>${fa(u.max_searches)}</b></div>
-      <div class="kv"><span>ورودی از</span><b class="ltr">${esc(u.ref || "—")}</b></div>
+      <div class="kv"><span>ورودی از</span>${d.source && d.source.inviter_id ? `<a href="#/admin/user/${d.source.inviter_id}">${esc(d.source.label)}</a>` : `<b>${esc(d.source ? d.source.label : u.ref || "مستقیم")}</b>`}</div>
+      ${d.plan_status ? `<div class="kv"><span>وضعیت پلن</span><b>${esc(d.plan_status.label)}</b></div>` : ""}
+      ${d.totals ? `<div class="kv"><span>جمع پرداخت</span><b>${paidTxt(d.totals.stars, d.totals.toman)}</b></div><div class="kv"><span>کارها در ۷ روز</span><b>${fa(d.totals.actions_7d)}</b></div>` : ""}
       ${d.invited_by ? `<div class="kv"><span>دعوت‌شده توسط</span><a href="#/admin/user/${d.invited_by.tg_id}">${uname(d.invited_by)}</a></div>` : ""}
       ${d.activity ? `<div class="kv"><span>جستجو · قیمت‌گیری · هشدار</span><b>${fa(d.activity.searches)} · ${fa(d.activity.valuations)} · ${fa(d.activity.alerts)}</b></div>` : ""}
       <div class="kv"><span>نشان‌شده‌ها</span><b>${fa(d.favorites)}</b></div>
@@ -2201,6 +2217,7 @@ async function admUser(id) {
       ${act("پیام مستقیم", "msg", "soft2", "msg")}
       ${act("باز کردن چت", "chat", "soft2", "ext")}
     </div>
+    ${d.timeline ? sec("فعالیت‌های اخیر", d.timeline.length, list(d.timeline, (t) => `<div class="hl"><span>${esc(t.icon || "")} ${esc(t.text)}</span><span class="tg">${faDT(t.at)}</span></div>`)) : ""}
     ${sec("اشتراک", null, s ? `<div class="kv"><span>${esc(PLAN_FA[s.plan] || s.plan)}</span><b>${s.active ? "فعال تا " + faDT(s.until) : "منقضی " + faDT(s.until)}</b></div>` + d.plan_history.map((h) => `<div class="kv"><span>${h.action === "plan_grant" ? "اعطا توسط مدیر" : "لغو توسط مدیر"}${h.payload && h.payload.days ? " · " + fa(h.payload.days) + " روز " + esc(PLAN_FA[h.payload.plan] || "") : ""}</span><b>${faDT(h.at)}</b></div>`).join("") : `<p class="muted" style="margin:0">بدون اشتراک (رایگان)</p>`)}
     ${sec("پرداخت‌ها (ستاره)", d.payments.length, list(d.payments, (p) => `<div class="hl"><i class="st ${p.status === "paid" ? "ok" : p.status === "refunded" ? "warn" : ""}"></i><span>${payLine(p)}</span>${p.refundable ? `<button class="btn danger sm" data-refund="${p.id}" data-stars="${p.stars}">بازپرداخت</button>` : `<span class="tg">${p.status === "refunded" ? "بازپرداخت‌شده" : p.status === "paid" ? "پرداخت‌شده" : "ناتمام"}</span>`}</div>`))}
     ${sec("آگهی‌های ثبت‌شده", d.listings.length, list(d.listings, (l) => `<div class="hl"><i class="st ${l.status === "approved" ? "ok" : l.status === "pending" ? "warn" : ""}"></i><span>${esc(l.title || "—")}</span>${l.ad_id ? `<a href="#/ad/${l.ad_id}">#${fa(l.ad_id)}</a>` : `<span class="tg">${esc(l.status)}</span>`}</div>`))}
