@@ -604,6 +604,15 @@ table.cmp td.best{color:var(--green)}
 .trial .medal{width:54px;height:54px;border-radius:17px;display:grid;place-items:center;background:var(--goldg);color:var(--on-gold);margin:2px auto 6px}
 .bar .shs{flex:none;white-space:nowrap}
 .jcta.sell .ic{background:linear-gradient(135deg,#0b6e57,#065f46);color:#fff}
+/* ---------- monev2 (marker: monev2-ui) — شکارچی hook card with real examples, lead rows, admin requests tab */
+.hunt{margin-top:12px;border-radius:var(--r);padding:13px 14px;background:var(--cardg);border:1px solid var(--line);box-shadow:var(--sh1)}
+.hunt h3{margin:0 0 6px;font-size:15px;display:flex;gap:8px;align-items:center}
+.hunt .ex{font-size:13px;line-height:1.7;padding:6px 9px;border-radius:11px;background:rgba(226,192,124,.08);margin-top:5px;display:block;color:var(--tx)}
+.hunt .ex b{color:var(--ok,#1f9d55);white-space:nowrap}
+.hunt .note{font-size:12px;color:var(--hint);margin-top:7px}
+.hunt .pr{font-size:13px;margin-top:6px}
+.hunt .actions{margin-top:9px;display:flex;gap:8px;flex-wrap:wrap}
+.adm .req .kv{font-size:13px}
 </style>
 </head>
 <body>
@@ -632,6 +641,7 @@ table.cmp td.best{color:var(--green)}
   <a href="#/admin/users" data-t="users"><span class="pi" data-ic="layers"></span>کاربران</a>
   <a href="#/admin/subs" data-t="subs"><span class="pi" data-ic="star"></span>اشتراک‌ها</a>
   <a href="#/admin/support" data-t="support"><span class="pi" data-ic="msg"></span>پشتیبانی</a>
+  <a href="#/admin/requests" data-t="requests"><span class="pi" data-ic="msg"></span>درخواست‌ها</a>
   <a href="#/admin/services" data-t="services"><span class="pi" data-ic="check"></span>خدمات</a>
   <a href="#/admin/settings" data-t="settings"><span class="pi" data-ic="cog"></span>تنظیمات</a>
 </nav>
@@ -701,18 +711,39 @@ let G10 = null;
 async function g10State(force) { if (G10 && !force) return G10; try { G10 = await api("g10/state"); } catch (e) { G10 = null; } return G10; }
 const sellLink = () => (G10 && G10.sell_link) || `https://t.me/${(typeof META !== "undefined" && META && META.bot) || "Erfanmotorsbot"}?start=forosh`;
 function freshPill(a) { const f = a && a.freshness; return f === "new" || f === "fresh" ? '<span class="pill fresh">تازه</span>' : f === "stale" ? '<span class="pill stale">قدیمی</span>' : ""; }
-/** Free alert limit (409): offer the one-time PRO trial when the server says it is available, otherwise the old toast. */
+/** Free alert limit (409): offer the one-time شکارچی trial when the server says it is available, otherwise the old toast. */
 function alertLimit(e, fallback) {
   if (e && e.status === 409 && e.data && e.data.trial_available && e.data.trial_link) { trialSheet(e.data); return; }
   toast(e && e.status === 409 ? (fallback || `حداکثر ${fa((e.data && e.data.max) || 0)} هشدار؛ یکی را حذف کنید`) : errText(e));
 }
-function trialSheet(d) {
+// ---- monev2: «🎯 شکارچی» — same hook as the bot: promise, 1–2 REAL current deals from the server, price, trial
+let M2 = null;
+async function m2State(force) { if (M2 && !force) return M2; try { M2 = await api("m2"); } catch (e) { M2 = null; } return M2; }
+function hunterHtml(m, o = {}) {
+  const h = m.hunter;
+  const ex = (h.examples || []).slice(0, 2).map((e) => `<a class="ex" href="#/ad/${e.id}">• ${esc(e.title)}${e.km != null ? ` · ${e.km ? fa(Math.round(e.km / 1000)) + " هزار کیلومتر" : "صفر"}` : ""} · ${priceShort(e.price)} — <b>${fa(e.pct)}٪ زیر بازار</b></a>`).join("")
+    || `<div class="ex">این هفته هنوز فرصت تمیزِ ≥${fa(h.min_pct)}٪ زیر بازار ثبت نشده؛ اولین مورد، اول برای اعضا می‌رود.</div>`;
+  const delay = h.delay_min > 0 ? (h.delay_min % 60 === 0 ? `${fa(h.delay_min / 60)} ساعت` : `${fa(h.delay_min)} دقیقه`) : "";
+  const toman = h.toman_month >= 1e6 ? `${fa(Math.round(h.toman_month / 1e5) / 10)} میلیون تومان` : `${fa(Math.round(h.toman_month / 1000))} هزار تومان`;
+  return `<h3>${ic("zap", "s")} ${o.head || "شکارچی: ماشین سالم زیر قیمت بازار، قبل از همه"}</h3>${ex}
+    <div class="note">${esc(h.filter_note)}؛ همان لحظه برای تو${delay ? `، کانال عمومی ${delay} بعد` : ""}.</div>
+    ${h.active ? `<div class="pr">✅ شکارچی شما فعال است${h.until ? " تا " + esc(String(h.until).slice(0, 10)) : ""}</div>` : `<div class="pr">💳 ${fa(h.stars_month)} ⭐ در ماه (حدود ${toman})${h.trial_days ? ` · ${fa(h.trial_days)} روز رایگان، بدون تمدید خودکار` : ""}</div>`}`;
+}
+async function loadHunter() {
+  const m = await m2State();
+  const el = $("#hunt");
+  if (!el || !m || !m.monetization) return;
+  const h = m.hunter;
+  el.className = "hunt";
+  el.innerHTML = hunterHtml(m) + `<div class="actions">${h.active ? `<button class="btn sm ghost" data-tglink="${esc(m.links.hunter)}">${ic("cog", "s")} تنظیم مدل‌ها</button>` : h.trial_available ? `<button class="btn sm grad" data-tglink="${esc(m.links.trial)}">${ic("zap", "s")} ${fa(h.trial_days)} روز رایگان امتحان کن</button><button class="btn sm ghost" data-tglink="${esc(m.links.hunter)}">جزئیات</button>` : `<button class="btn sm grad" data-tglink="${esc(m.links.hunter)}">🎯 فعال‌سازی شکارچی</button>`}</div>`;
+}
+async function trialSheet(d) {
   const days = (G10 && G10.trial_days) || d.trial_days || 3;
   mainButton(null); secondaryButton(null);
+  const m = await m2State();
   $("#sheetIn").innerHTML = `<div class="grab"></div><div class="trial">
-    <div class="medal">${ic("star")}</div>
-    <h3 style="text-align:center">${fa(days)} روز PRO رایگان امتحان کن</h3>
-    <p class="lead" style="text-align:center">سقف هشدارهای رایگان شما پر شده${d.max ? ` (${fa(d.max)} هشدار)` : ""}. با دورهٔ آزمایشی PRO هشدارهای بیشتری بسازید و آگهی تازه را زودتر ببینید.</p>
+    <p class="lead" style="text-align:center;margin-top:0">سقف هشدارهای رایگان شما پر شده${d.max ? ` (${fa(d.max)} هشدار)` : ""}.</p>
+    ${m && m.hunter ? `<div class="hunt" style="text-align:right">${hunterHtml(m)}</div>` : `<h3 style="text-align:center">${fa(days)} روز شکارچی رایگان امتحان کن</h3>`}
     <div class="actions"><button class="btn grad" id="trGo">${ic("zap", "s")} شروع ${fa(days)} روز رایگان</button><button class="btn ghost" id="trNo">بعداً</button></div>
     <div class="fine">بدون پرداخت · خودکار تمدید نمی‌شود · شروع در ربات تلگرام</div></div>`;
   $("#sheet").dataset.kind = "trial"; $("#sheet").classList.add("open"); H.tap();
@@ -948,6 +979,9 @@ async function viewHome() {
       <div class="stats"><div class="st"><b id="hsAds">…</b><span>آگهی فعال</span></div><div class="st"><b id="hsNew">…</b><span>تازه امروز</span></div><div class="st"><b id="hsSrc">…</b><span>منبع</span></div></div></div>
     <form class="ask" id="askf"><span class="av">${ic("msg")}</span><input id="askq" enterkeyhint="send" placeholder="بهم بگو چی می‌خوای… مثلاً «خانوادگی اتومات حدود ۳ میلیارد»" aria-label="دستیار"><button class="go" type="submit">${ic("sparkles", "s")}پیدا کن</button></form>
     <a class="jcta sell" href="#forosh" data-tglink="sell"><span class="ic">${ic("tag")}</span><div class="m"><b>💰 ماشینتو بفروش</b><span>قیمت پیشنهادی فروش + ثبت رایگان آگهی</span></div>${ic("chev", "s")}</a>
+    <div id="hunt"></div>
+    <a class="jcta" href="#quicksell" data-tglink="https://t.me/${botName()}?start=quicksell"><span class="ic">${ic("zap")}</span><div class="m"><b>📣 فروش سریع با کارشناس ما</b><span>قیمت‌گذاری، انتشار و پیگیری؛ هزینه فقط بعد از توافق</span></div>${ic("chev", "s")}</a>
+    <a class="jcta" href="#buyreq" data-tglink="https://t.me/${botName()}?start=buyreq"><span class="ic">${ic("search")}</span><div class="m"><b>🛒 درخواست خرید</b><span>بگو چی می‌خوای؛ آگهی‌های تازهٔ مطابق برات میاد</span></div>${ic("chev", "s")}</a>
     <a class="jcta" href="#/kharid"><span class="ic">${ic("car")}</span><div class="m"><b>خرید ماشین قدم‌به‌قدم</b><span>از بودجه تا انتقال سند، با قیمت واقعی بازار</span></div>${ic("chev", "s")}</a>
     <div class="tiles">
       <a class="tile" href="#/valuate"><span class="ic c1">${ic("tag")}</span>ارزش ماشینم</a>
@@ -971,6 +1005,7 @@ async function viewHome() {
     <h2>${ic("sparkles", "s")} تازه‌ترین آگهی‌ها <a href="#/results">همه ${ic("chev", "s")}</a></h2><div class="grid" id="fresh">${skeleton(6)}</div>`;
   $("#askf").onsubmit = (ev) => { ev.preventDefault(); const q = $("#askq").value.trim(); if (q) go("#/ask/" + encodeURIComponent(q)); };
   loadHome3();
+  if (INIT) loadHunter();
   if ($("#recent")) $("#recent").onclick = (e) => { const c = e.target.closest("[data-r]"); if (!c) return; F = { q: RECENT[+c.dataset.r] }; $("#q").value = F.q; saveFilters(); renderChips(); go("#/results"); };
   if (META && META.rates && (META.rates.aed || META.rates.usd)) {
     const old = META.rates.updated_at && Date.now() - Date.parse(META.rates.updated_at) > 86400000;
@@ -1059,19 +1094,19 @@ function myTgId() { return tg && tg.initDataUnsafe && tg.initDataUnsafe.user ? t
 function shareInvite(kind) {
   const id = myTgId();
   const link = `https://t.me/${botName()}?start=${id ? "inv_r" + id : "src_app_share"}`;
-  const text = kind === "val" ? "قیمت واقعی ماشینت رو از روی صدها آگهی ببین (رایگان) 👇" : "دنبال ماشینی یا می‌خوای بفروشی؟ همهٔ آگهی‌های خودرو گیلان یک‌جا + قیمت روز بازار 👇 (با این لینک ۳ روز حرفه‌ای هدیه داری)";
+  const text = kind === "val" ? "قیمت واقعی ماشینت رو از روی صدها آگهی ببین (رایگان) 👇" : "دنبال ماشینی یا می‌خوای بفروشی؟ همهٔ آگهی‌های خودرو گیلان یک‌جا + قیمت روز بازار 👇 (با این لینک ۳ روز شکارچی هدیه داری)";
   try { tg.openTelegramLink(`https://t.me/share/url?url=${encodeURIComponent(link)}&text=${encodeURIComponent(text)}`); }
   catch (e) { navigator.clipboard && navigator.clipboard.writeText(link); toast("لینک کپی شد"); }
 }
 const SAFETY = ["پیش از دیدن خودرو و مدارک، هیچ بیعانه یا «هزینهٔ رزرو» واریز نکنید.", "فقط حضوری و در مکان عمومی یا مرکز کارشناسی معامله کنید.", "استعلام خلافی، توقیف و اصالت سند را از سامانه‌های رسمی بگیرید.", "قیمت خیلی پایین‌تر از بازار + عجله = نشانهٔ کلاه‌برداری.", "کد تأیید پیامکی یا رمز کارت را به هیچ‌کس ندهید.", "قولنامه را با کد ملی طرفین و شرط فسخ بنویسید؛ پرداخت مرحله‌ای."];
 const BANDS = [["b1", "زیر ۵۰۰ میلیون", null, 5e8], ["b2", "۵۰۰ م تا ۱ میلیارد", 5e8, 1e9], ["b3", "۱ تا ۲ میلیارد", 1e9, 2e9], ["b4", "۲ تا ۴ میلیارد", 2e9, 4e9], ["b5", "۴ تا ۸ میلیارد", 4e9, 8e9], ["b6", "بالای ۸ میلیارد", 8e9, null]];
-const REF_TIERS = [[3, "۳۰ روز اشتراک حرفه‌ای"], [5, "۱ آگهی ویژهٔ ۷ روزه (۱۵۰ ⭐)"], [10, "۹۰ روز حرفه‌ای + نشان «عضو بنیان‌گذار»"]];
+const REF_TIERS = [[3, "۳۰ روز شکارچی"], [5, "۱ آگهی ویژهٔ ۷ روزه"], [10, "۹۰ روز شکارچی + نشان «عضو بنیان‌گذار»"]];
 function viewInvite() {
   setTab("tools"); showBack(true); mainButton(null); secondaryButton(null);
   view.innerHTML = `<div class="hero" style="padding:16px"><h1>${ic("heart", "l")} دعوت دوستان</h1><p>هر دو طرف هدیه می‌گیرند</p></div>
     <div class="box">
-      <div class="kv" style="justify-content:flex-start;gap:8px">${ic("check", "s")}<span>دوست شما: ۳ روز اشتراک حرفه‌ای رایگان، همان اول کار</span></div>
-      <div class="kv" style="justify-content:flex-start;gap:8px">${ic("check", "s")}<span>شما: هر دعوت موفق = ۱ گزارش کامل قیمت رایگان (۵۰ ⭐)</span></div>
+      <div class="kv" style="justify-content:flex-start;gap:8px">${ic("check", "s")}<span>دوست شما: ۳ روز شکارچی رایگان، همان اول کار</span></div>
+      <div class="kv" style="justify-content:flex-start;gap:8px">${ic("check", "s")}<span>شما: هر دعوت موفق = ۱ گزارش کامل قیمت رایگان</span></div>
     </div>
     <h2>${ic("layers", "s")} پله‌های جایزه</h2>
     <div class="box">${REF_TIERS.map(([n, t]) => `<div class="kv"><span><b>${n.toLocaleString("fa-IR")} دعوت</b></span><span>${esc(t)}</span></div>`).join("")}
@@ -1217,13 +1252,16 @@ function viewTools() {
       ${t("#/budget", "c2", "wallet", "خرید با بودجه", "بهترین آگهی‌های هر بازهٔ قیمت نسبت به بازار")}
       ${t("#/videos", "c8", "image", "آگهی‌های ویدیودار", "خودرو را قبل از بازدید در حرکت ببینید")}
       ${t("#/safety", "c6", "shield", "نکات امنیتی معامله", "بیعانه، سند، قولنامه و کلاه‌برداری‌های رایج")}
-      ${t("#/share", "c5", "share", "معرفی به دوستان", "دوستت حرفه‌ای هدیه می‌گیرد، تو گزارش رایگان و پله‌های جایزه")}
+      ${t("#/share", "c5", "share", "معرفی به دوستان", "دوستت شکارچی هدیه می‌گیرد، تو گزارش رایگان و پله‌های جایزه")}
       ${t("#/report", "c3", "image", "کارت گزارش هفتگی بازار", "تصویر آماده برای اشتراک‌گذاری")}
       ${t("#/brands", "c1", "heart", "برندهای موردعلاقه", "شخصی‌سازی «برای شما»")}
+      ${t("#/go/hunter", "c2", "zap", "🎯 شکارچی", "ماشین سالم زیر قیمت بازار، قبل از همه")}
+      ${t("#/go/quicksell", "c7", "zap", "📣 فروش سریع با کارشناس", "قیمت‌گذاری، انتشار و پیگیری؛ هزینه فقط بعد از توافق")}
+      ${t("#/go/buyreq", "c4", "search", "🛒 درخواست خرید", "بگو چی می‌خوای؛ آگهی‌های تازهٔ مطابق برات میاد")}
       ${t("#/go/offer", "c3", "wallet", "پیشنهاد خرید فوری", "ماشینت را سریع به نمایشگاه‌ها بفروش")}
       ${t("#/go/tradein", "c5", "scale", "ماشین‌حساب معاوضه", "ارزش ماشین تو + مابه‌التفاوت با ماشین موردنظر")}
       ${t("#/go/services", "c6", "check", "کارشناسی، بیمه، وام", "درخواست رایگان؛ همکار ما تماس می‌گیرد")}
-      ${t("#/invite", "c8", "heart", "دعوت دوستان = هدیه برای هر دو", "۳ دعوت = ۳۰ روز حرفه‌ای · ۵ = آگهی ویژه · ۱۰ = ۹۰ روز + نشان بنیان‌گذار")}
+      ${t("#/invite", "c8", "heart", "دعوت دوستان = هدیه برای هر دو", "۳ دعوت = ۳۰ روز شکارچی · ۵ = آگهی ویژه · ۱۰ = ۹۰ روز + نشان بنیان‌گذار")}
     </div>
     <h2>${ic("info", "s")} بیشتر</h2>
     <div style="display:grid;gap:8px">${t("#/sell", "c7", "plus", "ثبت آگهی خودروی من", "رایگان؛ پس از بررسی منتشر می‌شود")}${t("#/more", "c4", "layers", "منابع، ابزار جاسازی و تماس", "فهرست منابع، ویجت سایت، افزودن به گروه")}</div>`;
@@ -1546,8 +1584,8 @@ function viewMore() {
   api("me3").then((m) => {
     const st = { pending: "⏳ در انتظار بررسی", approved: "✅ منتشر شده", rejected: "❌ رد شده", withdrawn: "🗑 حذف شده" };
     $("#mine").innerHTML = `<b>📋 آگهی‌های من</b>${m.listings.length ? m.listings.map((l) => `<div class="kv"><span>${esc(l.title)}</span><b>${l.ad_id && l.status === "approved" ? `<a href="#/ad/${l.ad_id}">${st[l.status]}</a>` : st[l.status] || l.status}</b></div>`).join("") : `<div class="muted">هنوز آگهی ثبت نکرده‌اید.</div>`}
-      <div class="actions"><a class="btn sm" href="#/sell">${ic("plus", "s")} ثبت آگهی</a>${m.monetization ? `<button class="btn sm ghost" id="pro">💎 اشتراک حرفه‌ای</button><button class="btn sm ghost" id="shop">🛍 پلن‌ها و نردبان</button>` : ""}</div>`;
-    if ($("#pro")) $("#pro").onclick = () => openTg(`https://t.me/${botName()}?start=pro`);
+      <div class="actions"><a class="btn sm" href="#/sell">${ic("plus", "s")} ثبت آگهی</a>${m.monetization ? `<button class="btn sm ghost" id="pro">🎯 شکارچی</button><button class="btn sm ghost" id="shop">🛍 پلن‌ها و نردبان</button>` : ""}</div>`;
+    if ($("#pro")) $("#pro").onclick = () => openTg(`https://t.me/${botName()}?start=hunter`);
     if ($("#shop")) $("#shop").onclick = () => openTg(`https://t.me/${botName()}?start=shop`);
   }).catch(() => ($("#mine").style.display = "none"));
   api("sources").then((d) => { $("#srcs").innerHTML = d.items.filter((s) => s.enabled).map((s) => `${esc(s.name)} · ${fa(s.active_ads)}`).join("<br>"); }).catch(() => ($("#srcs").textContent = ""));
@@ -2003,7 +2041,7 @@ const isOnline = (iso) => iso && Date.now() - Date.parse(iso) < 5 * 60000;
 const seen = (iso) => isOnline(iso) ? `<span class="tg on">● آنلاین در ربات</span>` : `<span class="tg">آخرین فعالیت ${esc(ago(iso) || "—")}</span>`;
 const PAY_FA = { pro: "اشتراک", featured: "آگهی ویژه", listing: "ثبت آگهی", report: "گزارش قیمت", bump: "نردبان", verify: "نشان تأیید", lead: "لید خریدار", bundle: "بستهٔ ویژه" };
 const payLine = (p) => `<b>${esc(PAY_FA[p.kind] || p.kind)}${p.kind === "pro" && p.ref ? " " + esc(PLAN_FA[p.ref] || p.ref) : ""}</b> · ${fa(p.stars)} ⭐ <small class="muted">· ${faDT(p.created_at)}</small>`;
-const PLAN_FA = { pro: "حرفه‌ای", dealer: "نمایشگاه‌دار", free: "رایگان", api_basic: "API پایه", api_pro: "API حرفه‌ای" };
+const PLAN_FA = { pro: "شکارچی", dealer: "نمایشگاه‌دار", free: "رایگان", api_basic: "API پایه", api_pro: "API حرفه‌ای" };
 const planTag = (plan, until) => plan ? `<span class="tg ${plan === "dealer" ? "dealer" : "pro"}">${esc(PLAN_FA[plan] || plan)}${until ? " تا " + faDate(until) : ""}</span>` : `<span class="tg">رایگان</span>`;
 const uname = (u) => esc(u.first_name || (u.username ? "@" + u.username : "کاربر " + fa(u.tg_id)));
 const initial = (u) => esc(((u.first_name || u.username || "?").trim()[0] || "?").toUpperCase());
@@ -2051,6 +2089,7 @@ async function viewAdmin(p) {
     if (tab === "support") return await admSupport();
     if (tab === "settings") return await admSettings();
     if (tab === "services") return await admServices();
+    if (tab === "requests") return await admRequests();
     return await admDash();
   } catch (e) { admDenied(e); }
 }
@@ -2096,7 +2135,7 @@ async function admDash() {
   ADM.timer = setInterval(() => { if (location.hash.replace(/\/$/, "") === "#/admin" && !document.hidden) admDash().catch(() => {}); }, 60000);
 }
 
-const FILTERS = [["", "همه"], ["online", "آنلاین الان"], ["pro", "حرفه‌ای"], ["dealer", "نمایشگاه‌دار"], ["new", "جدید (۷ روز)"], ["banned", "مسدود"], ["blocked", "ربات را بسته"]];
+const FILTERS = [["", "همه"], ["online", "آنلاین الان"], ["pro", "شکارچی"], ["dealer", "نمایشگاه‌دار"], ["new", "جدید (۷ روز)"], ["banned", "مسدود"], ["blocked", "ربات را بسته"]];
 function userRow(u) {
   return `<a class="urow" href="#/admin/user/${u.tg_id}">
     <div class="av">${initial(u)}${isOnline(u.last_active_at) ? "<i></i>" : ""}</div>
@@ -2155,7 +2194,7 @@ async function admUser(id) {
       <div class="kv"><span>نشان‌شده‌ها</span><b>${fa(d.favorites)}</b></div>
     </div>
     <div class="acts">
-      ${act("اعطا/تمدید حرفه‌ای", "pro", "teal", "star")}
+      ${act("اعطا/تمدید شکارچی", "pro", "teal", "star")}
       ${act("اعطا/تمدید نمایشگاه‌دار", "dealer", "teal", "car")}
       ${s && s.active ? act("لغو اشتراک", "revoke", "danger", "x") : ""}
       ${act(u.banned ? "رفع مسدودی" : "مسدود کردن", u.banned ? "unban" : "ban", u.banned ? "soft2" : "danger", "shield")}
@@ -2178,11 +2217,11 @@ async function admUser(id) {
     H.tap();
     const a = b.dataset.a, who = uname(u);
     if (a === "pro" || a === "dealer") {
-      const days = await aDialog({ title: `${a === "pro" ? "اشتراک حرفه‌ای" : "پلن نمایشگاه‌دار"} برای ${who}`, text: s && s.active && s.plan === a ? `اشتراک فعلی تا ${faDT(s.until)} است؛ روزها به آن اضافه می‌شود.` : "از همین الان شروع می‌شود. چند روز؟", input: { type: "number", placeholder: "تعداد روز (۱ تا ۳۶۵۰)", value: "30" }, choices: ["7", "30", "90", "365"], okText: "ادامه" });
+      const days = await aDialog({ title: `${a === "pro" ? "اشتراک شکارچی" : "پلن نمایشگاه‌دار"} برای ${who}`, text: s && s.active && s.plan === a ? `اشتراک فعلی تا ${faDT(s.until)} است؛ روزها به آن اضافه می‌شود.` : "از همین الان شروع می‌شود. چند روز؟", input: { type: "number", placeholder: "تعداد روز (۱ تا ۳۶۵۰)", value: "30" }, choices: ["7", "30", "90", "365"], okText: "ادامه" });
       if (days == null) return;
       const n = Number(days);
       if (!Number.isInteger(n) || n < 1 || n > 3650) return toast(A_ERR.bad_days);
-      if (!(await aDialog({ title: "تأیید نهایی", text: `${fa(n)} روز ${a === "pro" ? "حرفه‌ای" : "نمایشگاه‌دار"} به ${who} داده شود؟ (رایگان، بدون پرداخت)`, okText: "بله، اعطا شود" }))) return;
+      if (!(await aDialog({ title: "تأیید نهایی", text: `${fa(n)} روز ${a === "pro" ? "شکارچی" : "نمایشگاه‌دار"} به ${who} داده شود؟ (رایگان، بدون پرداخت)`, okText: "بله، اعطا شود" }))) return;
       return run(`users/${id}/plan`, { plan: a, days: n }, "✅ اشتراک اعطا شد");
     }
     if (a === "revoke") {
@@ -2226,6 +2265,34 @@ async function admSubs() {
     <p class="muted" style="font-size:12px;margin:6px 4px">بازپرداخت فقط از صفحهٔ هر کاربر و با دو مرحله تأیید انجام می‌شود.</p>`);
 }
 
+// ---- monev2: فروش سریع / درخواست خرید leads + card-to-card receipts (#/admin/requests)
+async function admRequests() {
+  const d = await aapi("requests");
+  const QS = { new: "🆕 جدید", contacted: "📞 تماس گرفته شد", done: "✅ انجام شد", closed: "بسته" };
+  const BR = { open: "🟢 فعال", closed: "بسته", cancelled: "لغو کاربر" };
+  const MP = { pending: "⏳ در انتظار", approved: "✅ تأیید", rejected: "❌ رد" };
+  const who = (x) => `<a href="#/admin/user/${x.tg_id}">${fa(x.tg_id)}</a>`;
+  const sel = (table, x, map) => `<select data-table="${table}" data-id="${x.id}">${Object.entries(map).map(([k, v]) => `<option value="${k}" ${x.status === k ? "selected" : ""}>${v}</option>`).join("")}</select>`;
+  admShell("requests", `
+    <div class="top"><h2>${ic("msg")} درخواست‌ها</h2></div>
+    <div class="note">شماره‌ها فقط با رضایت صریح کاربر ثبت شده‌اند و فقط برای همان درخواست استفاده شوند. پرداخت کارت‌به‌کارت با دکمه‌های تأیید/رد در ربات انجام می‌شود.</div>
+    <div class="sec">📣 فروش سریع <em>${fa(d.quicksell.filter((x) => x.status === "new").length)}</em></div>
+    ${d.quicksell.map((x) => `<div class="box req"><div class="kv"><b>#${fa(x.id)} ${esc(x.title || "خودرو")}${x.year ? " " + fa(x.year) : ""}</b><span>${esc(ago(x.created_at))}</span></div>
+      <div class="kv"><span>${x.km != null ? fa(Math.round(x.km / 1000)) + " هزار km · " : ""}${x.price ? priceShort(x.price) : "قیمت؟"}${x.city ? " · " + esc(x.city) : ""}</span><a class="ltr" href="tel:${esc(x.phone)}">${esc(x.phone)}</a></div>
+      <p class="muted" style="font-size:12px;margin:4px 0">${esc(x.text || "")}</p><div class="kv"><span>کاربر ${who(x)}</span>${sel("quicksell", x, QS)}</div></div>`).join("") || `<div class="box"><p class="muted" style="margin:0">درخواستی نیست.</p></div>`}
+    <div class="sec">🛒 درخواست خرید <em>${fa(d.buyreq.filter((x) => x.status === "open").length)}</em></div>
+    ${d.buyreq.map((x) => `<div class="box req"><div class="kv"><b>#${fa(x.id)} ${esc(x.label)}</b><span>${esc(ago(x.created_at))}</span></div>
+      <div class="kv"><span>${fa(x.matches)} آگهی مطابق ارسال شد · تا ${esc(String(x.expires_at).slice(0, 10))}</span><a class="ltr" href="tel:${esc(x.phone)}">${esc(x.phone)}</a></div>
+      <p class="muted" style="font-size:12px;margin:4px 0">${esc(x.text || "")}</p><div class="kv"><span>کاربر ${who(x)} · رضایت: حداکثر ۳ نمایشگاه تأییدشده</span>${sel("buyreq", x, BR)}</div></div>`).join("") || `<div class="box"><p class="muted" style="margin:0">درخواستی نیست.</p></div>`}
+    <div class="sec">💳 کارت‌به‌کارت <em>${fa(d.manual.filter((x) => x.status === "pending").length)}</em></div>
+    <div class="box">${d.manual.map((x) => `<div class="kv"><span>#${fa(x.id)} ${esc(x.kind)} · ${num(x.toman)} تومان · ${who(x)}</span><b>${MP[x.status] || esc(x.status)}</b></div>`).join("") || `<p class="muted" style="margin:0">—</p>`}</div>`);
+  $$(".adm select[data-table]").forEach((el) => {
+    el.onchange = async () => {
+      try { await aapi("requests/status", { method: "POST", body: { table: el.dataset.table, id: +el.dataset.id, status: el.value } }); H.ok(); toast("✅ ذخیره شد"); } catch (e) { H.err(); toast(aErr(e)); }
+    };
+  });
+}
+
 async function admSupport() {
   const d = await aapi("support");
   const KIND = { sos: "🆘 پشتیبانی", pay: "💳 پرداخت", text: "💬 پیام نامفهوم" };
@@ -2260,20 +2327,21 @@ async function admSupport() {
 
 async function admSettings() {
   const d = await aapi("settings");
-  const UNIT = { stars: "⭐", days: "روز", count: "عدد", percent: "٪" };
+  const UNIT = { stars: "⭐", days: "روز", count: "عدد", percent: "٪", toman: "تومان", minutes: "دقیقه", text: "متن" };
   admShell("settings", `
     <div class="top"><h2>${ic("cog")} تنظیمات قیمت و پاداش</h2></div>
-    <div class="note">همان کلیدهای دستور /setprice. فقط عدد صحیح، از ۰ تا سقف هر مورد. هر تغییر در گزارش اقدام‌های مدیر ثبت می‌شود.</div>
-    <div class="box">${d.items.map((x) => `<div class="setrow" data-k="${esc(x.k)}" data-max="${x.max}">
-      <div class="l"><b>${esc(x.fa)}</b><small class="ltr">${esc(x.k)}</small> <small>· ${UNIT[x.unit] || ""} · سقف ${num(x.max)}</small></div>
-      <input type="text" inputmode="numeric" value="${esc(fa(x.value))}" placeholder="پیش‌فرض" aria-label="${esc(x.fa)}">
+    <div class="note">همان کلیدهای دستور /setprice. عددها صحیح، از ۰ تا سقف هر مورد؛ کلید «متن» (مثل متن کارت‌به‌کارت) متن آزاد است و خالی گذاشتنش گزینه را مخفی می‌کند. هر تغییر در گزارش اقدام‌های مدیر ثبت می‌شود.</div>
+    <div class="box">${d.items.map((x) => `<div class="setrow" data-k="${esc(x.k)}" data-max="${x.max}" data-unit="${esc(x.unit)}">
+      <div class="l"><b>${esc(x.fa)}</b><small class="ltr">${esc(x.k)}</small> <small>· ${UNIT[x.unit] || ""} · ${x.unit === "text" ? "حداکثر " + num(x.max) + " نویسه" : "سقف " + num(x.max)}</small></div>
+      ${x.unit === "text" ? `<input type="text" value="${esc(x.value)}" placeholder="خالی = مخفی" aria-label="${esc(x.fa)}" maxlength="${x.max}">` : `<input type="text" inputmode="numeric" value="${esc(fa(x.value))}" placeholder="پیش‌فرض" aria-label="${esc(x.fa)}">`}
       <button class="btn teal sm" data-save>ذخیره</button></div>`).join("")}</div>`);
   $$(".setrow").forEach((r) => {
     $("[data-save]", r).onclick = async () => {
-      const v = toEn($("input", r).value).trim();
-      if (!/^\d{1,9}$/.test(v) || +v > +r.dataset.max) { H.err(); return toast(!/^\d+$/.test(v) ? A_ERR.not_a_whole_number : A_ERR.out_of_range); }
-      if (!(await aDialog({ title: "ذخیرهٔ تنظیم", text: `${esc($(".l b", r).textContent)} = ${fa(v)}`, okText: "ذخیره" }))) return;
-      try { const res = await aapi("settings", { method: "POST", body: { k: r.dataset.k, v } }); $("input", r).value = fa(res.value); H.ok(); toast("✅ ذخیره شد"); } catch (e) { H.err(); toast(aErr(e)); }
+      const isText = r.dataset.unit === "text";
+      const v = isText ? $("input", r).value.trim() : toEn($("input", r).value).trim();
+      if (isText ? v.length > +r.dataset.max : (!/^\d{1,9}$/.test(v) || +v > +r.dataset.max)) { H.err(); return toast(isText ? "متن طولانی است" : !/^\d+$/.test(v) ? A_ERR.not_a_whole_number : A_ERR.out_of_range); }
+      if (!(await aDialog({ title: "ذخیرهٔ تنظیم", text: `${esc($(".l b", r).textContent)} = ${isText ? esc(v || "(خالی)") : fa(v)}`, okText: "ذخیره" }))) return;
+      try { const res = await aapi("settings", { method: "POST", body: { k: r.dataset.k, v } }); $("input", r).value = isText ? res.value : fa(res.value); H.ok(); toast("✅ ذخیره شد"); } catch (e) { H.err(); toast(aErr(e)); }
     };
   });
 }
@@ -2385,7 +2453,7 @@ async function route() {
     if (p[0] === "share") { shareInvite("bot"); history.length > 1 ? history.back() : go("#/"); return; }
     if (p[0] === "report") return await viewReport();
     if (p[0] === "brands") return await viewBrands();
-    if (p[0] === "go" && /^(offer|tradein|services|invite|shop|trial|terms)$/.test(p[1] || "")) { openTg(`https://t.me/${botName()}?start=${p[1]}`); history.length > 1 ? history.back() : go("#/"); return; }
+    if (p[0] === "go" && /^(offer|tradein|services|invite|shop|trial|terms|hunter|quicksell|buyreq)$/.test(p[1] || "")) { openTg(`https://t.me/${botName()}?start=${p[1]}`); history.length > 1 ? history.back() : go("#/"); return; }
     if (p[0] === "sell") { openTg(`https://t.me/${botName()}?start=sell`); history.length > 1 ? history.back() : go("#/"); return; }
     return await viewHome();
   } catch (e) { view.innerHTML = emptyHtml("info", errText(e)); }
