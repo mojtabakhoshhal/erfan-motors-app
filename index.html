@@ -841,7 +841,7 @@ function activeChips() {
   if (F.fuel) add(["fuel"], (META?.fuels || []).find((x) => x.slug === F.fuel)?.fa || F.fuel);
   if (F.cities && F.cities.length) add(["cities"], F.cities.map((c) => (META?.cities || []).find((x) => x.slug === c)?.fa || (c === "gilan" ? "کل گیلان" : c)).join("، "));
   if (F.groups && F.groups.length) add(["groups"], F.groups.map((g) => (META?.groups || []).find((x) => x.slug === g)?.fa || g).join("، ").replace(/\s*\(.*\)/, ""));
-  if (F.sources && F.sources.length) add(["sources"], F.sources.map((s) => (META?.sources || []).find((x) => x.id === s)?.fa || s).join("، "));
+  if (F.sources && F.sources.length) add(["sources"], "منبع مشخص");
   if (F.exclude && F.exclude.length) add(["exclude"], "بدون: " + F.exclude.join("، "));
   if (F.erfan) add(["erfan"], "🏁 موجودی نمایشگاه");
   return out;
@@ -890,7 +890,7 @@ function cardHtml(a) {
   const drop = a.price_drop ? `<span class="pill drop">${ic("down", "s")}${fa(a.price_drop)}٪</span>` : "";
   return `<div class="card ${a.is_erfan ? "erfan" : ""}" data-id="${a.id}">
     <div class="img">${img}<div class="tl">${a.is_erfan ? '<span class="pill gold">نمایشگاه</span>' : (a.featured ? '<span class="pill feat">⭐ ویژه</span>' : "") + dealPill(a)}${drop}${a.is_erfan ? "" : freshPill(a)}</div>
-      ${a.is_erfan ? "" : `<div class="bl"><span class="pill glass">${esc(a.source_fa || "")}</span></div>`}
+      ${a.source === "user" ? `<div class="bl"><span class="pill glass">${esc(a.source_fa || "")}</span></div>` : ""}
       <button class="fav ${FAVS.has(a.id) ? "on" : ""}" data-fav="${a.id}" aria-label="علاقه‌مندی">${ic("star", "s")}</button></div>
     <div class="b"><div class="t">${esc(a.title)}</div>
       <div class="p">${a.approx ? "≈" : ""}${a.price ? priceShort(a.price) : esc(a.price_text || "توافقی")}${a.price_drop && a.price_prev ? `<small>${priceShort(a.price_prev)}</small>` : ""}</div>
@@ -944,7 +944,7 @@ async function viewHome() {
   const reduce = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
   view.innerHTML = `
     <div class="hero v3"><div class="poster" style="background-image:url(assets/hero-poster.webp)"></div>${reduce ? "" : `<video autoplay muted loop playsinline preload="metadata" poster="assets/hero-poster.webp" aria-hidden="true"><source src="assets/hero-loop.mp4" type="video/mp4"></video>`}<div class="veil"></div><h1>${hello ? `سلام ${hello} 👋` : "ماشین بعدی‌ات را پیدا کن"}</h1>
-      <p>آگهی‌های دیوار، شیپور، باما، کانال‌ها و منطقه آزاد — یک‌جا، با تحلیل قیمت</p>
+      <p>همهٔ آگهی‌های خودروی بازار و منطقه آزاد — یک‌جا، با تحلیل قیمت</p>
       <div class="stats"><div class="st"><b id="hsAds">…</b><span>آگهی فعال</span></div><div class="st"><b id="hsNew">…</b><span>تازه امروز</span></div><div class="st"><b id="hsSrc">…</b><span>منبع</span></div></div></div>
     <form class="ask" id="askf"><span class="av">${ic("msg")}</span><input id="askq" enterkeyhint="send" placeholder="بهم بگو چی می‌خوای… مثلاً «خانوادگی اتومات حدود ۳ میلیارد»" aria-label="دستیار"><button class="go" type="submit">${ic("sparkles", "s")}پیدا کن</button></form>
     <a class="jcta sell" href="#forosh" data-tglink="sell"><span class="ic">${ic("tag")}</span><div class="m"><b>💰 ماشینتو بفروش</b><span>قیمت پیشنهادی فروش + ثبت رایگان آگهی</span></div>${ic("chev", "s")}</a>
@@ -1011,7 +1011,7 @@ function renderStory() {
     <button class="close" id="svx" aria-label="بستن">${ic("x")}</button>
     <div class="ph" style="background-image:url('${esc(a.photo)}')"><div class="tap l" id="svn"></div><div class="tap r" id="svp"></div></div>
     <div class="cap"><div class="t">${esc(a.title)}</div><div class="p">${a.approx ? "≈" : ""}${a.price ? priceShort(a.price) + " تومان" : esc(a.price_text || "توافقی")} ${dealPill(a)}</div>
-      <div class="muted" style="color:#ddd">${esc([a.km != null ? kmShort(a.km) : "", a.gearbox_fa, a.city_fa, a.source_fa].filter(Boolean).join(" · "))}</div>
+      <div class="muted" style="color:#ddd">${esc([a.km != null ? kmShort(a.km) : "", a.gearbox_fa, a.city_fa].filter(Boolean).join(" · "))}</div>
       <button class="btn w grad" id="svgo" style="margin-top:10px">مشاهدهٔ آگهی ${ic("chev", "s")}</button></div>`;
   $("#svx").onclick = closeStories;
   $("#svn").onclick = () => { SV.i++; SV.i >= STORIES.length ? closeStories() : renderStory(); };
@@ -1122,7 +1122,7 @@ async function viewAd(id) {
   view.innerHTML = `
     ${photos.length ? `<div class="gal"><div class="gallery" id="gal">${photos.map((p, i) => `<img src="${esc(p)}" ${i ? 'loading="lazy"' : ""} alt="عکس ${fa(i + 1)}">`).join("")}</div>${photos.length > 1 ? `<span class="pill glass gcount" id="gc">${fa(1)}/${fa(photos.length)}</span><div class="dots" id="dots">${photos.slice(0, 10).map((_, i) => `<i class="${i ? "" : "on"}"></i>`).join("")}</div>` : ""}</div>` : ""}
     <div class="box ${photos.length ? "titlebox" : ""}">
-      <div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:4px">${a.is_erfan ? '<span class="pill gold">موجودی نمایشگاه</span>' : `<span class="pill line">${esc(a.source_fa)}</span>`}${a.price_drop ? `<span class="pill drop">${ic("down", "s")} ${fa(a.price_drop)}٪ کاهش قیمت</span>` : ""}${d.dup_count > 1 ? `<span class="pill line">${ic("layers", "s")} در ${fa(d.dup_count)} منبع</span>` : ""}${a.is_erfan ? "" : freshPill(a)}</div>
+      <div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:4px">${a.is_erfan ? '<span class="pill gold">موجودی نمایشگاه</span>' : a.source === "user" ? `<span class="pill line">${esc(a.source_fa)}</span>` : a.seller_fa ? `<span class="pill line">${esc(a.seller_fa)}</span>` : ""}${a.price_drop ? `<span class="pill drop">${ic("down", "s")} ${fa(a.price_drop)}٪ کاهش قیمت</span>` : ""}${d.dup_count > 1 ? `<span class="pill line">${ic("layers", "s")} در ${fa(d.dup_count)} منبع</span>` : ""}${a.is_erfan ? "" : freshPill(a)}</div>
       <div class="t" style="white-space:normal;font-size:18px">${esc(a.title)}</div>
       ${a.raw_title && a.raw_title !== a.title ? `<div class="muted">${esc(a.raw_title)}</div>` : ""}
       <div class="bigp">${a.approx ? "≈" : ""}${esc(a.price_text)} ${deal ? `<span class="pill ${deal.key}">${esc(deal.fa)}</span>` : badgeHtml(a)}</div>
@@ -1136,7 +1136,7 @@ async function viewAd(id) {
       <button data-fav="${a.id}" class="${d.is_fav ? "on" : ""}">${ic("star")}نشان</button>
       <button id="cmp">${ic("scale")}مقایسه</button>
       <button id="shr">${ic("share")}اشتراک</button>
-      ${a.url ? `<button id="orig">${ic("ext")}آگهی اصلی</button>` : `<button id="call">${ic("phone")}تماس</button>`}
+      ${a.url ? `<button id="orig">${ic("phone")}مشاهده و تماس</button>` : `<button id="call">${ic("phone")}تماس</button>`}
     </div>
     <div class="box specs">
       <div><span>${ic("cal", "s")}سال</span>${yearTxt}</div><div><span>${ic("road", "s")}کارکرد</span>${a.km != null ? kmShort(a.km) : "—"}</div><div><span>${ic("cog", "s")}گیربکس</span>${a.gearbox_fa || "—"}</div>
@@ -1193,7 +1193,7 @@ async function viewAd(id) {
       tg && tg.showPopup ? tg.showPopup({ title: "ثبت شد", message: msg, buttons: [{ type: "ok" }] }) : alert(msg);
     } catch (e) { H.err(); toast(errText(e)); } finally { try { tg.MainButton.hideProgress(); } catch (e) {} }
   });
-  if (a.url && !a.is_erfan) secondaryButton("🔗 آگهی اصلی", () => openLink(a.url));
+  if (a.url && !a.is_erfan) secondaryButton("📞 مشاهده و تماس", () => openLink(a.url));
 }
 
 // ---------------------------------------------------------------- tools hub
@@ -1510,7 +1510,7 @@ async function viewCompare() {
     ["سال", A.map((a) => a.year_g ? fa(a.year_g) : "—"), minIdx(A.map((a) => a.year_g ? -a.year_g : null))],
     ["کارکرد", A.map((a) => a.km != null ? kmShort(a.km) : "—"), minIdx(A.map((a) => a.km))],
     ["گیربکس", A.map((a) => a.gearbox_fa || "—"), -1], ["سوخت", A.map((a) => a.fuel_fa || "—"), -1], ["پلاک", A.map((a) => a.plate_fa || "—"), -1],
-    ["شهر", A.map((a) => a.city_fa || "—"), -1], ["منبع", A.map((a) => a.source_fa), -1], ["انتشار", A.map((a) => ago(a.posted_at || a.first_seen_at)), -1],
+    ["شهر", A.map((a) => a.city_fa || "—"), -1], ["فروشنده", A.map((a) => a.seller_fa || "—"), -1], ["انتشار", A.map((a) => ago(a.posted_at || a.first_seen_at)), -1],
   ];
   box.innerHTML = `<table class="cmp"><tr><th></th>${A.map((a) => `<th><a href="#/ad/${a.id}">${a.photo ? `<img src="${esc(a.photo)}" alt="">` : ""}${esc(a.title)}</a></th>`).join("")}</tr>
     ${rows.map(([l, v, b]) => { const same = v.every((x) => x === v[0]); return `<tr class="${same ? "same" : "diff"}"><td class="muted">${l}</td>${v.map((x, i) => `<td class="${i === b ? "best" : ""}">${esc(x)}</td>`).join("")}</tr>`; }).join("")}
@@ -1772,7 +1772,7 @@ function openFilters() {
     <div class="row"><label>نوع پلاک</label>${seg("plate", [["", "همه"], ["national", "ملی"], ["free_zone", "منطقه آزاد"], ["temp_import", "گذر موقت"]])}</div>
     <div class="row"><label>شهر</label>${seg("cities", [["gilan", "کل گیلان"], ["rasht", "رشت"], ["anzali", "انزلی"], ["lahijan", "لاهیجان"], ["langarud", "لنگرود"], ["mazandaran", "مازندران"]], true)}</div>
     <div class="row"><label>نوع منبع</label>${seg("groups", ((META && META.groups) || []).filter((g) => g.slug !== "erfan").map((g) => [g.slug, g.fa.replace(/\s*\(.*\)/, "")]), true)}</div>
-    <div class="row"><label>منبع مشخص</label><select id="fsrc" aria-label="منبع"><option value="">همهٔ منابع</option>${((META && META.sources) || []).map((s) => `<option value="${esc(s.id)}" ${(draft.sources || [])[0] === s.id ? "selected" : ""}>${esc(s.fa)}</option>`).join("")}</select></div>
+    <input type="hidden" id="fsrc" value="">
     <div class="row"><label>کلمات حذف‌شونده (با کاما)</label><input type="text" id="ex" value="${esc((draft.exclude || []).join("، "))}" placeholder="تصادفی، حواله"></div>
     <div class="row seg"><span class="chip ${draft.photo ? "on" : ""}" data-tg="photo">📷 فقط با عکس</span><span class="chip ${draft.below ? "on" : ""}" data-tg="below">🟢 فقط زیر قیمت بازار</span></div>
     <button class="btn w" id="fapply">نمایش نتایج</button>`;

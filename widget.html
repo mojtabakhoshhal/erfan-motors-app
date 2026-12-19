@@ -54,7 +54,7 @@ if (qs.get("q")) document.getElementById("ttl").textContent = "آگهی‌های
     document.getElementById("g").innerHTML = items.length ? items.map((a) => `<a class="c" href="${link("ad_" + a.id)}" target="_blank" rel="noopener">
       <div class="im" style="${a.photo ? `background-image:url('${esc(a.photo)}')` : ""}">${a.market_pct != null && a.market_pct < -3 ? `<span class="pl">${fa(Math.round(-a.market_pct))}٪ زیر بازار</span>` : ""}</div>
       <div class="b"><div class="t">${esc(a.title)}</div><div class="p">${a.approx ? "≈" : ""}${price(a.price)}</div>
-      <div class="s">${[a.km != null ? fa(Math.round(a.km / 1000)) + " هزار کیلومتر" : "", a.city_fa || "", a.source_fa || ""].filter(Boolean).map(esc).join(" · ")}</div></div></a>`).join("")
+      <div class="s">${[a.km != null ? fa(Math.round(a.km / 1000)) + " هزار کیلومتر" : "", a.city_fa || ""].filter(Boolean).map(esc).join(" · ")}</div></div></a>`).join("")
       : `<div class="msg">آگهی‌ای پیدا نشد.</div>`;
   } catch (e) { document.getElementById("g").innerHTML = `<div class="msg">خطا در دریافت آگهی‌ها</div>`; }
 })();
