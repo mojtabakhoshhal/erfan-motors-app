@@ -8,6 +8,11 @@
       "city": "rasht",
       "brand": "saipa",
       "model": "pride"
+    },
+    {
+      "city": "rasht",
+      "brand": "peugeot",
+      "model": "206"
     }
   ],
   "_help_local": "local_pages: hand-picked «قیمت <model> در <city>» pages (local/<brand>-<model>-<city>.html), built only with ≥5 active listings in that city."
