@@ -28,6 +28,11 @@
       "city": "rasht",
       "brand": "ikco",
       "model": "samand"
+    },
+    {
+      "city": "mazandaran",
+      "brand": "saipa",
+      "model": "pride"
     }
   ],
   "_help_local": "local_pages: hand-picked «قیمت <model> در <city>» pages (local/<brand>-<model>-<city>.html), built only with ≥5 active listings in that city."
