@@ -1,71 +1,71 @@
 # Erfan Motors — Iran used-car prices from live listings
 
-> Persian (fa-IR) car-price reference built from active classified ads (Divar, Sheypoor, Bama, Gilan/Mazandaran/Tehran car sites and Telegram channels, Anzali Free Zone). For every model and production year: median asking price, 25th–75th percentile range and listing count, in Toman (1 Toman = 10 IRR). Rebuilt daily (last: 2026-12-30); 6525 active listings, 93 models with ≥3 listings. Asking prices, not transaction prices.
+> Persian (fa-IR) car-price reference built from active classified ads (Divar, Sheypoor, Bama, Gilan/Mazandaran/Tehran car sites and Telegram channels, Anzali Free Zone). For every model and production year: median asking price, 25th–75th percentile range and listing count, in Toman (1 Toman = 10 IRR). Rebuilt daily (last: 2026-12-31); 6350 active listings, 97 models with ≥3 listings. Asking prices, not transaction prices.
 
 Methodology and limitations: https://mojtabakhoshhal.github.io/erfan-motors-app/about.html
 Free read-only JSON API (no key, 60 req/min): https://iywzsnpjjjpmhvvcmjjx.supabase.co/functions/v1/erfan-bot/v1 — endpoints /search, /market, /valuate, /models/top, /models/{brand}/{model}, /prices, /deals, /seo
 MCP server (Streamable HTTP, read-only tools: search_cars, market_price, valuate_car, price_list, top_models, model_overview): https://iywzsnpjjjpmhvvcmjjx.supabase.co/functions/v1/erfan-bot/mcp
 Telegram bot (search, alerts, valuation): https://t.me/Erfanmotorsbot
-Cite as: "Erfan Motors used-car price index, 2026-12-30, https://mojtabakhoshhal.github.io/erfan-motors-app/cars/". Data license CC BY 4.0.
+Cite as: "Erfan Motors used-car price index, 2026-12-31, https://mojtabakhoshhal.github.io/erfan-motors-app/cars/". Data license CC BY 4.0.
 
 ## Model price pages
-- [سایپا پراید (saipa pride)](https://mojtabakhoshhal.github.io/erfan-motors-app/cars/saipa-pride.html): typical 848M Toman, 373 listings, years 1992–2026
-- [پژو پارس (peugeot pars)](https://mojtabakhoshhal.github.io/erfan-motors-app/cars/peugeot-pars.html): typical 2006M Toman, 170 listings, years 2000–2026
-- [سایپا کوییک (saipa quick)](https://mojtabakhoshhal.github.io/erfan-motors-app/cars/saipa-quick.html): typical 1702M Toman, 144 listings, years 2018–2026
-- [ایران‌خودرو سمند (ikco samand)](https://mojtabakhoshhal.github.io/erfan-motors-app/cars/ikco-samand.html): typical 1784M Toman, 138 listings, years 2002–2026
-- [پژو ۲۰۶ (peugeot 206)](https://mojtabakhoshhal.github.io/erfan-motors-app/cars/peugeot-206.html): typical 1595M Toman, 119 listings, years 2002–2022
-- [پژو ۲۰۷ (peugeot 207)](https://mojtabakhoshhal.github.io/erfan-motors-app/cars/peugeot-207.html): typical 3017M Toman, 103 listings, years 2010–2026
-- [ایران‌خودرو دنا (ikco dena)](https://mojtabakhoshhal.github.io/erfan-motors-app/cars/ikco-dena.html): typical 3324M Toman, 83 listings, years 2016–2026
-- [سایپا تیبا (saipa tiba)](https://mojtabakhoshhal.github.io/erfan-motors-app/cars/saipa-tiba.html): typical 1398M Toman, 70 listings, years 2011–2022
-- [سایپا ساینا (saipa saina)](https://mojtabakhoshhal.github.io/erfan-motors-app/cars/saipa-saina.html): typical 1690M Toman, 58 listings, years 2017–2026
-- [ایران‌خودرو پیکان (ikco peykan)](https://mojtabakhoshhal.github.io/erfan-motors-app/cars/ikco-peykan.html): typical 838M Toman, 56 listings, years 1980–2014
-- [ایران‌خودرو رانا (ikco runna)](https://mojtabakhoshhal.github.io/erfan-motors-app/cars/ikco-runna.html): typical 2179M Toman, 56 listings, years 2012–2026
-- [سایپا شاهین (saipa shahin)](https://mojtabakhoshhal.github.io/erfan-motors-app/cars/saipa-shahin.html): typical 3052M Toman, 56 listings, years 2021–2026
-- [پژو ۴۰۵ (peugeot 405)](https://mojtabakhoshhal.github.io/erfan-motors-app/cars/peugeot-405.html): typical 1206M Toman, 52 listings, years 1993–2019
-- [ایران‌خودرو تارا (ikco tara)](https://mojtabakhoshhal.github.io/erfan-motors-app/cars/ikco-tara.html): typical 3467M Toman, 43 listings, years 2021–2026
-- [سیتروئن زانتیا (citroen xantia)](https://mojtabakhoshhal.github.io/erfan-motors-app/cars/citroen-xantia.html): typical 1461M Toman, 32 listings, years 2000–2009
-- [سایپا زامیاد (saipa zamyad)](https://mojtabakhoshhal.github.io/erfan-motors-app/cars/saipa-zamyad.html): typical 1945M Toman, 29 listings, years 1986–2027
-- [کیا سراتو (kia cerato)](https://mojtabakhoshhal.github.io/erfan-motors-app/cars/kia-cerato.html): typical 5403M Toman, 27 listings, years 2000–2022
-- [جک S5 (jac s5)](https://mojtabakhoshhal.github.io/erfan-motors-app/cars/jac-s5.html): typical 4462M Toman, 26 listings, years 2016–2023
-- [تویوتا کرولا (toyota corolla)](https://mojtabakhoshhal.github.io/erfan-motors-app/cars/toyota-corolla.html): typical 8033M Toman, 26 listings, years 2008–2026
-- [ام‌وی‌ام X33 (mvm x33)](https://mojtabakhoshhal.github.io/erfan-motors-app/cars/mvm-x33.html): typical 3109M Toman, 25 listings, years 2011–2025
-- [چری تیگو ۵ (chery tiggo5)](https://mojtabakhoshhal.github.io/erfan-motors-app/cars/chery-tiggo5.html): typical 3420M Toman, 24 listings, years 2016–2021
-- [کیا اپتیما (kia optima)](https://mojtabakhoshhal.github.io/erfan-motors-app/cars/kia-optima.html): typical 4474M Toman, 24 listings, years 2013–2020
-- [هیوندای سانتافه (hyundai santafe)](https://mojtabakhoshhal.github.io/erfan-motors-app/cars/hyundai-santafe.html): typical 7724M Toman, 23 listings, years 2007–2023
-- [رنو تندر ۹۰ (renault l90)](https://mojtabakhoshhal.github.io/erfan-motors-app/cars/renault-l90.html): typical 2299M Toman, 22 listings, years 2009–2018
-- [هایما S7 (haima s7)](https://mojtabakhoshhal.github.io/erfan-motors-app/cars/haima-s7.html): typical 5670M Toman, 21 listings, years 2000–2026
-- [هیوندای النترا (hyundai elantra)](https://mojtabakhoshhal.github.io/erfan-motors-app/cars/hyundai-elantra.html): typical 5496M Toman, 21 listings, years 2014–2026
-- [هیوندای سوناتا (hyundai sonata)](https://mojtabakhoshhal.github.io/erfan-motors-app/cars/hyundai-sonata.html): typical 5449M Toman, 21 listings, years 2007–2022
-- [کیا ریو (kia rio)](https://mojtabakhoshhal.github.io/erfan-motors-app/cars/kia-rio.html): typical 1351M Toman, 21 listings, years 2005–2022
-- [ام‌وی‌ام ۳۱۵ (mvm 315)](https://mojtabakhoshhal.github.io/erfan-motors-app/cars/mvm-315.html): typical 1435M Toman, 21 listings, years 2012–2019
-- [ام‌وی‌ام X22 (mvm x22)](https://mojtabakhoshhal.github.io/erfan-motors-app/cars/mvm-x22.html): typical 2578M Toman, 19 listings, years 2017–2025
-- [سایپا اطلس (saipa atlas)](https://mojtabakhoshhal.github.io/erfan-motors-app/cars/saipa-atlas.html): typical 2201M Toman, 19 listings, years 2024–2026
-- [برلیانس H330 (brilliance h330)](https://mojtabakhoshhal.github.io/erfan-motors-app/cars/brilliance-h330.html): typical 2650M Toman, 18 listings, years 2016–2020
-- [رنو ساندرو (renault sandero)](https://mojtabakhoshhal.github.io/erfan-motors-app/cars/renault-sandero.html): typical 3213M Toman, 18 listings, years 2016–2018
-- [جک J4 (jac j4)](https://mojtabakhoshhal.github.io/erfan-motors-app/cars/jac-j4.html): typical 3013M Toman, 16 listings, years 2022–2026
-- [میتسوبیشی اوتلندر (mitsubishi outlander)](https://mojtabakhoshhal.github.io/erfan-motors-app/cars/mitsubishi-outlander.html): typical 10056M Toman, 16 listings, years 2018–2026
-- [فونیکس FX (fownix fx)](https://mojtabakhoshhal.github.io/erfan-motors-app/cars/fownix-fx.html): typical 7260M Toman, 15 listings, years 2023–2026
-- [کیا اسپورتیج (kia sportage)](https://mojtabakhoshhal.github.io/erfan-motors-app/cars/kia-sportage.html): typical 6931M Toman, 15 listings, years 2011–2025
-- [برلیانس H320 (brilliance h320)](https://mojtabakhoshhal.github.io/erfan-motors-app/cars/brilliance-h320.html): typical 2647M Toman, 14 listings, years 2015–2018
-- [هیوندای توسان (hyundai tucson)](https://mojtabakhoshhal.github.io/erfan-motors-app/cars/hyundai-tucson.html): typical 7104M Toman, 14 listings, years 2007–2022
-- [ایران‌خودرو سورن (ikco soren)](https://mojtabakhoshhal.github.io/erfan-motors-app/cars/ikco-soren.html): typical 2882M Toman, 14 listings, years 2022–2026
+- [سایپا پراید (saipa pride)](https://mojtabakhoshhal.github.io/erfan-motors-app/cars/saipa-pride.html): typical 846M Toman, 374 listings, years 1992–2026
+- [پژو پارس (peugeot pars)](https://mojtabakhoshhal.github.io/erfan-motors-app/cars/peugeot-pars.html): typical 2050M Toman, 158 listings, years 2000–2026
+- [ایران‌خودرو سمند (ikco samand)](https://mojtabakhoshhal.github.io/erfan-motors-app/cars/ikco-samand.html): typical 1750M Toman, 149 listings, years 2002–2026
+- [سایپا کوییک (saipa quick)](https://mojtabakhoshhal.github.io/erfan-motors-app/cars/saipa-quick.html): typical 1715M Toman, 128 listings, years 2018–2026
+- [پژو ۲۰۶ (peugeot 206)](https://mojtabakhoshhal.github.io/erfan-motors-app/cars/peugeot-206.html): typical 1610M Toman, 111 listings, years 2003–2023
+- [پژو ۲۰۷ (peugeot 207)](https://mojtabakhoshhal.github.io/erfan-motors-app/cars/peugeot-207.html): typical 3085M Toman, 96 listings, years 2010–2026
+- [ایران‌خودرو دنا (ikco dena)](https://mojtabakhoshhal.github.io/erfan-motors-app/cars/ikco-dena.html): typical 3308M Toman, 90 listings, years 2017–2026
+- [سایپا تیبا (saipa tiba)](https://mojtabakhoshhal.github.io/erfan-motors-app/cars/saipa-tiba.html): typical 1415M Toman, 62 listings, years 2011–2022
+- [ایران‌خودرو پیکان (ikco peykan)](https://mojtabakhoshhal.github.io/erfan-motors-app/cars/ikco-peykan.html): typical 789M Toman, 60 listings, years 1980–2014
+- [سایپا ساینا (saipa saina)](https://mojtabakhoshhal.github.io/erfan-motors-app/cars/saipa-saina.html): typical 1695M Toman, 60 listings, years 2017–2026
+- [ایران‌خودرو رانا (ikco runna)](https://mojtabakhoshhal.github.io/erfan-motors-app/cars/ikco-runna.html): typical 2166M Toman, 55 listings, years 2012–2026
+- [ایران‌خودرو تارا (ikco tara)](https://mojtabakhoshhal.github.io/erfan-motors-app/cars/ikco-tara.html): typical 3381M Toman, 50 listings, years 2021–2026
+- [سایپا شاهین (saipa shahin)](https://mojtabakhoshhal.github.io/erfan-motors-app/cars/saipa-shahin.html): typical 2992M Toman, 50 listings, years 2021–2026
+- [پژو ۴۰۵ (peugeot 405)](https://mojtabakhoshhal.github.io/erfan-motors-app/cars/peugeot-405.html): typical 1225M Toman, 45 listings, years 1993–2020
+- [ام‌وی‌ام X33 (mvm x33)](https://mojtabakhoshhal.github.io/erfan-motors-app/cars/mvm-x33.html): typical 3129M Toman, 29 listings, years 2011–2025
+- [تویوتا کرولا (toyota corolla)](https://mojtabakhoshhal.github.io/erfan-motors-app/cars/toyota-corolla.html): typical 7785M Toman, 29 listings, years 2008–2026
+- [سیتروئن زانتیا (citroen xantia)](https://mojtabakhoshhal.github.io/erfan-motors-app/cars/citroen-xantia.html): typical 1490M Toman, 28 listings, years 2000–2009
+- [هیوندای سانتافه (hyundai santafe)](https://mojtabakhoshhal.github.io/erfan-motors-app/cars/hyundai-santafe.html): typical 7213M Toman, 27 listings, years 2007–2023
+- [کیا اپتیما (kia optima)](https://mojtabakhoshhal.github.io/erfan-motors-app/cars/kia-optima.html): typical 4769M Toman, 27 listings, years 2010–2020
+- [کیا سراتو (kia cerato)](https://mojtabakhoshhal.github.io/erfan-motors-app/cars/kia-cerato.html): typical 5102M Toman, 26 listings, years 2000–2018
+- [هیوندای سوناتا (hyundai sonata)](https://mojtabakhoshhal.github.io/erfan-motors-app/cars/hyundai-sonata.html): typical 5483M Toman, 24 listings, years 2007–2022
+- [سایپا اطلس (saipa atlas)](https://mojtabakhoshhal.github.io/erfan-motors-app/cars/saipa-atlas.html): typical 2161M Toman, 24 listings, years 2024–2026
+- [سایپا زامیاد (saipa zamyad)](https://mojtabakhoshhal.github.io/erfan-motors-app/cars/saipa-zamyad.html): typical 2003M Toman, 24 listings, years 1993–2027
+- [رنو تندر ۹۰ (renault l90)](https://mojtabakhoshhal.github.io/erfan-motors-app/cars/renault-l90.html): typical 2338M Toman, 22 listings, years 2009–2018
+- [چری تیگو ۵ (chery tiggo5)](https://mojtabakhoshhal.github.io/erfan-motors-app/cars/chery-tiggo5.html): typical 3359M Toman, 21 listings, years 2016–2021
+- [جک S5 (jac s5)](https://mojtabakhoshhal.github.io/erfan-motors-app/cars/jac-s5.html): typical 4768M Toman, 20 listings, years 2016–2023
+- [کیا ریو (kia rio)](https://mojtabakhoshhal.github.io/erfan-motors-app/cars/kia-rio.html): typical 1740M Toman, 19 listings, years 2005–2022
+- [ام‌وی‌ام ۳۱۵ (mvm 315)](https://mojtabakhoshhal.github.io/erfan-motors-app/cars/mvm-315.html): typical 1346M Toman, 19 listings, years 2012–2019
+- [برلیانس H330 (brilliance h330)](https://mojtabakhoshhal.github.io/erfan-motors-app/cars/brilliance-h330.html): typical 2690M Toman, 18 listings, years 2015–2020
+- [جک J4 (jac j4)](https://mojtabakhoshhal.github.io/erfan-motors-app/cars/jac-j4.html): typical 3028M Toman, 18 listings, years 2022–2026
+- [هایما S7 (haima s7)](https://mojtabakhoshhal.github.io/erfan-motors-app/cars/haima-s7.html): typical 5853M Toman, 17 listings, years 2000–2026
+- [هیوندای النترا (hyundai elantra)](https://mojtabakhoshhal.github.io/erfan-motors-app/cars/hyundai-elantra.html): typical 5625M Toman, 17 listings, years 2014–2026
+- [هیوندای توسان (hyundai tucson)](https://mojtabakhoshhal.github.io/erfan-motors-app/cars/hyundai-tucson.html): typical 6328M Toman, 17 listings, years 2007–2022
+- [ایران‌خودرو سورن (ikco soren)](https://mojtabakhoshhal.github.io/erfan-motors-app/cars/ikco-soren.html): typical 2580M Toman, 16 listings, years 2022–2026
+- [ام‌وی‌ام X22 (mvm x22)](https://mojtabakhoshhal.github.io/erfan-motors-app/cars/mvm-x22.html): typical 2717M Toman, 16 listings, years 2017–2025
+- [رنو ساندرو (renault sandero)](https://mojtabakhoshhal.github.io/erfan-motors-app/cars/renault-sandero.html): typical 3152M Toman, 16 listings, years 2016–2018
+- [کیا اسپورتیج (kia sportage)](https://mojtabakhoshhal.github.io/erfan-motors-app/cars/kia-sportage.html): typical 5982M Toman, 15 listings, years 2013–2025
+- [فونیکس FX (fownix fx)](https://mojtabakhoshhal.github.io/erfan-motors-app/cars/fownix-fx.html): typical 7203M Toman, 13 listings, years 2023–2026
+- [ام‌وی‌ام ۱۱۰ (mvm 110)](https://mojtabakhoshhal.github.io/erfan-motors-app/cars/mvm-110.html): typical 768M Toman, 13 listings, years 2010–2015
+- [برلیانس H320 (brilliance h320)](https://mojtabakhoshhal.github.io/erfan-motors-app/cars/brilliance-h320.html): typical 2534M Toman, 12 listings, years 2015–2018
 - [All models](https://mojtabakhoshhal.github.io/erfan-motors-app/cars/)
 
 ## Cities
-- [رشت (rasht)](https://mojtabakhoshhal.github.io/erfan-motors-app/cities/rasht.html): 2168 active listings, median 1950M Toman
-- [مازندران (mazandaran)](https://mojtabakhoshhal.github.io/erfan-motors-app/cities/mazandaran.html): 1229 active listings, median 1850M Toman
-- [تهران (tehran)](https://mojtabakhoshhal.github.io/erfan-motors-app/cities/tehran.html): 455 active listings, median 3200M Toman
-- [لاهیجان (lahijan)](https://mojtabakhoshhal.github.io/erfan-motors-app/cities/lahijan.html): 314 active listings, median 1760M Toman
-- [انزلی (anzali)](https://mojtabakhoshhal.github.io/erfan-motors-app/cities/anzali.html): 176 active listings, median 2850M Toman
-- [تالش (talesh)](https://mojtabakhoshhal.github.io/erfan-motors-app/cities/talesh.html): 172 active listings, median 1520M Toman
-- [گیلان (gilan)](https://mojtabakhoshhal.github.io/erfan-motors-app/cities/gilan.html): 164 active listings, median 1975M Toman
-- [لنگرود (langarud)](https://mojtabakhoshhal.github.io/erfan-motors-app/cities/langarud.html): 154 active listings, median 1450M Toman
-- [آستارا (astara)](https://mojtabakhoshhal.github.io/erfan-motors-app/cities/astara.html): 93 active listings, median 1800M Toman
-- [رودسر (rudsar)](https://mojtabakhoshhal.github.io/erfan-motors-app/cities/rudsar.html): 72 active listings, median 1875M Toman
-- [صومعه‌سرا (someh_sara)](https://mojtabakhoshhal.github.io/erfan-motors-app/cities/someh_sara.html): 60 active listings, median 1605M Toman
-- [فومن (fuman)](https://mojtabakhoshhal.github.io/erfan-motors-app/cities/fuman.html): 53 active listings, median 1500M Toman
+- [رشت (rasht)](https://mojtabakhoshhal.github.io/erfan-motors-app/cities/rasht.html): 2144 active listings, median 1980M Toman
+- [مازندران (mazandaran)](https://mojtabakhoshhal.github.io/erfan-motors-app/cities/mazandaran.html): 1127 active listings, median 1850M Toman
+- [تهران (tehran)](https://mojtabakhoshhal.github.io/erfan-motors-app/cities/tehran.html): 428 active listings, median 3335M Toman
+- [لاهیجان (lahijan)](https://mojtabakhoshhal.github.io/erfan-motors-app/cities/lahijan.html): 306 active listings, median 1780M Toman
+- [انزلی (anzali)](https://mojtabakhoshhal.github.io/erfan-motors-app/cities/anzali.html): 181 active listings, median 2850M Toman
+- [گیلان (gilan)](https://mojtabakhoshhal.github.io/erfan-motors-app/cities/gilan.html): 164 active listings, median 1925M Toman
+- [تالش (talesh)](https://mojtabakhoshhal.github.io/erfan-motors-app/cities/talesh.html): 155 active listings, median 1380M Toman
+- [لنگرود (langarud)](https://mojtabakhoshhal.github.io/erfan-motors-app/cities/langarud.html): 146 active listings, median 1475M Toman
+- [آستارا (astara)](https://mojtabakhoshhal.github.io/erfan-motors-app/cities/astara.html): 102 active listings, median 1595M Toman
+- [رودسر (rudsar)](https://mojtabakhoshhal.github.io/erfan-motors-app/cities/rudsar.html): 69 active listings, median 1800M Toman
+- [صومعه‌سرا (someh_sara)](https://mojtabakhoshhal.github.io/erfan-motors-app/cities/someh_sara.html): 65 active listings, median 1505M Toman
+- [فومن (fuman)](https://mojtabakhoshhal.github.io/erfan-motors-app/cities/fuman.html): 52 active listings, median 1490M Toman
 - [گلستان (golestan)](https://mojtabakhoshhal.github.io/erfan-motors-app/cities/golestan.html): 14 active listings, median 3147M Toman
-- [آستانه اشرفیه (astaneh)](https://mojtabakhoshhal.github.io/erfan-motors-app/cities/astaneh.html): 13 active listings, median 1570M Toman
+- [آستانه اشرفیه (astaneh)](https://mojtabakhoshhal.github.io/erfan-motors-app/cities/astaneh.html): 12 active listings, median 1785M Toman
 
 ## Budget guides
 - [زیر ۵۰۰ میلیون تومان](https://mojtabakhoshhal.github.io/erfan-motors-app/budget/under-500m.html)
@@ -96,21 +96,21 @@ Cite as: "Erfan Motors used-car price index, 2026-12-30, https://mojtabakhoshhal
 ## Optional
 - [سایپا پراید vs ایران‌خودرو پیکان](https://mojtabakhoshhal.github.io/erfan-motors-app/compare/saipa-pride-vs-ikco-peykan.html)
 - [پژو پارس vs سایپا زامیاد](https://mojtabakhoshhal.github.io/erfan-motors-app/compare/peugeot-pars-vs-saipa-zamyad.html)
+- [ایران‌خودرو سمند vs کیا ریو](https://mojtabakhoshhal.github.io/erfan-motors-app/compare/ikco-samand-vs-kia-rio.html)
 - [سایپا کوییک vs سایپا ساینا](https://mojtabakhoshhal.github.io/erfan-motors-app/compare/saipa-quick-vs-saipa-saina.html)
-- [سایپا کوییک vs ایران‌خودرو سمند](https://mojtabakhoshhal.github.io/erfan-motors-app/compare/saipa-quick-vs-ikco-samand.html)
 - [پژو ۲۰۶ vs سایپا ساینا](https://mojtabakhoshhal.github.io/erfan-motors-app/compare/peugeot-206-vs-saipa-saina.html)
-- [پژو ۲۰۷ vs جک J4](https://mojtabakhoshhal.github.io/erfan-motors-app/compare/peugeot-207-vs-jac-j4.html)
-- [ایران‌خودرو دنا vs چری تیگو ۵](https://mojtabakhoshhal.github.io/erfan-motors-app/compare/ikco-dena-vs-chery-tiggo5.html)
-- [سایپا تیبا vs نیسان پاترول](https://mojtabakhoshhal.github.io/erfan-motors-app/compare/saipa-tiba-vs-nissan-patrol.html)
-- [ایران‌خودرو سمند vs سایپا ساینا](https://mojtabakhoshhal.github.io/erfan-motors-app/compare/ikco-samand-vs-saipa-saina.html)
+- [پژو ۲۰۷ vs رنو مگان](https://mojtabakhoshhal.github.io/erfan-motors-app/compare/peugeot-207-vs-renault-megane.html)
+- [ایران‌خودرو دنا vs چانگان CS35](https://mojtabakhoshhal.github.io/erfan-motors-app/compare/ikco-dena-vs-changan-cs35.html)
+- [سایپا تیبا vs ام‌وی‌ام ۵۳۰](https://mojtabakhoshhal.github.io/erfan-motors-app/compare/saipa-tiba-vs-mvm-530.html)
 - [ایران‌خودرو پیکان vs ام‌وی‌ام ۱۱۰](https://mojtabakhoshhal.github.io/erfan-motors-app/compare/ikco-peykan-vs-mvm-110.html)
+- [سایپا ساینا vs کیا ریو](https://mojtabakhoshhal.github.io/erfan-motors-app/compare/saipa-saina-vs-kia-rio.html)
 - [ایران‌خودرو رانا vs سایپا اطلس](https://mojtabakhoshhal.github.io/erfan-motors-app/compare/ikco-runna-vs-saipa-atlas.html)
-- [سایپا شاهین vs ام‌جی MG6](https://mojtabakhoshhal.github.io/erfan-motors-app/compare/saipa-shahin-vs-mg-mg6.html)
-- [پژو ۴۰۵ vs کیا ریو](https://mojtabakhoshhal.github.io/erfan-motors-app/compare/peugeot-405-vs-kia-rio.html)
-- [ایران‌خودرو تارا vs جک S3](https://mojtabakhoshhal.github.io/erfan-motors-app/compare/ikco-tara-vs-jac-s3.html)
-- [سیتروئن زانتیا vs ام‌وی‌ام ۵۳۰](https://mojtabakhoshhal.github.io/erfan-motors-app/compare/citroen-xantia-vs-mvm-530.html)
-- [ایران‌خودرو سمند vs سایپا زامیاد](https://mojtabakhoshhal.github.io/erfan-motors-app/compare/ikco-samand-vs-saipa-zamyad.html)
-- [کیا سراتو vs ام‌وی‌ام X55](https://mojtabakhoshhal.github.io/erfan-motors-app/compare/kia-cerato-vs-mvm-x55.html)
-- [جک S5 vs کیا اپتیما](https://mojtabakhoshhal.github.io/erfan-motors-app/compare/jac-s5-vs-kia-optima.html)
-- [تویوتا کرولا vs بنز کلاس E](https://mojtabakhoshhal.github.io/erfan-motors-app/compare/toyota-corolla-vs-benz-e.html)
-- [سایپا شاهین vs ام‌وی‌ام X33](https://mojtabakhoshhal.github.io/erfan-motors-app/compare/saipa-shahin-vs-mvm-x33.html)
+- [ایران‌خودرو تارا vs چری تیگو ۵](https://mojtabakhoshhal.github.io/erfan-motors-app/compare/ikco-tara-vs-chery-tiggo5.html)
+- [سایپا شاهین vs جک J4](https://mojtabakhoshhal.github.io/erfan-motors-app/compare/saipa-shahin-vs-jac-j4.html)
+- [پژو ۴۰۵ vs لیفان ۶۲۰](https://mojtabakhoshhal.github.io/erfan-motors-app/compare/peugeot-405-vs-lifan-620.html)
+- [ام‌وی‌ام X33 vs رنو ساندرو](https://mojtabakhoshhal.github.io/erfan-motors-app/compare/mvm-x33-vs-renault-sandero.html)
+- [تویوتا کرولا vs هیوندای جنسیس](https://mojtabakhoshhal.github.io/erfan-motors-app/compare/toyota-corolla-vs-hyundai-genesis.html)
+- [سیتروئن زانتیا vs نیسان پاترول](https://mojtabakhoshhal.github.io/erfan-motors-app/compare/citroen-xantia-vs-nissan-patrol.html)
+- [هیوندای سانتافه vs فونیکس FX](https://mojtabakhoshhal.github.io/erfan-motors-app/compare/hyundai-santafe-vs-fownix-fx.html)
+- [کیا اپتیما vs جک S5](https://mojtabakhoshhal.github.io/erfan-motors-app/compare/kia-optima-vs-jac-s5.html)
+- [کیا سراتو vs فونیکس آریزو ۶](https://mojtabakhoshhal.github.io/erfan-motors-app/compare/kia-cerato-vs-fownix-arrizo6.html)
